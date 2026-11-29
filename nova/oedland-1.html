@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova-Greifenpost Ödland #1: DoT-Vorschau auf den Namensplaketten, ruhigere Plaketten und der Karten-Knopf am Nova-Mate.">
+<title>Nova-Greifenpost · Ödland #1</title>
+<style>
+:root {
+  color-scheme: dark;
+  --kopf: "Friz Quadrata", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --schrift: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #090b10; --panel: #11151d; --linie: #232a36; --tinte: #ebebf2; --leise: #9aa6bb;
+  --gold: #d6b560; --gold-hell: #f3dc8f; --blau: #7aa3f7; --gruen: #73d98c; --orange: #f2b859; --rot: #f28b7a;
+}
+* { box-sizing: border-box; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--tinte); font: 17px/1.55 var(--schrift); }
+a { color: var(--blau); }
+.folie { min-height: 100svh; scroll-snap-align: start; display: flex; align-items: center; justify-content: center;
+  padding: 56px 20px 72px; position: relative; border-bottom: 1px solid #12161e; }
+.folie:nth-child(even) { background: radial-gradient(120% 90% at 80% 0%, #121826 0%, var(--bg) 60%); }
+.innen { width: 100%; max-width: 1080px; }
+.zwei { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+@media (max-width: 860px) { .zwei { grid-template-columns: 1fr; gap: 28px; } body { font-size: 16px; } }
+.marke { font: 600 12px/1 var(--schrift); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+h1 { font: 400 clamp(34px, 6vw, 62px)/1.08 var(--kopf); margin: 0 0 16px; color: var(--gold-hell); }
+h2 { font: 400 clamp(26px, 3.6vw, 38px)/1.15 var(--kopf); margin: 0 0 16px; }
+h3 { font: 400 19px/1.3 var(--kopf); color: var(--gold-hell); margin: 0 0 6px; }
+p { margin: 0 0 14px; color: var(--leise); max-width: 62ch; }
+p b, li b { color: var(--tinte); font-weight: 600; }
+ul.liste { margin: 0; padding: 0; list-style: none; }
+ul.liste li { margin: 0 0 12px; padding-left: 26px; position: relative; color: var(--leise); }
+ul.liste li::before { content: "›"; position: absolute; left: 6px; color: var(--gold); font-weight: 700; }
+.klein { font-size: 13.5px; color: #7c879b; }
+.prototyp { display: inline-block; margin-top: 18px; padding: 7px 12px; border: 1px solid #3a3222; border-radius: 6px;
+  background: #17140d; color: #d9c48a; font-size: 14px; }
+code, kbd { font: 14px/1.3 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; background: #171c26;
+  border: 1px solid var(--linie); border-radius: 5px; padding: 1px 6px; color: #e6e9f2; white-space: nowrap; }
+
+/* Kachel mit Spielwelt und Plaketten */
+.welt { position: relative; border: 1px solid #1d2330; border-radius: 10px; overflow: hidden; padding: 34px 18px 30px;
+  background: radial-gradient(80% 90% at 30% 40%, #6f7a4a 0%, #4b5232 45%, #23261a 100%); }
+.welt::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.35)); }
+.reihe { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; margin: 0 0 54px; }
+.reihe:last-child { margin-bottom: 8px; }
+.schild { width: 92px; flex: none; font-size: 12.5px; line-height: 1.3; color: #eef0e6; text-shadow: 0 1px 2px #000; }
+.schild small { display: block; opacity: .75; }
+.halter { --s: 2; flex: none; width: calc(130px * var(--s) + 52px); height: calc(12px * var(--s)); position: relative; }
+.halter > .pl { transform: scale(var(--s)); transform-origin: 0 0; }
+@media (min-width: 1100px) { .halter { --s: 2.7; } .reihe { margin-bottom: 72px; } }
+@media (max-width: 560px) { .halter { --s: 1.45; } .schild { width: 66px; font-size: 11.5px; } .reihe { gap: 10px; } .welt { padding: 30px 10px 26px; } }
+
+/* Plakette (Nova, Stil C) – 130 × 12, wird verdoppelt */
+.pl { position: relative; width: 130px; height: 12px; }
+.platte { position: absolute; inset: 0; background: linear-gradient(180deg, #2a211a, #1d1712);
+  box-shadow: 0 0 0 1px #000, inset 0 0 0 1px rgba(214,181,96,.55); }
+.bar { position: absolute; left: 2px; right: 2px; top: 2px; bottom: 2px; background: rgba(255,255,255,.06); overflow: hidden; }
+.fill { position: absolute; top: 0; bottom: 0; left: 0; background: linear-gradient(90deg, #93302a, #d9473a); }
+.txt { position: absolute; right: 2px; top: 0; font: 700 7px/8px var(--kopf); color: #fff; z-index: 3;
+  text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; }
+.name { position: absolute; left: 6px; bottom: 15px; font: 9px/1 var(--kopf); color: #f4efe2; white-space: nowrap;
+  text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; }
+.raute { position: absolute; right: -24px; top: -5px; width: 22px; height: 22px; z-index: 4; display: grid; place-items: center; }
+.raute::before { content: ""; position: absolute; inset: 3px; transform: rotate(45deg); background: #140f0b;
+  box-shadow: 0 0 0 1.4px var(--gold), 0 0 0 2.4px #000; }
+.raute b { position: relative; font: 700 7px var(--schrift); color: #f0e030; text-shadow: 0 1px 1px #000; }
+.dot { position: absolute; top: 0; bottom: 0; z-index: 2; border-right: .5px solid rgba(0,0,0,.8); }
+.dotA { position: absolute; top: 0; bottom: 0; z-index: 2;
+  background: repeating-linear-gradient(135deg, rgba(255,214,90,.95) 0 1.2px, rgba(0,0,0,.55) 1.2px 2.6px); }
+.rest { position: absolute; right: 0; top: 14px; font: 700 7.5px/1 var(--kopf); color: #ffd65a;
+  text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; white-space: nowrap; }
+.thr { position: absolute; left: 0; right: 0; top: 14px; height: 4px; background: rgba(0,0,0,.75); box-shadow: 0 0 0 .5px #000; }
+.thr i { position: absolute; left: 0; top: 0; bottom: 0; }
+.thr::after { content: ""; position: absolute; left: 50%; top: -2px; width: .6px; height: 8px; background: #f3dc8f; }
+.thr-unten { position: absolute; left: 0; right: 0; top: 20px; display: flex; justify-content: space-between;
+  font: 7px/1 var(--kopf); text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; white-space: nowrap; }
+
+/* Klassen-Raster */
+.klassen { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 8px; }
+.klasse { background: var(--panel); border: 1px solid var(--linie); border-radius: 10px; padding: 14px 16px; }
+.klasse h3 { font-size: 17px; margin-bottom: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; margin: 0 6px 7px 0; padding: 3px 9px 3px 5px; border-radius: 999px;
+  background: #181d27; border: 1px solid #262e3c; font-size: 13.5px; color: #dfe3ec; }
+.chip i { width: 16px; height: 10px; border-radius: 2px; flex: none; box-shadow: 0 0 0 1px #000; }
+.chip em { font-style: normal; color: #8590a3; font-size: 12px; }
+
+/* Regeln / Karten */
+.raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.karte { background: var(--panel); border: 1px solid var(--linie); border-radius: 10px; padding: 16px 18px; }
+.karte p { margin: 0; font-size: 15px; }
+.karte .sym { font-size: 22px; margin-bottom: 6px; display: block; }
+
+/* Zahnrad-Nachbau */
+.menue { background: #0f131b; border: 1px solid #2a3344; border-radius: 8px; padding: 12px 14px; font-size: 14px; max-width: 460px; }
+.menue .kopf { font: 400 15px var(--kopf); color: var(--blau); border-bottom: 1px solid #263046; padding-bottom: 6px; margin-bottom: 8px; }
+.menue .zeile { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0; color: #dfe3ec; }
+.menue .wahl { display: flex; gap: 4px; }
+.menue .wahl span, .menue .knopf { padding: 2px 10px; border: 1px solid #33405a; border-radius: 4px; background: #172033; font-size: 13px; color: #cfd6e4; }
+.menue .wahl span.an { background: #2a4a86; border-color: #4a73c4; color: #fff; }
+.menue .kasten { display: inline-block; width: 22px; height: 10px; margin-left: 6px; vertical-align: -1px; box-shadow: 0 0 0 1px #000; }
+
+/* Knopfleiste */
+.nav { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px; z-index: 10; }
+.nav button { width: 11px; height: 11px; border-radius: 50%; border: 1px solid #6b5a33; background: transparent; padding: 0; cursor: pointer; }
+.nav button.an { background: var(--gold); border-color: var(--gold); }
+@media (max-width: 860px) { .nav { display: none; } }
+.weiter { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: #6c778a; font-size: 13px; }
+.mate { display: inline-flex; align-items: center; gap: 10px; background: #12161f; border: 1px solid #2c3546; border-radius: 8px;
+  padding: 10px 14px; }
+.mate .ico { width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; background: #1b2232;
+  border: 1px solid #3a4660; font-size: 17px; }
+.mate .ico.hl { border-color: var(--gold); box-shadow: 0 0 10px rgba(214,181,96,.45); }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Folien"></nav>
+
+<!-- 1 Titel -->
+<section class="folie" id="f-titel">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">Nova-Greifenpost · Push 45</p>
+      <h1>Ödland #1</h1>
+      <p style="font-size:20px;color:#cfd5e2">Deine DoTs auf dem Lebensbalken – und ruhigere Namensplaketten.</p>
+      <p>Neu an Novas Plaketten: Du siehst, wie viel Leben deine eigenen DoTs dem Gegner noch nehmen.
+        Dazu ein Karten-Knopf am Nova-Mate und viele kleine Schliffe.</p>
+      <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+    </div>
+    <div class="welt" aria-label="Beispiel: Plakette mit drei laufenden DoTs">
+      <div class="reihe"><div class="schild">Hexer<small>drei DoTs laufen</small></div><div class="halter" id="demo-titel"></div></div>
+    </div>
+  </div>
+  <span class="weiter">↓ weiter mit Pfeiltaste, Leertaste oder Scrollen</span>
+</section>
+
+<!-- 2 DoT-Vorschau -->
+<section class="folie" id="f-was">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">DoT-Vorschau</p>
+      <h2>Was schraffiert ist, holt dein DoT noch</h2>
+      <ul class="liste">
+        <li>Die <b>Schraffur</b> am Ende der roten Füllung ist Leben, das deine laufenden DoTs dem Gegner noch nehmen,
+          wenn sie bis zum Ende ticken.</li>
+        <li>Mit jedem Tick schrumpft sie – genau wie das Leben.</li>
+        <li><b>Ist der ganze Rest schraffiert, reichen deine DoTs.</b> Du kannst aufhören und zum nächsten Gegner.</li>
+        <li>Rechts darunter steht der Restschaden als Zahl, z. B. <b style="color:#ffd65a">≈ 459</b>.</li>
+      </ul>
+    </div>
+    <div class="welt" aria-label="Plakette, die DoTs ticken mit">
+      <div class="reihe"><div class="schild">Frisch angedottet<small>Hexer</small></div><div class="halter" id="demo-live"></div></div>
+      <div class="reihe"><div class="schild">DoTs reichen<small>der Rest ist schraffiert</small></div><div class="halter" id="demo-reicht"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Zwei Arten -->
+<section class="folie" id="f-arten">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">Zwei Arten</p>
+      <h2>Schlicht oder bunt – du wählst</h2>
+      <ul class="liste">
+        <li><b>A (Grundwert):</b> ein goldenes Stück für alle DoTs zusammen. Ruhig, auf einen Blick.</li>
+        <li><b>C:</b> jeder DoT sein eigenes Stück in seiner Farbe, hintereinander, mit feinem Strich dazwischen –
+          dazu der Restschaden als Zahl.</li>
+        <li><b>aus:</b> keine Schraffur.</li>
+      </ul>
+      <p class="klein">Die dunklen Lücken zwischen den Streifen dämpfen das Rot – so bleibt die Farbe lesbar.</p>
+    </div>
+    <div class="welt" aria-label="Art A und Art C nebeneinander">
+      <div class="reihe"><div class="schild">Art A<small>eine Farbe</small></div><div class="halter" id="demo-a"></div></div>
+      <div class="reihe"><div class="schild">Art C<small>je DoT eine Farbe</small></div><div class="halter" id="demo-c"></div></div>
+      <div class="reihe"><div class="schild">Eule<small>Mondfeuer + Insektenschwarm</small></div><div class="halter" id="demo-eule"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Wer was hat -->
+<section class="folie" id="f-klassen">
+  <div class="innen">
+    <p class="marke">Alle Klassen, alle Skillungen</p>
+    <h2>Welche DoTs Nova kennt</h2>
+    <p>Jeder DoT, den du selbst auf ein Ziel wirkst. Die Farben sind die Anfangsfarben in Art C – im Zahnrad änderbar.</p>
+    <div class="klassen" id="klassen"></div>
+  </div>
+</section>
+
+<!-- 5 Regeln -->
+<section class="folie" id="f-regeln">
+  <div class="innen">
+    <p class="marke">Mitgedacht</p>
+    <h2>Nova kennt die Spielregeln</h2>
+    <div class="raster">
+      <div class="karte"><span class="sym">🌀</span><h3>Ein Fluch je Hexer</h3><p>Ein neuer Fluch ersetzt den alten – auch Schwäche oder Elemente nehmen Fluch der Pein weg.</p></div>
+      <div class="karte"><span class="sym">🐍</span><h3>Ein Stich je Jäger</h3><p>Vipern- oder Skorpidstich ersetzt Schlangenbiss. Stich des Flügeldrachen zählt erst nach dem Schlaf herunter.</p></div>
+      <div class="karte"><span class="sym">🔥</span><h3>Feuersbrunst</h3><p>Verbraucht Feuerbrand – seine Schraffur verschwindet sofort.</p></div>
+      <div class="karte"><span class="sym">💀</span><h3>Fluch der Verdammnis</h3><p>Zeigt den ganzen Schaden, bis er nach einer Minute auf einmal einschlägt.</p></div>
+      <div class="karte"><span class="sym">🩸</span><h3>Kombo-Punkte</h3><p>Zerfetzen und Blutung: Nova merkt sich deine Punkte beim Wirken und rechnet den passenden Schaden.</p></div>
+      <div class="karte"><span class="sym">✋</span><h3>Kanal abgebrochen</h3><p>Blutsauger, Seelendieb, Gedankenschinden: Bricht der Kanal ab, zählt ab da nichts mehr.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Einstellen -->
+<section class="folie" id="f-einstellen">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">Einstellen</p>
+      <h2>Zahnrad → Namensplaketten → DoT-Vorschau</h2>
+      <ul class="liste">
+        <li><b>Anzeige:</b> A, C oder aus.</li>
+        <li><b>Farbe wählen:</b> je DoT deiner Klasse ein Knopf. Das Kästchen zeigt die neue Farbe sofort.</li>
+        <li>Die Einzelfarben gelten in <b>Art C</b>, in Art A gibt es die eine goldene Farbe (auch die ist wählbar).</li>
+        <li><b>Zurücksetzen</b> holt die Anfangsfarben. Keine davon ist rot – Rot geht auf dem roten Balken unter.</li>
+      </ul>
+      <p>Oder im Chat: <code>/nova plates dots a</code> · <code>/nova plates dots c</code> · <code>/nova plates dots aus</code></p>
+    </div>
+    <div class="menue" aria-label="Nachbau des Zahnrad-Menüs">
+      <div class="kopf">DoT-Vorschau</div>
+      <div class="zeile">Anzeige <span class="wahl"><span>A</span><span class="an">C</span><span>aus</span></span></div>
+      <div class="zeile"><span>DoT-Farbe Art A <i class="kasten" style="background:#ffd65a"></i></span><span class="knopf">Farbe wählen</span></div>
+      <div class="zeile"><span>Farbe Verderbnis <i class="kasten" style="background:#a866f2"></i></span><span class="knopf">Farbe wählen</span></div>
+      <div class="zeile"><span>Farbe Feuerbrand <i class="kasten" style="background:#ffb826"></i></span><span class="knopf">Farbe wählen</span></div>
+      <div class="zeile"><span>Farbe Fluch der Pein <i class="kasten" style="background:#73d94d"></i></span><span class="knopf">Farbe wählen</span></div>
+      <div class="zeile" style="color:#7c879b">… je DoT deiner Klasse ein Knopf</div>
+      <div class="zeile"><span>DoT-Farben zurück</span><span class="knopf">Zurücksetzen</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Ehrlich -->
+<section class="folie" id="f-grenzen">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">Ehrlich gesagt</p>
+      <h2>Eine gute Schätzung, kein Orakel</h2>
+      <p>Das Spiel hält die Schwächungszauber am Gegner im Kampf geheim. Nova merkt sich darum <b>deine eigenen Zauber</b>
+        und rechnet selbst: Schaden und Laufzeit aus der Zauberbeschreibung, dazu deine Zauberkraft.</p>
+    </div>
+    <div>
+      <h3>Das merkt Nova nicht</h3>
+      <ul class="liste">
+        <li>ob ein DoT widerstanden, gebannt oder von einem anderen Spieler überschrieben wurde – oder der Gegner immun ist,</li>
+        <li>Talente, die DoTs stärker machen – die Schätzung liegt dann eher zu niedrig,</li>
+        <li>was ohne eigenen Zauber aufs Ziel kommt: Tiefe Wunden, Entzünden, Gifte, Fallen, Flächenzauber.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8 Plaketten ruhiger -->
+<section class="folie" id="f-plaketten">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">Namensplaketten</p>
+      <h2>Ruhiger und aufgeräumter</h2>
+      <ul class="liste">
+        <li><b>Der Lebensbalken bleibt rot.</b> Die Aggro-Farbe zeigt nur der Bedrohungsstreifen darunter
+          (oder beim Jäger die Zeile mit dem Tier).</li>
+        <li><b>Zahl am Streifen</b> zum Umschalten: Prozent (Grundwert) oder Abstand wie bei BlizzThreatPlates –
+          <code>/nova plates zahl prozent</code> · <code>zahl abstand</code>.</li>
+        <li><b>Gegner stapeln</b> sich übereinander, statt sich zu verdecken – wichtig beim Tanken. Abstand eng, mittel, weit.</li>
+        <li><b>Eigene Zauberleiste</b> unter allen Zeilen: Bild, Name, Fortschritt. Gold = unterbrechbar, grau mit Schild = nicht.</li>
+      </ul>
+    </div>
+    <div class="welt" style="padding-bottom:84px" aria-label="Plakette mit Bedrohungsstreifen">
+      <div class="reihe" style="margin-bottom:70px"><div class="schild">Schaden<small>Streifen unter der Platte</small></div><div class="halter" id="demo-thr"></div></div>
+      <div class="reihe"><div class="schild">Mit DoTs<small>Rest darunter</small></div><div class="halter" id="demo-thr2"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 Karten-Knopf -->
+<section class="folie" id="f-karte">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">Nova-Mate</p>
+      <h2>Karten-Knopf links vom Zahnrad</h2>
+      <ul class="liste">
+        <li>Ein Klick öffnet die Karte – der <b>nächste Klick auf die Karte setzt deinen Wegpunkt</b>.</li>
+        <li>Klick bei offener Karte: zu.</li>
+        <li>Im Kampf passiert nichts. Abschaltbar im Zahnrad.</li>
+      </ul>
+    </div>
+    <div style="display:flex;justify-content:center">
+      <div class="mate" aria-label="Knöpfe oben am Nova-Mate-Fenster">
+        <span class="ico hl" title="Karte">🗺️</span><span class="ico" title="Einstellungen">⚙️</span>
+        <span style="color:#9aa6bb;font-size:14px;margin-left:4px">← neu: Karte</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Holen -->
+<section class="folie" id="f-holen">
+  <div class="innen">
+    <p class="marke">Holen</p>
+    <h2>So kommst du dran</h2>
+    <div class="raster">
+      <div class="karte"><span class="sym">📥</span><h3>In Discord</h3><p>Kanal <b>#nova-addons</b>: Knopf <b>Nova-Addons holen</b> drücken – Nova schickt dir das Paket, nur für dich. Oder <code>/addons</code> tippen.</p></div>
+      <div class="karte"><span class="sym">🪟</span><h3>Windows</h3><p>Zip entpacken, <code>Nova-Installer.bat</code> doppelklicken, <code>j</code> und Enter.</p></div>
+      <div class="karte"><span class="sym">🐧</span><h3>Linux</h3><p>Zip laden, die Zeile aus Novas Antwort ins Terminal einfügen, Enter.</p></div>
+      <div class="karte"><span class="sym">🔁</span><h3>Danach</h3><p><b>WoW ganz neu starten</b> – neue Dateien lädt das Spiel nicht per <code>/reload</code>.</p></div>
+    </div>
+    <p class="klein" style="margin-top:22px">Fragen und Wünsche: Discord <b>#nova-wünsche-fragen</b>. Alles Weitere steht im Nova-Handbuch, Kapitel Namensplaketten.<br>
+      Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit.</p>
+  </div>
+</section>
+
+<script>
+// Anfangsfarben wie im Addon (Nova_Plates/Dots.lua, Art C)
+const F = {
+  verderbnis: "#a866f2", feuerbrand: "#ffb826", pein: "#73d94d", verdammnis: "#33ccbf", lebensentzug: "#ff80e6",
+  blutsauger: "#73b3ff", seelendieb: "#e6e6f2", schmerz: "#a866f2", heiligesFeuer: "#ffe059", schinden: "#59e0f2",
+  seuche: "#73d94d", sterne: "#8ca6ff", mondfeuer: "#7aa3ff", schwarm: "#d9e040", wurzeln: "#4dcc59",
+  krallenhieb: "#ffa633", zerfetzen: "#ebebeb", anspringen: "#4de0d9", schlangenbiss: "#59d959", fluegel: "#bf8cff",
+  verwunden: "#ffd140", erdrosseln: "#ffd140", blutung: "#66d9f2", pyro: "#ffbf26", feuerball: "#f2f2cc", flammenschock: "#ffbf33",
+};
+const KLASSEN = [
+  ["Hexer", [["Verderbnis", F.verderbnis], ["Feuerbrand", F.feuerbrand], ["Fluch der Pein", F.pein], ["Fluch der Verdammnis", F.verdammnis],
+    ["Lebensentzug", F.lebensentzug], ["Blutsauger", F.blutsauger], ["Seelendieb", F.seelendieb]]],
+  ["Druide", [["Mondfeuer", F.mondfeuer], ["Insektenschwarm", F.schwarm], ["Wucherwurzeln", F.wurzeln],
+    ["Krallenhieb", F.krallenhieb], ["Zerfetzen", F.zerfetzen, "Kombo-Punkte"], ["Anspringen", F.anspringen]]],
+  ["Priester", [["Schattenwort: Schmerz", F.schmerz], ["Heiliges Feuer", F.heiligesFeuer], ["Gedankenschinden", F.schinden],
+    ["Verschlingende Seuche", F.seuche, "Untote"], ["Sternensplitter", F.sterne, "Nachtelfen"]]],
+  ["Jäger", [["Schlangenbiss", F.schlangenbiss], ["Stich des Flügeldrachen", F.fluegel, "nach dem Schlaf"]]],
+  ["Schurke", [["Erdrosseln", F.erdrosseln], ["Blutung", F.blutung, "Kombo-Punkte"]]],
+  ["Magier", [["Feuerball", F.feuerball, "Nachbrennen"], ["Pyroschlag", F.pyro, "Nachbrennen"]]],
+  ["Krieger", [["Verwunden", F.verwunden]]],
+  ["Schamane", [["Flammenschock", F.flammenschock]]],
+];
+document.getElementById("klassen").innerHTML = KLASSEN.map(([k, l]) => `<div class="klasse"><h3>${k}</h3>${l.map(([n, c, z]) =>
+  `<span class="chip"><i style="background:repeating-linear-gradient(135deg, ${c} 0 2px, rgba(0,0,0,.6) 2px 4px), ${c}"></i>${n}${z ? ` <em>${z}</em>` : ""}</span>`).join("")}</div>`).join("")
+  + `<div class="klasse" style="opacity:.7"><h3>Paladin</h3><span class="klein">kein eigener DoT</span></div>`;
+
+const kurz = v => v >= 1000 ? (v / 1000).toFixed(1).replace(".", ",") + "K" : String(Math.round(v));
+// hp und dots in % des Höchstlebens; art "a" | "c"; thr = Bedrohungsstreifen {wert 0–200, farbe, wer, zahl}
+function plakette({ name, stufe = 33, hp, mx = 1480, dots = [], art = "c", thr = null }) {
+  let schraffur = "";
+  const summe = dots.reduce((a, d) => a + d.v, 0);
+  if (art === "a" && summe > 0) {
+    const w = Math.min(summe, hp);
+    schraffur = `<div class="dotA" style="left:${hp - w}%;width:${w}%"></div>`;
+  } else {
+    let rechts = hp;
+    for (const d of dots) {
+      const w = Math.min(d.v, rechts); if (w <= 0) break;
+      schraffur += `<div class="dot" style="left:${rechts - w}%;width:${w}%;background:repeating-linear-gradient(135deg, ${d.c} 0 1.2px, rgba(0,0,0,.55) 1.2px 2.6px)"></div>`;
+      rechts -= w;
+    }
+  }
+  const streifen = thr ? `<div class="thr"><i style="width:${thr.wert / 2}%;background:${thr.farbe}"></i></div>
+    <div class="thr-unten"><span style="color:#cfc7b0">${thr.wer}</span><span style="color:${thr.farbe}">${thr.zahl}</span></div>` : "";
+  const rest = art === "c" && summe > 0 ? `<span class="rest" style="top:${thr ? 29 : 14}px">≈ ${kurz(mx * summe / 100)}</span>` : "";
+  return `<div class="pl"><div class="raute"><b>${stufe}</b></div><div class="name">${name}</div><div class="platte"></div>
+    <div class="bar"><div class="fill" style="width:${hp}%"></div>${schraffur}<span class="txt">${kurz(mx * hp / 100)}</span></div>${streifen}${rest}</div>`;
+}
+const setze = (id, p) => { document.getElementById(id).innerHTML = plakette(p); };
+
+const HEXER = [{ v: 14, c: F.verderbnis }, { v: 9, c: F.feuerbrand }, { v: 8, c: F.pein }];
+setze("demo-titel", { name: "Kurzens Medizinmann", hp: 92, dots: HEXER });
+setze("demo-reicht", { name: "Kurzens Medizinmann", hp: 18, dots: [{ v: 12, c: F.verderbnis }, { v: 9, c: F.pein }] });
+setze("demo-a", { name: "Kurzens Medizinmann", hp: 80, dots: HEXER, art: "a" });
+setze("demo-c", { name: "Kurzens Medizinmann", hp: 80, dots: HEXER });
+setze("demo-eule", { name: "Schattenpanther", stufe: 35, hp: 63, mx: 1390, dots: [{ v: 10, c: F.schwarm }, { v: 7, c: F.mondfeuer }] });
+setze("demo-thr", { name: "Dschungelpirscher", stufe: 34, hp: 71, mx: 1210, dots: [],
+  thr: { wert: 120, farbe: "#e0b23a", wer: "Brummbart", zahl: "60 %" } });
+setze("demo-thr2", { name: "Dschungelpirscher", stufe: 34, hp: 54, mx: 1210, dots: [{ v: 13, c: F.schlangenbiss }],
+  thr: { wert: 64, farbe: "#5cb86a", wer: "Brummbart", zahl: "32 %" } });
+
+// Lebendes Beispiel: drei DoTs ticken, das Leben fällt mit, die Schraffur schrumpft; danach von vorn
+const LIVE = [{ v: 14, d: 18, c: F.verderbnis }, { v: 9, d: 15, c: F.feuerbrand }, { v: 8, d: 24, c: F.pein }];
+const bewegt = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+let t0 = performance.now();
+function lauf(now) {
+  const t = ((now - t0) / 1000) % 30;   // 24 s DoTs, 6 s Pause
+  const tick = Math.floor(Math.min(t, 24) / 3) * 3;   // alle 3 s ein Tick
+  let schon = 0;
+  const dots = [];
+  for (const d of LIVE) {
+    const anteil = Math.min(tick, d.d) / d.d;
+    schon += d.v * anteil;
+    if (anteil < 1) dots.push({ v: d.v * (1 - anteil), c: d.c, rest: d.d - tick });
+  }
+  dots.sort((a, b) => b.v - a.v);
+  setze("demo-live", { name: "Kurzens Medizinmann", hp: 92 - schon, dots });
+  if (bewegt) requestAnimationFrame(lauf);
+}
+requestAnimationFrame(lauf);
+
+// Folien-Navigation: Punkte rechts, Pfeiltasten/Bild/Leertaste
+const folien = [...document.querySelectorAll(".folie")];
+const nav = document.getElementById("nav");
+folien.forEach((f, i) => {
+  const b = document.createElement("button");
+  b.setAttribute("aria-label", `Folie ${i + 1}`);
+  b.onclick = () => f.scrollIntoView();
+  nav.appendChild(b);
+});
+const knoepfe = [...nav.children];
+let aktuell = 0;
+const beobachter = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { aktuell = folien.indexOf(e.target); knoepfe.forEach((b, i) => b.classList.toggle("an", i === aktuell)); }
+}), { threshold: 0.55 });
+folien.forEach(f => beobachter.observe(f));
+addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea")) return;
+  const vor = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key);
+  const zurueck = ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key);
+  if (!vor && !zurueck) return;
+  e.preventDefault();
+  folien[Math.max(0, Math.min(folien.length - 1, aktuell + (vor ? 1 : -1)))].scrollIntoView();
+});
+</script>
+</body>
+</html>
