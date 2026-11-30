@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova-Greifenpost Rotkammgebirge #1: Gefährten – Gilde und Gruppe auf Welt- und Minikarte. Dazu: Waffe zurück beim Angeln, Fertigkeits-Platte, Händler-Vorrat.">
+<title>Nova-Greifenpost · Rotkammgebirge #1</title>
+<style>
+:root {
+  color-scheme: dark;
+  --kopf: "Friz Quadrata", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --schrift: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #090b10; --panel: #11151d; --linie: #232a36; --tinte: #ebebf2; --leise: #9aa6bb;
+  --gold: #d6b560; --gold-hell: #f3dc8f; --blau: #7aa3f7; --gruen: #73d98c; --gilde: #40ff40; --freund: #73b8ff;
+}
+* { box-sizing: border-box; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--tinte); font: 17px/1.55 var(--schrift); }
+a { color: var(--blau); }
+.folie { min-height: 100svh; scroll-snap-align: start; display: flex; align-items: center; justify-content: center;
+  padding: 56px 20px 72px; position: relative; border-bottom: 1px solid #12161e; }
+.folie:nth-child(even) { background: radial-gradient(120% 90% at 80% 0%, #121826 0%, var(--bg) 60%); }
+.innen { width: 100%; max-width: 1080px; }
+.zwei { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
+@media (max-width: 860px) { .zwei { grid-template-columns: 1fr; gap: 28px; } body { font-size: 16px; } }
+.marke { font: 600 12px/1 var(--schrift); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+h1 { font: 400 clamp(34px, 6vw, 62px)/1.08 var(--kopf); margin: 0 0 16px; color: var(--gold-hell); }
+h2 { font: 400 clamp(26px, 3.6vw, 38px)/1.15 var(--kopf); margin: 0 0 16px; }
+h3 { font: 400 19px/1.3 var(--kopf); color: var(--gold-hell); margin: 0 0 6px; }
+p { margin: 0 0 14px; color: var(--leise); max-width: 62ch; }
+p b, li b { color: var(--tinte); font-weight: 600; }
+ul.liste { margin: 0; padding: 0; list-style: none; }
+ul.liste li { margin: 0 0 12px; padding-left: 26px; position: relative; color: var(--leise); }
+ul.liste li::before { content: "›"; position: absolute; left: 6px; color: var(--gold); font-weight: 700; }
+.klein { font-size: 13.5px; color: #7c879b; }
+.prototyp { display: inline-block; margin-top: 18px; padding: 7px 12px; border: 1px solid #3a3222; border-radius: 6px;
+  background: #17140d; color: #d9c48a; font-size: 14px; }
+code, kbd { font: 14px/1.3 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; background: #171c26;
+  border: 1px solid var(--linie); border-radius: 5px; padding: 1px 6px; color: #e6e9f2; white-space: nowrap; }
+.raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.karte { background: var(--panel); border: 1px solid var(--linie); border-radius: 10px; padding: 16px 18px; }
+.karte p { margin: 0; font-size: 15px; }
+.karte .sym { font-size: 22px; margin-bottom: 6px; display: block; }
+.karte code { font-size: 12.5px; }
+
+/* Landkarte (gezeichnet, keine Spielgrafik) */
+.land { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 1px solid #2b2618;
+  box-shadow: 0 0 0 1px #000, 0 18px 40px rgba(0,0,0,.45);
+  background:
+    radial-gradient(30% 26% at 24% 30%, #7b6a3e 0%, rgba(123,106,62,0) 70%),
+    radial-gradient(34% 30% at 72% 70%, #5f6b34 0%, rgba(95,107,52,0) 70%),
+    radial-gradient(26% 22% at 78% 22%, #8a5a3a 0%, rgba(138,90,58,0) 70%),
+    radial-gradient(40% 40% at 40% 78%, #4f6a3a 0%, rgba(79,106,58,0) 70%),
+    linear-gradient(160deg, #6e6743 0%, #565a36 45%, #3f4a2c 100%); }
+.land::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(90% 90% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
+.land svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.land .ort { position: absolute; transform: translate(-50%, -50%); font: 400 clamp(11px, 1.3vw, 14px)/1 var(--kopf);
+  color: #f1e6c4; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.6); white-space: nowrap; letter-spacing: .03em; z-index: 1; }
+.land .ort.gross { font-size: clamp(14px, 1.9vw, 20px); color: #ffe7a3; }
+
+/* Siegel aus den echten Texturen (Nova_Gefaehrten/Media) */
+.siegel, .gpunkt { position: absolute; transform: translate(-50%, -50%); z-index: 3; }
+.siegel { width: 42px; height: 42px; }
+.siegel img, .gpunkt img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.siegel b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 15px/1 var(--kopf); color: #fff;
+  text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; }
+.siegel.blass, .gpunkt.blass { opacity: .45; }
+.gpunkt { width: 22px; height: 22px; }
+.glanz { position: absolute; width: 96px; height: 96px; transform: translate(-50%, -50%); z-index: 2; pointer-events: none;
+  animation: puls 1.6s ease-in-out infinite; }
+@keyframes puls { 0%, 100% { opacity: .25; transform: translate(-50%, -50%) scale(.85); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .glanz { animation: none; opacity: .8; } }
+.ich { position: absolute; transform: translate(-50%, -50%) rotate(-30deg); z-index: 4; width: 0; height: 0;
+  border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 20px solid #fff;
+  filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000); }
+
+/* Tooltip wie im Spiel */
+.tip { position: absolute; z-index: 5; background: rgba(8, 10, 16, .94); border: 1px solid #3c4558; border-radius: 4px;
+  padding: 7px 10px; font-size: 13px; line-height: 1.35; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.5); }
+.tip .n { font-weight: 600; font-size: 14px; }
+.tip .s { color: #fff; }
+.tip .w { color: #99a6bf; }
+
+/* Liste an der Weltkarte */
+.mitliste { display: grid; grid-template-columns: 230px 1fr; gap: 0; align-items: stretch; }
+@media (max-width: 560px) { .mitliste { grid-template-columns: 1fr; } }
+.gliste { background: rgba(13, 15, 20, .96); border: 1px solid #38425a; border-radius: 8px 0 0 8px; padding: 10px 10px 8px;
+  font-size: 13px; z-index: 2; }
+@media (max-width: 560px) { .gliste { border-radius: 8px 8px 0 0; } }
+.gliste .kopf { display: flex; justify-content: space-between; align-items: baseline; font: 400 15px var(--kopf); color: var(--gold-hell);
+  margin-bottom: 8px; }
+.gliste .kopf span { color: #99a6bf; font: 600 12px var(--schrift); }
+.gliste .schalter { display: flex; gap: 5px; margin-bottom: 9px; flex-wrap: wrap; }
+.gliste .schalter span { padding: 2px 8px; border-radius: 4px; border: 1px solid; font-size: 12px; }
+.zeile { display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 8px; align-items: center; padding: 5px 4px; border-radius: 5px; }
+.zeile.an { background: rgba(243, 220, 143, .08); box-shadow: inset 0 0 0 1px rgba(243, 220, 143, .35); }
+.zeile .pk { position: relative; width: 20px; height: 20px; grid-row: span 2; }
+.zeile .pk img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zeile .nm { font-weight: 600; }
+.zeile .st { color: #99a6bf; font-size: 12px; text-align: right; }
+.zeile .wo { grid-column: 2 / span 2; color: #99a6bf; font-size: 11.5px; }
+.zeile.ohne { opacity: .55; }
+.gliste .art { font: 600 10.5px var(--schrift); letter-spacing: .12em; text-transform: uppercase; margin: 6px 4px 2px; }
+.mitliste .land { border-radius: 0 10px 10px 0; aspect-ratio: auto; min-height: 340px; }
+@media (max-width: 560px) { .mitliste .land { border-radius: 0 0 10px 10px; } }
+
+/* Minikarte */
+.minibox { display: flex; justify-content: center; }
+.mini { position: relative; width: min(340px, 80vw); aspect-ratio: 1; border-radius: 50%;
+  box-shadow: 0 0 0 4px #1c1710, 0 0 0 6px #8a7340, 0 0 0 8px #120f0a, 0 18px 40px rgba(0,0,0,.5);
+  background:
+    radial-gradient(40% 35% at 30% 35%, #7d6c42 0%, rgba(125,108,66,0) 70%),
+    radial-gradient(45% 40% at 70% 70%, #556536 0%, rgba(85,101,54,0) 70%),
+    linear-gradient(140deg, #6a6440, #4a5432 60%, #3a4529); overflow: visible; }
+.mini .rund { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+.mini svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zeiger { position: absolute; width: 26px; height: 26px; transform: translate(-50%, -50%); z-index: 4; }
+.zeiger img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zeiger .sp { inset: -11px; width: 48px; height: 48px; }
+
+/* Fenster „Waffe zurück“ */
+.schirm { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid #253046;
+  background: radial-gradient(70% 70% at 40% 60%, #2f4a5a 0%, #1b2a33 50%, #0f171c 100%); }
+.schirm .wasser { position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+  background: linear-gradient(180deg, rgba(90,150,170,.35), rgba(20,50,70,.75)); }
+.schirm .drittel { position: absolute; top: 0; bottom: 0; left: 66.66%; right: 0; border-left: 1px dashed rgba(243,220,143,.35);
+  background: rgba(243,220,143,.04); }
+.schirm .drittel span { position: absolute; top: 8px; right: 10px; font-size: 11px; color: rgba(243,220,143,.7); letter-spacing: .08em; text-transform: uppercase; }
+.schirm .schwimmer { position: absolute; left: 34%; top: 66%; width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff 0 20%, #d33 25% 60%, #7a1010 100%); box-shadow: 0 0 0 1px #000; }
+.schirm .leiste { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; gap: 4px; }
+.schirm .leiste i { width: 24px; height: 24px; border: 1px solid #4b4330; border-radius: 3px; background: #1a1712; font-style: normal;
+  display: grid; place-items: center; font-size: 11px; color: #cdbf95; }
+.schirm .leiste i.an { border-color: var(--gold); box-shadow: 0 0 8px rgba(214,181,96,.6); }
+.platz { position: absolute; right: 6%; top: 56%; width: 18%; height: 9%; border: 1px solid var(--gold);
+  background: rgba(18, 20, 28, .9); box-shadow: 0 0 10px rgba(214,181,96,.5); }
+.hinweis { position: relative; display: flex; align-items: center; gap: 0; height: 46px; margin: 14px 0 0 auto; width: max-content;
+  background: linear-gradient(180deg, rgba(26,31,43,.97), rgba(10,13,18,.97)); border: 1px solid #38425a;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #000, 0 10px 24px rgba(0,0,0,.45); }
+.hinweis::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, #f2d173, #9e7a38); }
+.hinweis .bild { position: relative; margin-left: 9px; width: 34px; height: 34px; background: #9e8042; padding: 1px; flex: none; }
+.hinweis .bild span { display: grid; place-items: center; width: 32px; height: 32px; background: radial-gradient(circle at 35% 30%, #3b3f4a, #15171c);
+  font-size: 18px; }
+.hinweis .bild i { position: absolute; right: -5px; bottom: -4px; width: 16px; height: 16px; background: #9e8042; padding: 1px; font-style: normal;
+  display: grid; place-items: center; font-size: 10px; }
+.hinweis .bild i b { display: grid; place-items: center; width: 14px; height: 14px; background: #1d2027; }
+.hinweis .tx { margin-left: 9px; min-width: 120px; max-width: 250px; line-height: 1.2; }
+.hinweis .t1 { font: 600 13.5px var(--kopf); color: #f2d173; white-space: nowrap; }
+.hinweis .t2 { font-size: 11.5px; color: #99a6bf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.hinweis .kappe { margin-left: 12px; padding: 1px 6px; height: 18px; display: grid; place-items: center; background: #212635; border: 1px solid #5b6b8f;
+  font-size: 11px; color: #f2f2f8; white-space: nowrap; }
+.hinweis .kappe { cursor: pointer; }
+.hinweis .kappe:hover { background: #333b4f; border-color: #f2d173; }
+.hinweis .x { color: #99a6bf; font-size: 17px; width: 22px; text-align: center; margin: 0 4px; }
+.taste { display: inline-flex; gap: 6px; align-items: center; }
+.taste kbd { font: 600 15px var(--schrift); padding: 4px 10px; border-bottom-width: 3px; }
+
+/* Beute-Platte im gemalten Rahmen */
+.beute { position: relative; width: min(520px, 100%); aspect-ratio: 624 / 300; margin: 0 auto; }
+.beute img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.beute .bild { position: absolute; left: 9.5%; top: 36.5%; width: 12.6%; aspect-ratio: 1; display: grid; place-items: center;
+  font-size: clamp(22px, 4.4vw, 38px); }
+.beute .text { position: absolute; left: 26%; right: 13%; top: 36%; bottom: 36%; display: flex; align-items: center;
+  font: 400 clamp(16px, 2.8vw, 24px)/1 var(--kopf); text-shadow: 0 1px 2px #000; white-space: nowrap; }
+.beute .text .f { color: #8cb3ff; }
+.beute .text .p { color: #d0d4dc; margin-left: .7em; }
+.stapel { display: grid; gap: 10px; }
+.stapel .beute:nth-child(2) { opacity: .55; transform: scale(.92); }
+
+/* Navigation */
+.nav { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px; z-index: 10; }
+.nav button { width: 11px; height: 11px; border-radius: 50%; border: 1px solid #6b5a33; background: transparent; padding: 0; cursor: pointer; }
+.nav button.an { background: var(--gold); border-color: var(--gold); }
+@media (max-width: 860px) { .nav { display: none; } }
+.weiter { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: #6c778a; font-size: 13px; }
+.legende { display: flex; gap: 22px; flex-wrap: wrap; margin: 4px 0 18px; }
+.legende div { display: flex; align-items: center; gap: 10px; color: var(--leise); font-size: 15px; }
+.legende .muster { position: relative; flex: none; }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Folien"></nav>
+
+<!-- 1 Titel -->
+<section class="folie" id="f-titel">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">Nova-Greifenpost · Push 48</p>
+      <h1>Rotkammgebirge #1</h1>
+      <p style="font-size:20px;color:#cfd5e2">Wo stecken die anderen? Neu: <b>Gefährten</b> – deine Gruppe und deine Gilde auf der Karte.</p>
+      <p>Jeder mit Nova teilt seine Lage, Nova zeichnet die Siegel – auf der Weltkarte, auf der Minikarte und in einer Liste
+        zum Draufklicken. Dazu: Waffe zurück beim Angeln, eine Platte für jeden Fertigkeitspunkt und ein ehrlicherer Händler-Vorrat.</p>
+      <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+    </div>
+    <div class="land" id="karte-titel" aria-label="Gezeichnete Karte mit Gruppen-Siegeln und Gildenpunkten"></div>
+  </div>
+  <span class="weiter">↓ weiter mit Pfeiltaste, Leertaste oder Scrollen</span>
+</section>
+
+<!-- 2 Siegel und Punkte -->
+<section class="folie" id="f-siegel">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">Gefährten · Weltkarte</p>
+      <h2>Siegel für die Gruppe, Punkte für die Gilde</h2>
+      <div class="legende">
+        <div><span class="muster" id="leg-siegel" style="width:42px;height:42px"></span>Gruppe</div>
+        <div><span class="muster" id="leg-punkt" style="width:22px;height:22px"></span>Gilde</div>
+      </div>
+      <ul class="liste">
+        <li><b>Siegel:</b> dunkle Scheibe mit dem Anfangsbuchstaben, Ring in Klassenfarbe, goldener Rand.</li>
+        <li><b>Gildenpunkt:</b> Klassenfarbe mit grünem Ring.</li>
+        <li><b>Maus drauf</b> zeigt Name, Stufe, Klasse und wo.</li>
+        <li>Wer länger nichts meldet, wird <b>blass</b> und ist nach drei Minuten weg.</li>
+        <li>Auch auf der Kontinentkarte – und zuverlässig, wenn das Spiel einen Mitspieler gerade verschluckt.</li>
+      </ul>
+    </div>
+    <div class="land" id="karte-siegel" aria-label="Karte mit Tooltip über einem Siegel"></div>
+  </div>
+</section>
+
+<!-- 3 Liste -->
+<section class="folie" id="f-liste">
+  <div class="innen">
+    <p class="marke">Gefährten · Liste an der Weltkarte</p>
+    <h2>Wer ist online – ein Klick, und die Karte springt hin</h2>
+    <div class="mitliste" style="margin:18px 0 18px">
+      <div class="gliste" id="liste" aria-label="Liste Gefährten"></div>
+      <div class="land" id="karte-liste" aria-label="Karte nach dem Klick: das Siegel leuchtet golden"></div>
+    </div>
+    <div class="raster">
+      <div class="karte"><span class="sym">👆</span><h3>Klick auf einen Namen</h3><p>Die Karte geht in sein Gebiet, sein Siegel leuchtet fünf Sekunden golden.</p></div>
+      <div class="karte"><span class="sym">🎚️</span><h3>Gruppe · Gilde · Freunde</h3><p>Einzeln an und aus – gilt auch für die Siegel auf den Karten.</p></div>
+      <div class="karte"><span class="sym">🌫️</span><h3>Ohne Nova</h3><p>Steht blass darunter, nur mit seinem Gebiet. Klick führt trotzdem hin.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Minikarte -->
+<section class="folie" id="f-mini">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">Gefährten · Minikarte</p>
+      <h2>Am Rand zeigt eine Goldspitze die Richtung</h2>
+      <ul class="liste">
+        <li>In Reichweite: <b>Siegel und Punkte</b> wie auf der Weltkarte.</li>
+        <li>Weiter weg: ein Punkt <b>am Rand</b>, die goldene Spitze zeigt, wo er steckt.</li>
+        <li>Grundwert: Randzeiger nur für die Gruppe. <code>/nova gefaehrten rand alle</code> nimmt die Gilde dazu,
+          <code>rand aus</code> lässt sie weg.</li>
+      </ul>
+    </div>
+    <div class="minibox"><div class="mini" id="mini" aria-label="Minikarte mit Siegeln und Randzeigern"></div></div>
+  </div>
+</section>
+
+<!-- 5 Teilen -->
+<section class="folie" id="f-teilen">
+  <div class="innen">
+    <p class="marke">Gefährten · Ehrlich gesagt</p>
+    <h2>Es klappt nur mit Nova – und du entscheidest, wer dich sieht</h2>
+    <div class="raster" style="margin-top:18px">
+      <div class="karte"><span class="sym">📡</span><h3>Jeder meldet sich selbst</h3><p>Nova schickt deine Lage an Gruppe und Gilde – alle 5 Sekunden beim Laufen, alle 30 im Stehen. Wer kein Nova hat, erscheint nicht als Siegel.</p></div>
+      <div class="karte"><span class="sym">🏰</span><h3>Im Dungeon</h3><p>Dort gibt das Spiel keine Lage her. Die Liste sagt dann nur „Dungeon: …“.</p></div>
+      <div class="karte"><span class="sym">🙈</span><h3>Nicht gesehen werden</h3><p><code>/nova gefaehrten teilen aus</code> – niemand sieht dich.<br><code>/nova gefaehrten gilde aus</code> – nur noch die Gruppe.</p></div>
+      <div class="karte"><span class="sym">🔒</span><h3>Nichts sonst</h3><p>Nur Karte und Koordinaten, Klasse und Stufe. Kein Gold, kein Inventar, nichts ins Internet.</p></div>
+    </div>
+    <p class="klein" style="margin-top:18px">Blizzards eigene Gruppenpunkte bleiben stehen – für alle, die Nova (noch) nicht haben.</p>
+  </div>
+</section>
+
+<!-- 6 Angeln -->
+<section class="folie" id="f-angeln">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">Angeln</p>
+      <h2>Waffe zurück mit Umschalt</h2>
+      <p class="taste"><kbd>⇧ Umschalt</kbd> + <kbd>Angel-Taste</kbd></p>
+      <ul class="liste">
+        <li>Legt die Waffe wieder an, die du vor der Angel hattest – <b>auch Einhandwaffe mit Schild</b>, auch mitten im Kampf.</li>
+        <li>Die Angel-Taste legt die <b>Angel selbst an</b>, wenn sie noch im Rucksack liegt.</li>
+        <li>Solange die Angel in der Hand ist, erinnert ein <b>kleines Fenster im rechten Drittel</b> daran. Ziehbar, × schließt es bis zum nächsten Mal.</li>
+        <li>Die <b>Taste im Fenster ist ein Knopf</b>: draufklicken legt die Waffe genauso an.</li>
+      </ul>
+      <p class="klein">Liegt die Angel auf Umschalt+1 bis 6, überdeckt Nova dort Blizzards Leistenwechsel – deine Tastenbelegung bleibt.</p>
+    </div>
+    <div>
+      <div class="schirm" aria-label="Bildschirm beim Angeln: das Hinweisfenster sitzt im rechten Drittel">
+        <div class="wasser"></div>
+        <div class="drittel"><span>rechtes Drittel</span></div>
+        <div class="schwimmer"></div>
+        <div class="platz"></div>
+        <div class="leiste"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class="an">6</i></div>
+      </div>
+      <div class="hinweis" aria-label="Das Hinweisfenster in Originalgröße">
+        <div class="bild"><span>🗡️</span><i><b>📘</b></i></div>
+        <div class="tx"><div class="t1">Waffe zurück</div><div class="t2">Räuberkurzschwert + Zwergischer Foliant</div></div>
+        <div class="kappe">Umschalt+6</div>
+        <div class="x">×</div>
+      </div>
+      <p class="klein" style="text-align:right;margin:6px 0 0 auto">Das Fenster in Originalgröße</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Fertigkeit -->
+<section class="folie" id="f-fertigkeit">
+  <div class="innen zwei">
+    <div>
+      <p class="marke">Nova-Mate · Beute-Einblendung</p>
+      <h2>Jeder Fertigkeitspunkt ein kleiner Fund</h2>
+      <ul class="liste">
+        <li>Steigt eine Fertigkeit, gleitet eine Platte herein – <b>wie bei Beute</b>, im gemalten Rahmen.</li>
+        <li>Sie zeigt nur den Punkt, <b>„+1“</b>, nicht den ganzen Stand. Kommen mehrere schnell hintereinander, zählt sie hoch.</li>
+        <li>Zahnrad → Beute → „Fertigkeit gestiegen“: <b>alle</b>, <b>nur Berufe</b> oder <b>aus</b>.</li>
+      </ul>
+    </div>
+    <div class="stapel">
+      <div class="beute"><img src="bilder/rotkammgebirge-1/rahmen_gemalt.png" alt=""><div class="bild">🎣</div>
+        <div class="text"><span class="f">Angeln</span><span class="p">+1</span></div></div>
+      <div class="beute"><img src="bilder/rotkammgebirge-1/rahmen_gemalt.png" alt=""><div class="bild">⚗️</div>
+        <div class="text"><span class="f">Alchemie</span><span class="p">+2</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 Kleinkram -->
+<section class="folie" id="f-klein">
+  <div class="innen">
+    <p class="marke">Außerdem</p>
+    <h2>Händler und Wegweiser</h2>
+    <div class="raster" style="margin-top:18px">
+      <div class="karte"><span class="sym">🛒</span><h3>„Jetzt auffüllen“ erklärt sich</h3><p>Kauft Nova nichts, sagt sie warum: führt er nicht, genug dabei, nur gegen Marken, ausverkauft.</p></div>
+      <div class="karte"><span class="sym">🛒</span><h3>Kein Doppelkauf</h3><p>Ein zweiter Klick, während Nova noch kauft, kauft nicht noch einmal. Gibt der Händler mehr als bestellt, sagt sie es.</p></div>
+      <div class="karte"><span class="sym">🧭</span><h3>WaypointUI stört nicht mehr</h3><p>Dessen Pfeil und Marken nehmen keine Maus mehr – das Drehen mit der rechten Maustaste hängt nicht mehr.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 Holen -->
+<section class="folie" id="f-holen">
+  <div class="innen">
+    <p class="marke">Holen</p>
+    <h2>So kommst du dran</h2>
+    <div class="raster">
+      <div class="karte"><span class="sym">📥</span><h3>In Discord</h3><p>Kanal <b>#nova-addons</b>: Knopf <b>Nova-Addons holen</b> drücken – Nova schickt dir das Paket, nur für dich. Oder <code>/addons</code> tippen.</p></div>
+      <div class="karte"><span class="sym">🪟</span><h3>Windows</h3><p>Zip entpacken, <code>Nova-Installer.bat</code> doppelklicken, <code>j</code> und Enter.</p></div>
+      <div class="karte"><span class="sym">🐧</span><h3>Linux</h3><p>Zip laden, die Zeile aus Novas Antwort ins Terminal einfügen, Enter.</p></div>
+      <div class="karte"><span class="sym">🔁</span><h3>Danach</h3><p><b>WoW ganz neu starten</b> – ein neues Addon (Gefährten) lädt das Spiel nicht per <code>/reload</code>. In der Addon-Liste muss „Nova Gefährten“ an sein.</p></div>
+    </div>
+    <p class="klein" style="margin-top:22px">Fragen und Wünsche: Discord <b>#nova-wünsche-fragen</b>. Alles Weitere steht im Nova-Handbuch, Kapitel 11 „Gefährten“.<br>
+      Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit.</p>
+  </div>
+</section>
+
+<script>
+const B = "bilder/rotkammgebirge-1/";
+const KF = { druide: "#ff7d0a", jaeger: "#abd473", magier: "#69ccf0", paladin: "#f58cba", priester: "#ffffff",
+  schurke: "#fff569", schamane: "#0070de", hexer: "#9482c9", krieger: "#c79c6e" };
+const KN = { druide: "Druide", jaeger: "Jäger", magier: "Magier", paladin: "Paladin", priester: "Priester",
+  schurke: "Schurke", schamane: "Schamane", hexer: "Hexer", krieger: "Krieger" };
+
+const siegel = (x, y, name, k, blass) => `<span class="siegel${blass ? " blass" : ""}" style="left:${x}%;top:${y}%" title="${name}">
+  <img src="${B}siegel_scheibe.png" alt=""><img src="${B}siegel_${k}.png" alt=""><img src="${B}siegel_gold.png" alt=""><b>${name[0]}</b></span>`;
+const punkt = (x, y, name, k, blass, ring = "gilde") => `<span class="gpunkt${blass ? " blass" : ""}" style="left:${x}%;top:${y}%" title="${name}">
+  <img src="${B}punkt_${k}.png" alt=""><img src="${B}ring_${ring}.png" alt=""></span>`;
+const glanz = (x, y) => `<img class="glanz" src="${B}glanz.png" alt="" style="left:${x}%;top:${y}%">`;
+const ort = (x, y, n, gross) => `<span class="ort${gross ? " gross" : ""}" style="left:${x}%;top:${y}%">${n}</span>`;
+// Wege und Wasser, nur gezeichnet
+const WEGE = `<svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-10 210 C 60 190, 90 240, 160 220 S 260 170, 410 190" fill="none" stroke="#3d6f8a" stroke-width="9" opacity=".75"/>
+  <path d="M-10 210 C 60 190, 90 240, 160 220 S 260 170, 410 190" fill="none" stroke="#7fb3c9" stroke-width="2" opacity=".5"/>
+  <path d="M40 40 C 110 80, 140 70, 190 120 S 280 150, 360 90" fill="none" stroke="#c9b27a" stroke-width="2.4" stroke-dasharray="7 5" opacity=".7"/>
+  <path d="M190 120 C 200 170, 230 230, 250 300" fill="none" stroke="#c9b27a" stroke-width="2.4" stroke-dasharray="7 5" opacity=".7"/>
+  <path d="M300 20 l14 -14 l14 14 l12 -10 l16 18" fill="none" stroke="#2a2216" stroke-width="3" opacity=".5"/>
+  <path d="M20 120 l10 -10 l10 10 l9 -8 l12 13" fill="none" stroke="#2a2216" stroke-width="3" opacity=".45"/>
+</svg>`;
+
+document.getElementById("karte-titel").innerHTML = WEGE
+  + ort(22, 18, "Rotkammgebirge", true) + ort(70, 82, "Seenhain") + ort(78, 36, "Steinwachtfeste")
+  + siegel(46, 42, "Brummbart", "krieger") + siegel(54, 50, "Liora", "priester") + siegel(41, 56, "Kaelthos", "magier")
+  + siegel(60, 39, "Mirelle", "druide")
+  + punkt(18, 68, "Tharok", "jaeger") + punkt(82, 60, "Ysolde", "paladin") + punkt(27, 40, "Grimwald", "hexer")
+  + punkt(73, 18, "Fenja", "schurke", true)
+  + `<span class="ich" style="left:50%;top:47%"></span>`;
+
+document.getElementById("karte-siegel").innerHTML = WEGE
+  + ort(30, 14, "Dämmerwald", true) + ort(74, 84, "Dunkelhain")
+  + siegel(38, 52, "Brummbart", "krieger") + siegel(62, 62, "Liora", "priester", true)
+  + punkt(70, 34, "Ysolde", "paladin") + punkt(22, 74, "Tharok", "jaeger")
+  + `<div class="tip" style="left:43%;top:24%"><div class="n" style="color:${KF.krieger}">Brummbart</div>
+     <div class="s">Stufe 31 Krieger · Gruppe</div><div class="w">Dämmerwald · 38 m · vor 3 s</div></div>`
+  + `<div class="tip" style="left:47%;top:72%"><div class="n" style="color:#ddd">Liora</div>
+     <div class="s">Stufe 30 Priester · Gruppe</div><div class="w">Dunkelhain · vor 2 min – Meldung alt</div></div>`;
+
+const leg = id => document.getElementById(id);
+leg("leg-siegel").innerHTML = siegel(50, 50, "Brummbart", "krieger");
+leg("leg-punkt").innerHTML = punkt(50, 50, "Ysolde", "paladin");
+
+// Liste wie Liste.lua: Kopf, Schalter, Zeilen (Punkt + Ring der Art, Name in Klassenfarbe, Stufe, Gebiet · Meter)
+const zeile = (n, k, st, wo, art, an, ohne) => `<div class="zeile${an ? " an" : ""}${ohne ? " ohne" : ""}">
+  <span class="pk"><img src="${B}punkt_${k}.png" alt=""><img src="${B}ring_${art}.png" alt=""></span>
+  <span class="nm" style="color:${KF[k]}">${n}</span><span class="st">${st}</span><span class="wo">${wo}</span></div>`;
+document.getElementById("liste").innerHTML = `<div class="kopf">Gefährten <span>7&nbsp;&nbsp;–</span></div>
+  <div class="schalter"><span style="color:#f2d166;border-color:#8a7a3a">Gruppe 3</span><span style="color:#40ff40;border-color:#2e7a2e">Gilde 3</span><span style="color:#73b8ff;border-color:#2f5d8a">Freunde 1</span></div>
+  <div class="art" style="color:#f2d166">Gruppe</div>
+  ${zeile("Brummbart", "krieger", 31, "Rotkammgebirge · 42 m", "gruppe")}
+  ${zeile("Kaelthos", "magier", 30, "Seenhain · 612 m", "gruppe", true)}
+  ${zeile("Liora", "priester", 30, "Dungeon: Todesminen", "gruppe")}
+  <div class="art" style="color:#40ff40">Gilde</div>
+  ${zeile("Ysolde", "paladin", 27, "Westfall · 2140 m", "gilde")}
+  ${zeile("Tharok", "jaeger", 34, "Dämmerwald · 1380 m", "gilde")}
+  ${zeile("Grimwald", "hexer", 22, "Loch Modan · ohne Nova", "gilde", false, true)}
+  <div class="art" style="color:#73b8ff">Freunde</div>
+  ${zeile("Fenja", "schurke", 29, "Sturmwind · ohne Nova", "freunde", false, true)}`;
+
+document.getElementById("karte-liste").innerHTML = WEGE
+  + ort(30, 12, "Seenhain", true) + ort(80, 88, "Rotkammgebirge")
+  + glanz(58, 46) + siegel(58, 46, "Kaelthos", "magier")
+  + `<div class="tip" style="left:63%;top:20%"><div class="n" style="color:${KF.magier}">Kaelthos</div>
+     <div class="s">Stufe 30 Magier · Gruppe</div><div class="w">Seenhain · 612 m · vor 4 s</div></div>`;
+
+// Minikarte: Mitte = du; innen Siegel/Punkt; außen Randzeiger (Punkt + Goldspitze nach außen)
+function rand(winkel, k) {
+  const a = (winkel - 90) * Math.PI / 180;
+  const x = 50 + 45 * Math.cos(a), y = 50 + 45 * Math.sin(a);
+  return `<span class="zeiger" style="left:${x}%;top:${y}%"><img class="sp" src="${B}spitze.png" alt="" style="transform:rotate(${winkel}deg)">
+    <img src="${B}punkt_${k}.png" alt=""></span>`;
+}
+document.getElementById("mini").innerHTML = `<div class="rund">${WEGE}
+  ${siegel(36, 40, "Brummbart", "krieger")}${punkt(64, 62, "Ysolde", "paladin")}</div>
+  <span class="ich" style="left:50%;top:50%;transform:translate(-50%,-50%) rotate(20deg)"></span>
+  ${rand(48, "magier")}${rand(205, "priester")}`;
+
+// Folien-Navigation: Punkte rechts, Pfeiltasten/Bild/Leertaste
+const folien = [...document.querySelectorAll(".folie")];
+const nav = document.getElementById("nav");
+folien.forEach((f, i) => {
+  const b = document.createElement("button");
+  b.setAttribute("aria-label", `Folie ${i + 1}`);
+  b.onclick = () => f.scrollIntoView();
+  nav.appendChild(b);
+});
+const knoepfe = [...nav.children];
+let aktuell = 0;
+const beobachter = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { aktuell = folien.indexOf(e.target); knoepfe.forEach((b, i) => b.classList.toggle("an", i === aktuell)); }
+}), { threshold: 0.55 });
+folien.forEach(f => beobachter.observe(f));
+addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea")) return;
+  const vor = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key);
+  const zurueck = ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key);
+  if (!vor && !zurueck) return;
+  e.preventDefault();
+  folien[Math.max(0, Math.min(folien.length - 1, aktuell + (vor ? 1 : -1)))].scrollIntoView();
+});
+</script>
+</body>
+</html>
