@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova-Greifenpost Tanaris #1: Farmen mit Uhr und Beutewert, Heiliger Schild für Paladine, Händlertafel aus Holz und Eisen, Suche in den Einstellungen, neue Würfel-Tasten und mehr.">
+<title>Nova-Greifenpost · Tanaris #1</title>
+<style>
+:root {
+  color-scheme: dark;
+  --kopf: "Friz Quadrata", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --schrift: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #0d0a07; --panel: #17120d; --linie: #352a1d; --tinte: #f3ecdf; --leise: #b9ab95;
+  --gold: #dcae55; --gold-hell: #f7dc97; --gruen: #7fd38a; --rot: #e0594f;
+  --z: 1;                                       /* Vergrößerung der Spielfenster, setzt das Skript */
+}
+/* Alles hängt an rem: wächst mit dem Bildschirm, damit es auch auf 4K groß bleibt */
+html { font-size: clamp(16px, min(1.3vw, 2.32vh), 60px); scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tinte); font: 1rem/1.5 var(--schrift); }
+.folie { min-height: 100svh; scroll-snap-align: start; display: flex; align-items: center; justify-content: center;
+  padding: 1.6rem 2.8rem; position: relative; overflow: hidden; border-bottom: 1px solid #1d160e; }
+.folie:nth-of-type(even) { background: radial-gradient(110% 90% at 85% 0%, #2a1e10 0%, var(--bg) 62%); }
+.innen { width: 100%; max-width: 70rem; }
+.zwei { display: grid; grid-template-columns: 1fr 1.08fr; gap: 2.6rem; align-items: center; }
+.zwei > * { min-width: 0; }
+.marke { font-weight: 600; font-size: .95rem; color: var(--gold); margin: 0 0 .7rem; }
+.neu, .bald { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .8rem;
+  background: #33270f; border: 1px solid #7a6230; color: var(--gold-hell); }
+h1 { font: 400 4.6rem/1.05 var(--kopf); margin: 0 0 1rem; color: var(--gold-hell); }
+h2 { font: 400 2.6rem/1.14 var(--kopf); margin: 0 0 1.1rem; text-wrap: balance; }
+h3 { font: 400 1.3rem/1.25 var(--kopf); color: var(--gold-hell); margin: 0 0 .35rem; }
+p { margin: 0 0 .9rem; color: var(--leise); max-width: 60ch; }
+b { color: var(--tinte); font-weight: 600; }
+.lock { font-size: 1.35rem; line-height: 1.4; color: #e0d5c1; }
+ul.liste { margin: 0 0 1rem; padding: 0; list-style: none; }
+ul.liste li { margin: 0 0 .75rem; padding-left: 1.5rem; position: relative; color: var(--leise); }
+ul.liste li::before { content: ""; position: absolute; left: .2rem; top: .52em; width: .5rem; height: .5rem; background: var(--gold); transform: rotate(45deg); }
+.klein { font-size: .88rem; color: #a0917a; }
+code { font: .88em/1.3 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; background: #241b12; border: 1px solid var(--linie);
+  border-radius: .3rem; padding: .05rem .4rem; color: #f3e6cd; white-space: nowrap; }
+.prototyp { display: inline-block; margin-top: .6rem; padding: .45rem .8rem; border: 1px solid #54421f; border-radius: .35rem; background: #1e170b; color: #e3cb8d; font-size: .92rem; }
+.raster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.karte { background: var(--panel); border: 1px solid var(--linie); border-radius: .5rem; padding: 1.2rem 1.3rem; }
+.karte p { margin: 0; font-size: 1.08rem; }
+.buehne { position: relative; border-radius: .6rem; padding: 1.8rem 1.2rem 1.3rem; display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+  background: radial-gradient(90% 70% at 25% 0, #7d7148, transparent 65%), radial-gradient(90% 70% at 90% 100%, #5f4527, transparent 65%), #40412b; }
+.knopfreihe { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; }
+.knopfreihe button { font: 1rem var(--schrift); background: #17120dd9; color: #f0e6d3; border: 1px solid #7a6641; border-radius: .3rem; padding: .45rem .95rem; cursor: pointer; }
+.knopfreihe button:hover { border-color: var(--gold-hell); }
+.knopfreihe button[aria-pressed=true] { background: #5c4417; border-color: var(--gold-hell); color: #fff; }
+:focus-visible { outline: 2px solid var(--gold-hell); outline-offset: 2px; }
+
+/* ---------- Spielfenster: feste Maße wie im Spiel, vergrößert mit --z ---------- */
+.spiel { zoom: var(--z); font-family: var(--kopf); line-height: 1.4; position: relative; font-variant-numeric: lining-nums tabular-nums; }
+.spiel button { font: inherit; cursor: pointer; }
+.g { color: #ffd24a; } .si { color: #dcdcd6; } .ku { color: #eba06a; }
+
+/* ---------- Farmen: Sammlertasche ---------- */
+.farm { --bl: #a9c98a; --gn: #a5d676; --t: #f4e6cb; --d: #cdae87; --a: #f2c879; --r: #ffe6b41f; width: 456px; height: 536px; padding: 54px 36px 34px; display: flex; flex-direction: column;
+  color: var(--t); background: url(bilder/tanaris-1/leder.webp) 0 0/100% 100%; font-size: 13px; }
+.farm .kopf { display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: var(--a); }
+.farm .kopf .ver { background: none; border: 0; padding: 0; font-size: 12.5px; color: var(--bl); }
+.farm .kopf em { font-style: normal; margin-left: auto; font-size: 12.5px; color: var(--d); }
+.farm .oben { display: flex; justify-content: space-between; }
+.farm .gross { font-size: 27px; line-height: 1.2; margin-top: 3px; }
+.farm small { font-size: 12px; color: var(--d); }
+.farm .beutel { text-align: right; padding-top: 6px; } .farm .beutel b { display: block; font-weight: 400; font-size: 15px; }
+.farm .drei { display: grid; grid-template-columns: repeat(3, 1fr); margin: 5px 0 4px; } .farm .drei b { display: block; font-weight: 400; font-size: 15px; line-height: 1.15; }
+.farm .sp { display: flex; font-size: 11.5px; color: var(--d); border-bottom: 1px solid var(--r); padding-bottom: 2px; min-height: 19px; }
+.farm .sp span:first-child { flex: 1; } .farm .sp span + span, .farm .w { width: 68px; text-align: right; white-space: nowrap; }
+.farm .li { flex: 1; min-height: 0; overflow: hidden; }
+.farm .zl { display: flex; align-items: center; gap: 8px; height: 27px; border-bottom: 1px solid var(--r); }
+.farm .zl.hoch { height: 37px; }
+.farm .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; } .farm .n small { display: block; font-size: 11px; }
+.farm .zl .w { font-size: 12.5px; } .farm .m { font-size: 12.5px; color: var(--d); min-width: 26px; text-align: right; } .farm .m i { font-style: normal; color: var(--gn); }
+.farm .matt { opacity: .5; } .farm .frisch { animation: frisch 1.6s ease-out; }
+@keyframes frisch { from { background: #a5d67666; } to { background: transparent; } }
+/* Symbole: Bogen 4 × 4 von Athena, --s = Nummer 0–15 */
+.ic { width: 23px; height: 23px; flex: none; display: inline-block; border: 1px solid var(--q, #7d7666);
+  background: #1a1712 url(bilder/tanaris-1/symbole.webp) calc(mod(var(--s), 4) / 3 * 100%) calc(round(down, var(--s) / 4, 1) / 3 * 100%) / 400% 400%; }
+.lk { width: 11px; height: 11px; padding: 0 !important; border: 1px solid #8a8f9c99 !important; margin-left: 4px; align-self: center; background: var(--p) !important; }
+.lk:hover { border-color: #fff !important; } .farm[data-look=leder] .lk[data-k=leder], .farm.schl .lk[data-k=schlicht], .farm.brett .lk[data-k=tafel] { border-color: var(--a) !important; box-shadow: 0 0 0 1px var(--a); }
+.q2 { color: #5dfb3f; --q: #5dfb3f; } .q3 { color: #6db4ff; --q: #6db4ff; }
+.farm .weck { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--d); margin-top: 4px; } .farm .weck span:nth-child(2) { flex: 1; }
+.farm .weck button { width: 34px; padding: 1px 0; }
+.farm .st { display: flex; justify-content: space-between; font-size: 12px; margin: 4px 0 5px; color: var(--d); } .farm .st b { font-weight: 400; color: var(--gn); }
+.farm .tas { display: flex; gap: 8px; } .farm .tas button { flex: 1; font-size: 14px; padding: 4px 0 5px; }
+.leder { color: #fbeccb; background: linear-gradient(#8a5a33, #60391d); border: 1px solid #2b170a; border-radius: 7px; box-shadow: 0 2px 3px #0007; }
+.leder:hover { filter: brightness(1.15); } .leder.gr { background: linear-gradient(#5e7a3a, #3b5222); } .leder.go { background: linear-gradient(#a8772b, #74490f); }
+/* Schlicht und Händlertafel: Farben und Maße aus Nova_Farm/Kleid.lua und Fenster.lua */
+.farm.ohne { width: 384px; height: 476px; padding: 5px 14px 12px; background: none; }
+.farm.ohne .leder { border-radius: 0; border: 1px solid #ffffff38; box-shadow: 0 2px #080a0d; background: var(--k1); color: var(--t); }
+.farm.ohne .leder.gr { background: var(--k2); } .farm.ohne .leder.go { background: var(--k3); }
+.farm.schl { --t: #edf0f5; --d: #8a8f9c; --a: #d9bd75; --bl: #7aa3f7; --gn: #73d98c; --r: #ffffff12; --k1: #4a5263; --k2: #386b4a; --k3: #755e30;
+  background: #0e1117f7; box-shadow: 0 0 0 1px #ffffff1a, 0 10px 28px #0009; }
+.farm.schl::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: #d9bd7599; }
+.farm.brett { --t: #f2e6cf; --d: #c2ad8c; --a: #ffd140; --bl: #9ec7f2; --gn: #8cdb80; --r: #ffe6b81f; --k1: #3d3c3c; --k2: #385c33; --k3: #704f1f; }
+.kleider { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 1rem; } .kleider > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; } .kleider .buehne { justify-content: center; padding: 1rem .6rem; }
+.kleider h3 { margin-top: .7rem; } .kleider p { margin: 0; }
+.alarm { position: absolute; left: 50%; transform: translateX(-50%); top: 150px; width: 372px; height: 112px; padding: 14px 14px 12px; color: #f4e6cb; background: #17110bf7; border: 1px solid #dcae55;
+  box-shadow: 0 10px 30px #000b; display: grid; grid-template-columns: 40px 1fr; gap: 0 12px; font-size: 13px; }
+.alarm .ic { width: 40px; height: 40px; } .alarm h4 { margin: 0; font-weight: 400; font-size: 16px; color: #f2c879; line-height: 1.3; }
+.alarm .tas { grid-column: 1/3; display: flex; gap: 8px; align-self: end; } .alarm .tas button { flex: 1; padding: 3px 0; }
+
+/* ---------- Händlertafel ---------- */
+.tafel > * { position: relative; }
+.tafel > i { position: absolute; display: block; pointer-events: none; }
+.fenster { font-size: 12px; color: #f2e6cf; }
+.fenster .gd { color: var(--ak); } .fenster .s { color: var(--su); }
+.fenster .z { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+.fenster hr { border: 0; border-top: 1px solid var(--li); margin: 7px 0; }
+.fenster .bar { height: 3px; background: #ffffff14; margin: 7px 0; } .fenster .bar b { display: block; height: 3px; width: 62%; background: #73a0d9; }
+.holz { --ak: #ffd140; --su: #c2ad8c; --li: #4a3624; }
+.schlicht { --ak: #7aa3f7; --su: #99a6bf; --li: #29303f; background: #0c0f16f2; box-shadow: 0 0 0 1px #38425a; }
+.paar { display: grid; gap: 34px; justify-items: center; padding: 14px 0 6px; }
+
+/* ---------- Würfel-Tasten (echte Texturen aus dem Addon) ---------- */
+.wtasten { display: flex; gap: 8px; }
+.wt { --i: 0; width: 94px; height: 32px; padding: 0 0 2px; border: 0; background: var(--bild) 0 calc(var(--i) * -32px)/128px 128px no-repeat; display: flex; align-items: center;
+  justify-content: center; gap: 5px; font-size: 12px !important; color: var(--f); }
+.wt::before { content: ""; width: 15px; height: 15px; background: var(--ikon) center/contain no-repeat, currentColor; background-blend-mode: multiply; -webkit-mask: var(--ikon) center/contain no-repeat; mask: var(--ikon) center/contain no-repeat; }
+.wt.k { width: 30px; height: 28px; background-size: 32px 128px; }
+.wt:hover { --i: 1; color: #fff; } .wt:active, .wt.an { --i: 2; color: var(--f); padding: 0; }
+.wt:disabled { --i: 3; color: #71757e; cursor: not-allowed; padding: 0; }
+
+/* ---------- Suche ---------- */
+.einst { width: 500px; height: 330px; padding: 12px 14px; font-family: var(--schrift); font-size: 13px; color: #ebebf2; background: #0c0f16f7; box-shadow: 0 0 0 1px #38425a, 0 14px 34px #0009; }
+.einst .kz { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-family: var(--kopf); font-size: 15px; }
+.einst input { width: 190px; font: 13px var(--schrift); color: #fff; background: #171c27; border: 1px solid #4a587a; padding: 4px 8px; }
+.einst .reiter { display: grid; grid-template-columns: 124px 1fr; gap: 14px; }
+.einst .r { padding: 4px 8px; margin-bottom: 4px; background: #1a1f2b; color: #bcc5d6; } .einst .r.an { background: #2d4069; color: #fff; }
+.treffer { display: block; width: 100%; text-align: left; background: #151a24; color: #ebebf2; border: 1px solid #29303f; padding: 5px 9px; margin-bottom: 5px; }
+.treffer:hover { border-color: #7aa3f7; } .treffer small { display: block; color: #99a6bf; font-size: 11.5px; }
+.zeile { padding: 6px 8px; display: flex; justify-content: space-between; color: #d5dbe7; } .zeile.blink { animation: blink .5s 4 alternate; }
+@keyframes blink { to { background: #7aa3f77a; } }
+
+/* ---------- Paladin ---------- */
+.pal { width: 210px; height: 178px; display: grid; place-items: center; }
+.pal .ganz { position: relative; } .pal .ganz > * { position: absolute; }
+.pal img { display: block; } .pal .mitte { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.pal .zahl { text-shadow: 0 0 3px #000, 0 1px 2px #000; color: #fff; font-size: 30px; line-height: 1; }
+.grau { filter: grayscale(1) brightness(.4); }
+.reihe4 { display: flex; align-items: center; gap: 5px; padding: 6px 10px; background: #17130ee6; border: 1px solid #997a3d; } .reihe4 span { width: 34px; text-align: right; font-size: 17px; color: #f2db8f; }
+.strich { height: 2px; background: #0009; margin-top: 2px; } .strich i { display: block; height: 2px; background: #fff4c4; }
+.lagez { text-align: center; font-size: 13px; color: #f2db8f; text-shadow: 0 1px 2px #000; height: 20px; }
+.plak { width: 130px; height: 12px; margin: 34px auto 8px; transform: scale(1.5); position: relative; background: #1d1712; border: 1px solid #d6b561; box-shadow: 0 0 0 1px #000; }
+.plak .hp { position: absolute; inset: 1px 22% 1px 1px; background: linear-gradient(90deg, #73291f, #b34233); }
+.plak span { position: absolute; font-size: 8px; line-height: 1; text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; white-space: nowrap; }
+.plak img { position: absolute; width: 13px; height: 13px; top: -8px; } .plak .u { position: absolute; left: -1px; top: -2px; height: 2px; background: #fff4c4; }
+
+/* ---------- Bilder ---------- */
+#f-titel { background: #0d0a07; }
+.gemaelde { position: absolute; right: 0; top: 0; height: 100%; width: 66%; object-fit: cover; object-position: 60% 50%;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 38%); mask: linear-gradient(90deg, transparent, #000 38%); }
+#f-titel .innen { position: relative; } #f-titel .text { max-width: 33rem; text-shadow: 0 0 1rem #0d0a07; }
+.landkarte { position: relative; width: 100%; max-width: 100%; aspect-ratio: 3/2; padding: 0; border: 0; cursor: crosshair; display: block; box-shadow: 0 0 0 .3rem #3a2a18, 0 1rem 2rem #0009; }
+.landkarte img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.band { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); padding: .45rem 1rem; background: #0a0806e0; color: #fff; font: 1rem var(--schrift); white-space: nowrap; }
+.nadel { position: absolute; width: 2.2rem; height: 2.2rem; transform: translate(-50%, -50%); border-radius: 50%; border: .28rem solid #fff3c9; background: #c2371f; box-shadow: 0 0 0 .12rem #000, 0 0 1.4rem #ffdf8a; animation: nadel 1.6s ease-in-out infinite alternate; }
+@keyframes nadel { to { box-shadow: 0 0 0 .12rem #000, 0 0 2.6rem .6rem #ffdf8a; } }
+.ortzeile { font-size: 1.15rem; color: #fff; text-shadow: 0 1px 3px #000; }
+.ausschnitt { width: 400px; padding: 12px 14px; color: #f4e6cb; background: #2b1a10; box-shadow: 0 0 0 1px #8a5a33, 0 10px 26px #0008; font-size: 13px; }
+.farm.teil { width: auto; height: auto; padding: 0; background: none; }
+.tipp { width: 300px; margin: 14px 0 0 84px; padding: 9px 12px; background: #080a12f5; border: 1px solid #8f95a5; border-radius: 4px; font: 12.5px/1.5 var(--kopf); color: #ffd24a; }
+.tipp div { display: flex; justify-content: space-between; } .tipp h4 { margin: 0 0 6px; font-weight: 400; font-size: 15px; color: #fff; } .tipp small { color: #9a9a9a; font-size: 12px; }
+.beutel2 { padding: 34px 12px 12px; background: linear-gradient(#3a2b1b, #1b130b); border: 2px solid #8a6b3c; border-radius: 7px; position: relative; box-shadow: 0 12px 30px #0009; }
+.beutel2 > span { position: absolute; left: 14px; top: 7px; font-size: 14px; color: #f1e6c4; }
+.beutel2 .gitter { display: grid; grid-template-columns: repeat(4, 48px); gap: 6px; } .beutel2 .ic { width: 48px; height: 48px; position: relative; border-radius: 3px; }
+.beutel2 .leer { background: #0d0a07; } .beutel2 b { position: absolute; right: 3px; bottom: 0; font-size: 13px; color: #fff; text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; }
+.beutel2.an .erf { animation: atem 1.2s ease-in-out infinite alternate; } .beutel2.an .ic:not(.erf) { filter: brightness(.6); }
+@keyframes atem { from { box-shadow: 0 0 3px 1px #fff0c766; } to { box-shadow: 0 0 13px 5px #fff0c7, inset 0 0 12px #fff0c799; } }
+.knopfbild { font: 400 13px var(--kopf); color: #ffd100; background: linear-gradient(#8f1a12, #5c0805); border: 1px solid #1b0302; box-shadow: 0 0 0 1px #77736a; border-radius: 3px; padding: 4px 16px; }
+.galerie { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.2rem; } .galerie .buehne { justify-content: center; }
+
+/* Navigation */
+.nav { position: fixed; right: 1rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .6rem; z-index: 10; }
+.nav button { width: .75rem; height: .75rem; border-radius: 50%; border: 1px solid #9c8047; background: transparent; padding: 0; cursor: pointer; }
+.nav button.an { background: var(--gold); }
+.weiter { position: absolute; bottom: 1.4rem; left: 2.8rem; color: #a0917a; font-size: .9rem; white-space: nowrap; }
+@media (max-width: 900px) {
+  html { scroll-snap-type: none; } .folie { padding: 2.4rem 1.1rem 3rem; } .zwei { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; } .raster, .kleider, .galerie { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 3.1rem; } h2 { font-size: 1.9rem; } .nav { display: none; } .buehne { padding-left: .5rem; padding-right: .5rem; }
+  .gemaelde { position: static; width: 100%; height: auto; -webkit-mask: none; mask: none; } #f-titel { flex-direction: column-reverse; justify-content: flex-end; gap: 1.4rem; }
+}
+@media (max-height: 620px) { html { scroll-snap-type: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Folien"></nav>
+
+<section class="folie" id="f-titel"><img class="gemaelde" src="bilder/tanaris-1/titel.webp" alt="Ein Zwerg zählt am Lagerfeuer an der Küste von Tanaris seine Beute"><div class="innen">
+  <div class="text">
+    <p class="marke">Nova-Greifenpost</p>
+    <h1>Tanaris #1</h1>
+    <p class="lock">Nova zählt jetzt deine Beute und sagt dir, was die Runde wert war.</p>
+    <p>Neu im Paket ist <b>Farmen</b>: Uhr an, losziehen, am Ende stehen Wert und Gold pro Stunde da. Paladine sehen, wie viele Blocks ihr <b>Heiliger Schild</b> noch hält. Dazu gibt es die Nova-Fenster
+      auf Wunsch aus Holz und Eisen, eine Suche in den Einstellungen und Würfel-Tasten, die man nicht mehr übersieht.</p>
+    <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+  </div>
+</div><span class="weiter">weiter mit Pfeiltaste, Leertaste oder Mausrad</span></section>
+
+<section class="folie" id="f-farmen"><div class="innen zwei">
+  <div>
+    <p class="marke">Farmen <span class="neu">Neu</span></p>
+    <h2>Lohnt sich die Runde? Schau auf die Uhr</h2>
+    <ul class="liste">
+      <li><b>Nur was neu dazukommt, zählt.</b> Was beim Start schon in der Tasche liegt, bleibt außen vor. Post, Bank und Händler auch.</li>
+      <li><b>Zwei Preise je Fund:</b> Auktionshaus nach Gebühr und Händler. Der hellere ist der, mit dem Nova rechnet.</li>
+      <li><b>Wecker:</b> 15, 30, 60 Minuten oder deine eigene Zeit. Dann klingelt es, auch wenn das Fenster zu ist.</li>
+      <li><b>Behältst du etwas selbst?</b> Rechtsklick auf die Zeile, und es zählt nicht mit.</li>
+    </ul>
+    <p class="klein">Im Spiel: die Münze am Nova-Mate, Rechtsklick startet und pausiert. Oder <code>/nova farm</code>.<br>Rechts läuft die Zeit im Zeitraffer, die Preise sind Beispiele.</p>
+  </div>
+  <div class="buehne"><div class="spiel"><div class="farm" id="farm-lauf"></div><div id="alarm"></div></div></div>
+</div></section>
+
+<section class="folie" id="f-karte"><div class="innen zwei">
+  <div>
+    <p class="marke">Farmen, Schritt 1: vorher</p>
+    <h2>Preise lesen, Ort markieren, los</h2>
+    <ul class="liste">
+      <li><b>Am Auktionshaus</b> auf „Nova: Preise scannen“ klicken. Nova liest alle Auktionen und merkt sich je Gegenstand den niedrigsten Sofortkauf.</li>
+      <li><b>„Ort markieren“</b> öffnet die Karte. Ein Klick setzt den Punkt, Rechtsklick auf die Taste nimmt die Stelle, an der du stehst.</li>
+      <li><b>Der Wegweiser zeigt hin.</b> Startest du die Uhr, verschwinden Pfeil und Punkt wieder.</li>
+      <li>Im Dungeon geht es ohne Ort.</li>
+    </ul>
+    <p class="klein">Klick rechts auf die Karte. Sie ist gemalt, im Spiel ist es deine normale Weltkarte.</p>
+  </div>
+  <div class="buehne"><span class="knopfbild" style="font-size:1.1rem">Nova: Preise scannen</span>
+    <button class="landkarte" id="landkarte" aria-label="Ort auf der Karte markieren"><img src="bilder/tanaris-1/karte.webp" alt=""><span class="band" id="band">Wo willst du farmen?</span></button>
+    <div class="ortzeile" id="ortzeile" aria-live="polite">Noch kein Ort markiert</div></div>
+</div></section>
+
+<section class="folie" id="f-wert"><div class="innen zwei">
+  <div>
+    <p class="marke">Farmen, Schritt 2: unterwegs</p>
+    <h2>Händler oder Auktionshaus? Nova rechnet es vor</h2>
+    <ul class="liste">
+      <li><b>Beide Werte nebeneinander,</b> das Wertvollste oben. Der helle zählt, der blasse ist der schlechtere Weg.</li>
+      <li><b>Die Gebühr ist schon weg:</b> Vom Auktionspreis zieht Nova 5 % ab.</li>
+      <li><b>Maus auf die Zeile:</b> Einzelpreise, der Unterschied, wie alt der Preis ist und wie viel du davon pro Stunde findest.</li>
+      <li><b>Gebundenes</b> kauft nur der Händler, also zählt dort nur der Händlerpreis.</li>
+    </ul>
+    <p class="klein">Ein Auktionspreis ist eine Schätzung, kein Versprechen. Ohne Scan nimmt Nova die Preise von Auctionator, sonst den Händlerpreis.</p>
+  </div>
+  <div class="buehne"><div class="spiel" data-b="400" data-h="345" id="wertbild"></div></div>
+</div></section>
+
+<section class="folie" id="f-historie"><div class="innen zwei">
+  <div>
+    <p class="marke">Farmen, Schritt 3: danach</p>
+    <h2>Nova merkt sich, wo es sich gelohnt hat</h2>
+    <ul class="liste">
+      <li><b>Jeder Lauf wird gemerkt,</b> ab einer Minute und bis zu 200 je Char: Ort, Funde, Wert und Gold pro Stunde.</li>
+      <li><b>Beste oder neueste zuerst.</b> So siehst du, welche Stelle sich wirklich lohnt. Ein Klick auf den Lauf zeigt alle Funde.</li>
+      <li><b>Wieder hin:</b> Das Kartensymbol vorn in der Zeile öffnet die Karte und setzt den Wegpunkt.</li>
+      <li><b>Eigene Namen:</b> Aus „Tanaris“ wird „Murlocs am Wrack“. Läufe mit demselben Namen rechnet Nova zusammen.</li>
+      <li><b>Vor dem nächsten Start</b> steht da, was du an diesem Ort schon gefunden hast.</li>
+    </ul>
+      </div>
+  <div class="buehne"><div class="spiel farm" id="farm-hist"></div>
+    <div class="knopfreihe" id="hist-wahl"><button data-v="start" aria-pressed="true">Vor dem Start</button><button data-v="hist" aria-pressed="false">Historie</button></div></div>
+</div></section>
+
+<section class="folie" id="f-beute"><div class="innen zwei">
+  <div>
+    <p class="marke">Farmen: Beute in den Taschen</p>
+    <h2>Was davon war nochmal erfarmt?</h2>
+    <p>Nach zwei Stunden ist die Tasche voll, und du stehst vor dem Auktionshaus und rätselst. Ein Klick löst das.</p>
+    <ul class="liste">
+      <li>Auf der Startseite des Farm-Fensters steht der <b>Wert von allem Erfarmten,</b> das du noch bei dir trägst, aus allen Läufen.</li>
+      <li><b>Klick darauf:</b> Die Taschen gehen auf, und alles Erfarmte leuchtet, bis du sie schließt.</li>
+      <li>Verkauft, verschickt oder auf der Bank? Dann zählt es nicht mehr mit.</li>
+      <li>Nova zeigt nur. Sie verkauft und verschiebt nichts.</li>
+    </ul>
+  </div>
+  <div class="buehne"><div class="spiel" data-b="250" data-h="280"><div class="beutel2 an" id="beutel"><span>Rucksack</span><div class="gitter" id="gitter"></div></div></div>
+    <div class="knopfreihe"><button id="beute-knopf" aria-pressed="true">Beute in den Taschen</button></div></div>
+</div></section>
+
+<section class="folie" id="f-kleider"><div class="innen">
+  <p class="marke">Farmen: Aussehen</p>
+  <h2>Leder, schlicht oder Holz? Ein Klick oben rechts</h2>
+  <div class="kleider">
+    <div><div class="buehne"><div class="spiel farm" data-look="leder"></div></div><h3>Sammlertasche</h3><p>Leder mit Naht. So startet das Fenster.</p></div>
+    <div><div class="buehne"><div class="spiel farm" data-look="schlicht"></div></div><h3>Schlicht</h3><p>Dunkel und ruhig, ohne Rahmen.</p></div>
+    <div><div class="buehne"><div class="spiel farm" data-look="tafel"></div></div><h3>Händlertafel</h3><p>Holz mit Eisen und Nieten.</p></div>
+  </div>
+  <p style="margin:.8rem 0 0;max-width:none">Die drei Farbfelder oben rechts im Fenster schalten um, sofort und nur für dieses Fenster. Klick sie hier ruhig an.</p>
+</div></section>
+
+<section class="folie" id="f-paladin"><div class="innen zwei">
+  <div>
+    <p class="marke">Paladin: Heiliger Schild <span class="neu">Neu</span></p>
+    <h2>Vier Blocks, dann ist das Licht aus</h2>
+    <p>Heiliger Schild hält zehn Sekunden oder vier Blocks, je nachdem, was zuerst vorbei ist. Nova zeigt dir beides.</p>
+    <ul class="liste">
+      <li><b>Jeder Block löscht ein Licht.</b> Beim letzten blinkt es.</li>
+      <li><b>Uhr und Abklingzeit</b> laufen mit. Ist der Schild frei und du kämpfst, pulsiert er: nachlegen!</li>
+      <li><b>Drei Formen:</b> Wappen, Siegel oder vier kleine Schilde.</li>
+      <li><b>Auf Wunsch am Gegner:</b> Die vier Schilde sitzen dann auch auf jeder Nova-Plakette.</li>
+    </ul>
+    <p class="klein">Mit dem Talent ist die Anzeige von selbst da. Zahnrad → „Paladin“ oder <code>/nova paladin</code>.<br>Im Kampf versteckt das Spiel den Buff, dann zählt Nova deine Blocks selbst mit.</p>
+  </div>
+  <div class="buehne"><div class="spiel"><div class="pal" id="pal"></div><div class="lagez" id="pal-lage"></div>
+      <div class="plak" id="plak"></div></div>
+    <div class="knopfreihe" id="pal-wahl"><button data-v="a" aria-pressed="true">Wappen</button><button data-v="d" aria-pressed="false">Siegel</button><button data-v="e" aria-pressed="false">Vier Schilde</button></div></div>
+</div></section>
+
+<section class="folie" id="f-tafel"><div class="innen zwei">
+  <div>
+    <p class="marke">Aussehen <span class="neu">Neu</span></p>
+    <h2>Die Händlertafel: Holz, Eisen und Nieten</h2>
+    <p>Bisher sahen Novas Fenster nach Werkzeug aus. Jetzt können sie auch aussehen, als hingen sie in Gadgetzan an der Wand.</p>
+    <ul class="liste">
+      <li>Gilt für Nova-Mate, Listen, Einstellungen, WechselWäsche, Würfeln und die meisten übrigen Fenster.</li>
+      <li><b>Nichts ändert sich von allein.</b> Schlicht bleibt der Grundwert, du schaltest um, wenn du magst.</li>
+      <li>Einmal gewählt, gilt es für alle deine Chars. Nova fragt, ob sie dafür gleich neu laden soll.</li>
+    </ul>
+    <p class="klein">Zahnrad → Aussehen → „Nova-Fenster“, oder <code>/nova look tafel</code> und <code>/nova look schlicht</code>.<br>Das NovaSync-Fenster, Spiele, Namensplaketten und Kampfanzeigen behalten ihr Aussehen.</p>
+  </div>
+  <div class="buehne"><div class="spiel paar" id="tafeln"></div>
+    <div class="knopfreihe" id="look-wahl"><button data-v="holz" aria-pressed="true">Händlertafel</button><button data-v="schlicht" aria-pressed="false">Schlicht</button></div></div>
+</div></section>
+
+<section class="folie" id="f-galerie"><div class="innen">
+  <p class="marke">Händlertafel: die Fenster</p>
+  <h2>Von den Einstellungen bis zum Wecker aus einem Guss</h2>
+  <div class="galerie">
+    <div class="buehne"><div class="spiel" data-b="590" data-h="330" id="gal-gross" style="padding:24px"></div></div>
+    <div class="buehne"><div class="spiel paar" data-b="350" data-h="340" id="gal-klein"></div></div>
+  </div>
+  <p style="margin:1rem 0 0;max-width:none">Große Fenster tragen einen breiten Rahmen, kleine einen schmalen. So bleibt auch das Nova-Mate kompakt.</p>
+</div></section>
+
+<section class="folie" id="f-suche"><div class="innen zwei">
+  <div>
+    <p class="marke">Einstellungen <span class="neu">Neu</span></p>
+    <h2>Nicht mehr suchen, sondern tippen</h2>
+    <p>Nova kann inzwischen viel, und jeder Schalter wohnt in irgendeinem Reiter. Ab jetzt reicht ein Wort.</p>
+    <ul class="liste">
+      <li>Oben rechts im Einstellungsfenster steht <b>„suchen …“</b>. Auch Tippfehler und ganze Fragen sind erlaubt.</li>
+      <li>Klick auf den Treffer oder Enter: Der Reiter geht auf, Nova rollt hin, und die Zeile leuchtet kurz.</li>
+      <li>Steckt der Schalter nur unter „Alles sehen“, schaltet Nova selbst um.</li>
+    </ul>
+    <p class="klein">Probier es rechts aus, zum Beispiel mit „aggro“, „lootfenster“ oder „größe plaketten“.</p>
+  </div>
+  <div class="buehne"><div class="spiel einst"><div class="kz"><span>Nova-Mate – Einstellungen</span><input id="such" type="text" placeholder="suchen …" aria-label="Einstellung suchen" autocomplete="off" spellcheck="false"></div><div id="such-aus"></div></div>
+    <div class="knopfreihe" id="such-wahl"><button>aggro</button><button>lootfenster</button><button>größe plaketten</button></div></div>
+</div></section>
+
+<section class="folie" id="f-wuerfeln"><div class="innen zwei">
+  <div>
+    <p class="marke">Würfeln</p>
+    <h2>Drei Tasten, die man auch trifft</h2>
+    <p>Im Würfelfenster waren Bedarf, Gier und Passen bisher dünne Schrift in einem dünnen Rahmen. Jetzt sind es richtige Tasten.</p>
+    <ul class="liste">
+      <li><b>Jede hat ihre Farbe:</b> Bedarf golden, Gier grün, Passen graublau.</li>
+      <li><b>Flach und grau</b> heißt: Das darfst du hier nicht wählen. Maus drauf zeigt den Grund.</li>
+      <li><b>Mehrere Drops auf einmal?</b> Dann stehen Würfel, Münze und Kreuz klein in der Zeile.</li>
+    </ul>
+    <p class="klein">Ansehen ohne Dungeon: <code>/nova wuerfel vorschau</code></p>
+  </div>
+  <div class="buehne"><div class="spiel paar" id="wuerfel"></div></div>
+</div></section>
+
+<section class="folie" id="f-klein"><div class="innen">
+  <p class="marke">Außerdem</p>
+  <h2>Kleinigkeiten, die vorher genervt haben</h2>
+  <div class="raster">
+    <div class="karte"><h3>Totems im Kampf</h3><p>Hält das Spiel die Totem-Werte geheim, schließt Nova aus deinen Zaubern, was steht. Auch ein einzelnes Totem wird jetzt erkannt.</p></div>
+    <div class="karte"><h3>Totemischer Ruf</h3><p>Holst du deine Totems zu dir, rechnet Nova die Reichweite ab dort, wo du den Ruf gewirkt hast.</p></div>
+    <div class="karte"><h3>Karten-Knopf</h3><p>Beim Punktsetzen steht oben auf der Karte ein Band mit „Abbrechen“. Mit OpenMap geht dabei kein Notizfenster mehr auf.</p></div>
+    <div class="karte"><h3>Finsternis und Totems kleiner</h3><p>Beide Anzeigen starten bei drei Vierteln der alten Größe. Umschalt + Mausrad macht sie größer.</p></div>
+    <div class="karte"><h3>NovaSync zieht mit</h3><p>Umfrage, Ready-Check, Ansage, Rollen und Boss-Notizen tragen die Händlertafel, wenn du sie gewählt hast.</p></div>
+    <div class="karte"><h3>Weniger Fehlermeldungen</h3><p>Kennt das Spiel ein Ereignis nicht, auf das Nova wartet, gibt es deshalb keinen Lua-Fehler mehr.</p></div>
+  </div>
+</div></section>
+
+<section class="folie" id="f-holen"><div class="innen">
+  <p class="marke">Holen</p>
+  <h2>So kommst du dran</h2>
+  <div class="raster">
+    <div class="karte"><h3>In Discord</h3><p>Kanal <b>#nova-addons</b>, Knopf <b>Nova-Addons holen</b>. Nova schickt dir das Paket, nur für dich. Oder <code>/addons</code> tippen.</p></div>
+    <div class="karte"><h3>Einbauen</h3><p><b>Windows:</b> Zip entpacken, <code>Nova-Installer.bat</code> doppelklicken, <code>j</code> und Enter.<br><b>Linux:</b> Zip laden, die Zeile aus Novas Antwort ins Terminal einfügen.</p></div>
+    <div class="karte"><h3>Danach</h3><p><b>WoW ganz neu starten.</b> Neue Addons lädt das Spiel nicht per <code>/reload</code>. In der Addon-Liste müssen „Nova Farmen“ und „Nova Paladin“ an sein.</p></div>
+  </div>
+  <p style="margin-top:1.6rem">Alles zum Nachlesen: Nova-Handbuch, Kapitel 15 (Farmen), 16 (Paladin) und 3 (Aussehen).<br>Fragen und Wünsche: Discord <b>#nova-wünsche-fragen</b>.</p>
+  <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+</div></section>
+
+<script>
+const B = "bilder/tanaris-1/", $ = id => document.getElementById(id);
+const sichtbar = {};
+
+// ---------- Vergrößerung der Spielfenster: so groß, wie Bühne und Bildschirm hergeben ----------
+function groesse() {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  document.querySelectorAll(".buehne").forEach(b => {
+    const s = b.querySelector(".spiel"); if (!s) return;
+    const farm = !s.dataset.b && (s.matches(".farm") || s.querySelector(".farm"));
+    const breit = +s.dataset.b || (farm ? 456 : s.matches(".einst") ? 500 : s.querySelector(".pal") ? 215 : 350);
+    const platz = b.clientWidth - 2 * parseFloat(getComputedStyle(b).paddingLeft);
+    const hoch = innerHeight - rem * (b.closest(".kleider") ? 18.5 : b.closest(".galerie") ? 17 : b.querySelector(".knopfreihe") ? 10.6 : 6.8);
+    const z = Math.min(platz / breit, hoch / (+s.dataset.h ? +s.dataset.h : farm ? 536 : s.matches(".einst") ? 330 : s.querySelector(".pal") ? 260 : s.id === "wuerfel" ? 500 : 320), rem / 17 * (farm ? 1.6 : 1.9));
+    s.style.setProperty("--z", Math.max(.5, z).toFixed(3));
+  });
+}
+
+// ---------- Farmen ----------
+const geld = c => { const g = Math.floor(c / 1e4), s = Math.floor(c / 100) % 100; return (g ? `<span class="g">${g}g</span> ` : "") + `<span class="si">${s}s</span>` + (g ? "" : ` <span class="ku">${Math.floor(c % 100)}k</span>`); };
+const uhr = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, p = x => String(x).padStart(2, "0"); return (h ? h + ":" + p(m) : p(m)) + ":" + p(s % 60); };
+// Name, Bild, Qualität, Händler, AH je Stück in Kupfer (0 = gebunden)
+const DINGE = [["Schweres Leder", 0, 1, 150, 420], ["Beulengras", 1, 1, 75, 610], ["Wildstahlblume", 2, 1, 125, 900], ["Seidenstoff", 3, 1, 150, 260],
+  ["Gürtel des Spähers", 4, 2, 1840, 5200], ["Schuppiger Reif", 5, 3, 2310, 0], ["Zackiger Zahn", 6, 1, 96, 0]];
+const zeilen = mengen => Object.entries(mengen).map(([i, m]) => { const [n, e, q, h, a] = DINGE[i], ah = Math.floor(a * .95) * m; return { i: +i, n, e, q, m, h: h * m, a: ah, w: Math.max(h * m, ah) }; }).sort((x, y) => y.w - x.w);
+const summe = (r, k, start = 0) => r.reduce((x, z) => x + z[k], start);
+const fundzeile = (r, neu) => `<div class="zl${neu ? " frisch" : ""}"><span class="ic q${r.q}" style="--s:${r.e}"></span><span class="n q${r.q}">${r.n}</span><span class="m">${neu ? `<i>+${neu}</i> ` : ""}${r.m}</span><span class="w${r.a > r.h ? "" : " matt"}">${r.a ? geld(r.a) : "gebunden"}</span><span class="w${r.a > r.h ? " matt" : ""}">${geld(r.h)}</span></div>`;
+const drei = (a, b, c, d, e) => `<div class="drei"><span><small>${a}</small><b>${b}</b></span><span><small>pro Stunde</small><b>${c}</b></span><span><small>${e}</small><b>${d}</b></span></div>`;
+const LOOKS = [["leder", "Sammlertasche", "#9e5429"], ["schlicht", "Schlicht", "#293045"], ["tafel", "Händlertafel", "#808085"]];
+// Farm-Fenster füllen und anziehen; data-look merkt das Aussehen
+function farm(el, html) {
+  const k = el.dataset.look ||= "leder"; el.innerHTML = html;
+  el.classList.toggle("ohne", k !== "leder"); el.classList.toggle("schl", k === "schlicht"); el.classList.toggle("brett", k === "tafel"); el.classList.toggle("tafel", k === "tafel");
+  if (k === "tafel") tafel(el, .30);
+}
+addEventListener("pointerdown", e => { const b = e.target.closest?.(".lk"); if (b) umziehen(b); });
+addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.(".lk")) umziehen(e.target); });
+function umziehen(b) { const f = b.closest(".farm"); f.dataset.look = b.dataset.k; f.querySelectorAll(":scope > i").forEach(i => i.remove()); farm(f, f.innerHTML); }
+const kopf = (h, o) => `<div class="kopf">FARMEN <button class="ver" tabindex="-1">${h}</button><em>${o}</em><span style="display:flex;align-self:center;margin-left:-6px">${LOOKS.map(([k, n, p]) => `<button class="lk" data-k="${k}" style="--p:${p}" aria-label="Aussehen: ${n}" title="Aussehen: ${n}"></button>`).join("")}</span></div>`;
+const taste = (t, k = "", tu = "") => `<button class="leder ${k}" ${tu ? `data-tu="${tu}"` : 'tabindex="-1"'}>${t}</button>`;
+const weckzeile = (text, an) => `<div class="weck"><span class="ic" style="--s:7;width:17px;height:17px"></span><span>${text}</span>${[15, 30, 60, "aus"].map(m => `<button tabindex="-1" class="leder${m === an ? " go" : ""}">${m}</button>`).join("")}</div>`;
+function laufHtml(L) {
+  const r = zeilen(L.m), w = summe(r, "w", L.geld), h = summe(r, "h", L.geld);
+  return kopf("Historie (4)", "Tanaris") + `<div class="gross">${geld(w)}</div><small>nur Händler ${geld(h)}${w > h ? ` · Auktionshaus bringt +${geld(w - h)}` : ""}</small>`
+    + drei("Zeit", uhr(L.sek), L.sek >= 60 ? geld(w * 3600 / L.sek) : "–", geld(L.geld), "Geld") + `<div class="sp">${r.length ? "<span></span><span>AH −5 %</span><span>Händler</span>" : ""}</div>`
+    + `<div class="li">${r.map(z => fundzeile(z, z.i === L.neu && L.plus)).join("") || "<small>Noch nichts in den Taschen gelandet.</small>"}</div>`
+    + weckzeile(L.weck ? "noch " + uhr(Math.max(0, L.weck - L.sek)) : "Wecker?", L.weck ? 30 : "aus")
+    + `<div class="st"><b>${L.an ? "Zählt mit" : "Pause – zählt nicht"}</b><span>${L.frei} Plätze frei</span></div><div class="tas">`
+    + taste(L.an ? "Pause" : "Weiter", L.an ? "" : "gr", "pause") + taste("Beenden", "go", "ende") + "</div>";
+}
+const BEISPIEL = laufHtml({ m: { 0: 34, 1: 18, 2: 9, 3: 27, 4: 1, 5: 1, 6: 12 }, geld: 8460, sek: 2538, weck: 3600, an: true, frei: 11 });
+document.querySelectorAll(".kleider .farm").forEach(f => farm(f, BEISPIEL));
+
+const FUNDE = [[0, 3], [1, 2], [3, 4], [0, 5], [6, 3], [2, 1], [1, 4], [3, 6], [0, 4], [4, 1], [2, 2], [6, 2], [1, 3], [0, 6], [5, 1], [3, 5], [2, 3], [0, 4]];
+let L;
+const neuerLauf = () => { L = { m: {}, geld: 0, sek: 0, weck: 1800, an: true, frei: 23, k: 0, stumm: false }; $("alarm").innerHTML = ""; };
+neuerLauf();
+const laufMalen = () => { farm($("farm-lauf"), L.fertig ? fertigHtml() : laufHtml(L)); };
+function fertigHtml() {
+  return laufHtml(L).replace(/<div class="weck">[\s\S]*$/, `<div class="st"><b>Gespeichert</b><span></span></div><div class="tas">${taste("Übersicht")}${taste("Nochmal hier", "gr", "neu")}</div>`);
+}
+function alarmZeigen() {
+  const w = summe(zeilen(L.m), "w", L.geld); L.weck = null;
+  $("alarm").innerHTML = `<div class="alarm" role="status"><span class="ic" style="--s:7"></span><div><h4>Farmzeit ist um!</h4>${uhr(L.sek)} gefarmt: ${geld(w)} · ${geld(w * 3600 / L.sek)} pro Stunde</div>
+    <div class="tas">${taste("Beenden", "go", "ende")}${taste("+ 15 min", "", "mehr")}${taste("Weiterfarmen", "gr", "weiter")}</div></div>`;
+}
+setInterval(() => {                             // Zeitraffer: 0,5 s = 50 s im Spiel
+  if (!sichtbar["f-farmen"] || !L.an || L.fertig || $("alarm").innerHTML) return;
+  L.sek += 50; L.neu = -1;
+  if (Math.round(L.sek / 50) % 2 === 0) {
+    const [i, n] = FUNDE[L.k++ % FUNDE.length];
+    if (!L.m[i]) L.frei--;
+    L.m[i] = (L.m[i] || 0) + n; L.neu = i; L.plus = n; L.geld += 137 + (L.k * 53) % 190;
+  }
+  laufMalen();
+  if (L.weck && L.sek >= L.weck) { L.sek = L.weck; laufMalen(); alarmZeigen(); }
+}, 500);
+// pointerdown statt click: das Fenster wird im Takt neu gezeichnet, ein click ginge dabei verloren
+const farmTu = e => {
+  const tu = e.target.closest("[data-tu]")?.dataset.tu; if (!tu) return;
+  if (tu === "neu") neuerLauf();
+  if (tu === "pause") L.an = !L.an;
+  if (tu === "ende") L.fertig = true;
+  if (tu === "mehr") L.weck = L.sek + 900;
+  $("alarm").innerHTML = ""; L.neu = -1; laufMalen();
+};
+$("farm-lauf").parentElement.addEventListener("pointerdown", farmTu);
+$("farm-lauf").parentElement.addEventListener("keydown", e => { if (e.key === "Enter") farmTu(e); });
+laufMalen();
+
+const LAEUFE = [["Tanaris · Piratenküste", "06.12. 21:40 · 35:02", 52700, 19800, 2102], ["Murlocs am Wrack", "06.12. 19:05 · 28:44", 41900, 15200, 1724],
+  ["Sumpfland", "07.12. 00:12 · 42:18", 56100, 24390, 2538], ["Ödland", "05.12. 22:10 · 51:30", 43400, 18100, 3090]].map(l => [...l, l[2] * 3600 / l[4]]).sort((a, b) => b[5] - a[5]);
+function histMalen(v) {
+  const ges = LAEUFE.reduce((x, l) => x + l[2], 0), sek = LAEUFE.reduce((x, l) => x + l[4], 0), alt = zeilen({ 3: 41, 0: 22, 4: 1, 1: 14, 2: 8 }), w = summe(alt, "w", 5200);
+  farm($("farm-hist"), v === "hist"
+    ? kopf("Zur Uhr", "Tanaris") + `<div class="gross">4 Läufe</div><small>zusammen ${geld(ges)} · nur Händler ${geld(LAEUFE.reduce((x, l) => x + l[3], 0))}</small>` + drei("Zeit", uhr(sek), geld(ges * 3600 / sek), geld(ges), "Gesamt")
+      + `<div class="sp"><span></span><span>pro Std.</span><span>mit AH</span><span>Händler</span></div><div class="li">${LAEUFE.map(l => `<div class="zl hoch"><span class="ic" style="--s:9"></span><span class="n">${l[0]}<small>${l[1]}</small></span><span class="w">${geld(l[5])}</span><span class="w">${geld(l[2])}</span><span class="w">${geld(l[3])}</span></div>`).join("")}</div><div class="tas">${taste("Zurück")}${taste("Neueste zuerst")}</div>`
+    : kopf("Historie (4)", "Tanaris") + `<div class="oben"><div><div class="gross">Bereit</div><small>Ort: Tanaris 72, 46</small></div><div class="beutel"><small>Beute in den Taschen</small><b>${geld(38640)}</b></div></div>`
+      + drei("Bisher hier", uhr(2102), geld(w * 3600 / 2102), geld(w), "Gesamt") + `<div class="sp"><span>Schon gefunden · Tanaris · 1 Lauf</span><span>AH −5 %</span><span>Händler</span></div><div class="li">${alt.map(r => fundzeile(r)).join("")}</div>`
+      + weckzeile("Wie lange?", 30) + `<div class="st"><span>Preise: vor 12 min gelesen</span><span>23 Plätze frei</span></div><div class="tas">${taste("Ort ändern")}${taste("AH scannen")}${taste("Start", "gr")}</div>`);
+}
+
+// ---------- Auswahlknöpfe ----------
+function wahl(id, tu) {
+  $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; [...$(id).children].forEach(x => x.setAttribute("aria-pressed", x === b)); tu(b.dataset.v); };
+  tu($(id).querySelector("[aria-pressed=true]").dataset.v);
+}
+wahl("hist-wahl", histMalen);
+
+// ---------- Händlertafel: Rahmen aus den Addon-Texturen, zusammengesetzt wie UI.Tafel ----------
+function tafel(f, s) {
+  const art = s <= .16 ? "schmal_" : s <= .26 ? "klein_" : "", r = 62 * s, e = 144 * s, k = 72 * s, u = 38 * s;
+  const teil = (css, bild, groesse, lage = "0 0", wdh = "repeat") => { const i = document.createElement("i"); i.style.cssText = css + `;background:url(${B}tafel_${bild}.png) ${lage}/${groesse} ${wdh}`; f.prepend(i); };
+  for (let n = 0; n < 4; n++) { const x = n % 2, y = n >> 1; teil(`width:${e}px;height:${e}px;${x ? "right" : "left"}:${-r}px;${y ? "bottom" : "top"}:${-r}px`, art + "ecken", `${2 * e}px ${2 * e}px`, `${-x * e}px ${-y * e}px`); }
+  for (const q of ["oben", "unten"]) teil(`left:${u}px;right:${u}px;height:${k}px;${q === "oben" ? "top" : "bottom"}:${-r}px`, art + q, `${270 * s}px ${k}px`, "0 0", "round no-repeat");
+  for (const q of ["links", "rechts"]) teil(`top:${u}px;bottom:${u}px;width:${k}px;${q === "links" ? "left" : "right"}:${-r}px`, art + q, `${k}px ${270 * s}px`, "0 0", "no-repeat round");
+  teil(`inset:${-8 * s}px`, "holz", "256px 256px");
+}
+const z2 = (a, b) => `<div class="z"><span class="s">${a}</span><span>${b}</span></div>`;
+const wt = (art, klein, zu) => `<button class="wt${klein ? " k" : ""}" ${zu ? "disabled" : ""} aria-label="${art}" title="${zu ? "Deine Klasse kann das nicht tragen" : art}" style="--bild:url(${B}w_${klein ? "klein" : "gross"}_${art.toLowerCase()}.png);--ikon:url(${B}w_ikon_${art.toLowerCase()}.png);--f:${{ Bedarf: "#f7dc9c", Gier: "#b5ecc0", Passen: "#d3dbec" }[art]}">${klein ? "" : art}</button>`;
+const tasten = (klein, zu) => `<div class="wtasten">${["Bedarf", "Gier", "Passen"].map(a => wt(a, klein, a === zu)).join("")}</div>`;
+const MATE = `<div style="padding:10px 12px"><div style="display:flex;gap:14px"><div class="gd" style="font-size:22px;line-height:1.1">34<div class="s" style="font-size:9px">Stufe</div></div><div><div>62 % · noch 1 h 12 min</div><div class="s">21.480 XP fehlen</div></div></div><div class="bar"><b></b></div>
+  <div style="display:flex">${[["Tempo", "17.900 /h"], ["Kills bis 35", "~84"], ["Auf Stufe", "1:58"]].map(t => `<div style="flex:1"><div class="s" style="font-size:10px">${t[0]}</div><div style="font-size:14px">${t[1]}</div></div>`).join("")}</div><hr>${z2("Gilde", "12 online")}${z2("Gold", "48g 12s")}</div>`;
+const GILDE = `<div style="padding:9px 11px"><div class="gd" style="font-size:13px">Gilde</div><hr>${z2("34 Brummbart", "Tanaris")}${z2("29 Elunara", "Sumpfland")}${z2("21 Kesselflick", "Rotkammgebirge")}</div>`;
+const fenster = (look, w, s, t) => { const d = document.createElement("div"); d.className = "fenster " + (look === "holz" ? "holz tafel" : "schlicht"); d.style.cssText = `width:${w}px;position:relative`; d.innerHTML = t; if (look === "holz") tafel(d, s); return d; };
+wahl("look-wahl", v => $("tafeln").replaceChildren(fenster(v, 290, .14, MATE), fenster(v, 290, .14, GILDE)));
+
+// ---------- Würfeln ----------
+const ding = (bild, n, meta) => `<div style="display:flex;gap:10px;align-items:center"><span class="ic q3" style="width:34px;height:34px;--s:${bild}"></span><div><div style="color:#4a9cff;font-size:14px;line-height:1.25">${n}</div><div class="s">${meta}</div></div></div>`;
+const WKOPF = `<div class="gd" style="font-size:12px;margin-bottom:8px">Würfeln</div>`;
+const kompakt = (bild, n, zu) => `<div style="display:flex;align-items:center;gap:8px;padding:3px 0"><span class="ic q3" style="--s:${bild}"></span><span style="flex:1;color:#4a9cff">${n}</span>${tasten(true, zu)}</div>`;
+$("wuerfel").append(
+  fenster("schlicht", 326, 0, `<div style="padding:10px 14px 12px">${WKOPF}${ding(10, "Kettenhaube der Westfallwacht", "Kette · Kopf")}<div style="margin:12px 0 0">${tasten(false)}</div></div>`),
+  fenster("holz", 326, .24, `<div style="padding:10px 14px 12px">${WKOPF}${ding(11, "Robe des Wanderers", "Stoff · Brust")}<div style="margin:12px 0 0">${tasten(false, "Bedarf")}</div></div>`),
+  fenster("schlicht", 326, 0, `<div style="padding:10px 14px">${WKOPF}${kompakt(12, "Klinge des Wächters")}${kompakt(13, "Schild der Wacht", "Bedarf")}</div>`));
+$("wuerfel").onclick = e => { const b = e.target.closest(".wt"); if (b) [...b.parentElement.children].forEach(x => x.classList.toggle("an", x === b)); };
+
+// ---------- Galerie ----------
+const eisen = (t, an) => `<span style="display:inline-block;padding:4px 12px;border:1px solid #080605;box-shadow:inset 0 1px #ffebc738;color:${an ? "#ffd140" : "#c2ad8c"};background:linear-gradient(${an ? "#7a5f2c,#4a3510" : "#4d4c4b,#262524"})">${t}</span>`;
+$("gal-gross").append(fenster("holz", 540, .34, `<div style="padding:14px 16px;font-size:13px"><div class="z"><span class="gd" style="font-size:16px">Nova-Mate – Einstellungen</span><span class="s" style="background:#0d0805;border:1px solid #664f36;padding:2px 60px 2px 8px">suchen …</span></div>
+  <div style="display:grid;grid-template-columns:120px 1fr;gap:18px;margin-top:12px"><div>${["Nova-Mate", "Module", "Buff-Leiste", "Namensplaketten", "Würfeln", "Farmen"].map((r, i) => `<div style="padding:4px 9px;margin-bottom:5px;background:${i ? "#2b1f16" : "#5a431b"};color:${i ? "#c2ad8c" : "#ffd140"}">${r}</div>`).join("")}</div>
+  <div><div class="gd">Aussehen</div><hr><div class="z" style="align-items:center"><span>Nova-Fenster</span><span>${eisen("Schlicht")} ${eisen("Händlertafel", true)}</span></div><div class="z" style="align-items:center;margin-top:6px"><span>Stil des Kastens</span><span>${eisen("Fein", true)} ${eisen("Klassisch")}</span></div><hr><div class="z"><span>Größe des Fensters</span><span class="gd">100 %</span></div><div style="height:4px;background:#0d0805;margin-top:6px"><div style="width:45%;height:4px;background:#ffd140"></div></div></div></div></div>`));
+$("gal-klein").append(fenster("holz", 300, .14, MATE), fenster("holz", 300, .24, `<div style="padding:10px 14px"><div class="z" style="align-items:center"><span class="gd">Farmzeit ist um!</span><span class="ic" style="--s:7"></span></div><div style="margin:4px 0 10px">30:00 gefarmt: ${geld(34600)}</div>${eisen("Beenden", true)} ${eisen("+ 15 min")}</div>`));
+
+// ---------- Karte, Wert, Tasche ----------
+function ort(x, y) {
+  const k = $("landkarte"); k.querySelector(".nadel")?.remove();
+  k.insertAdjacentHTML("beforeend", `<span class="nadel" style="left:${x}%;top:${y}%"></span>`);
+  $("band").hidden = true; $("ortzeile").textContent = `Ort: Tanaris ${Math.round(x)}, ${Math.round(y)}`;
+}
+$("landkarte").onclick = e => { const r = $("landkarte").getBoundingClientRect(); e.detail ? ort((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100) : ort(72, 46); };
+$("wertbild").innerHTML = `<div class="ausschnitt"><div class="farm teil"><div class="sp"><span></span><span>AH −5 %</span><span>Händler</span></div>${zeilen({ 0: 34, 1: 18, 4: 1, 5: 1 }).map(r => fundzeile(r)).join("")}</div></div>
+  <div class="tipp"><h4>Schweres Leder</h4><div><span>Händler je Stück</span><span>${geld(150)}</span></div><div><span>Auktionshaus je Stück (vor 12 min)</span><span>${geld(420)}</span></div><div><span>nach 5 % Gebühr</span><span>${geld(399)}</span></div><div><span>AH − Händler</span><span>+${geld(249)}</span></div><div><span>Stück pro Stunde</span><span>48</span></div><small>Rechtsklick: nicht mitzählen</small></div>`;
+const TASCHE = [[15, 5], [0, 20, 1], [14, 3], [1, 18, 1], [0, 14, 1], [12, 0], [2, 9, 1], [9, 0], [3, 20, 1], [15, 12], [4, 0, 1], [3, 7, 1], [6, 12, 1], [14, 5], null, null];
+$("gitter").innerHTML = TASCHE.map(t => t ? `<span class="ic${t[2] ? " erf" : ""}" style="--s:${t[0]}">${t[1] ? `<b>${t[1]}</b>` : ""}</span>` : `<span class="ic leer"></span>`).join("");
+$("beute-knopf").onclick = e => e.target.setAttribute("aria-pressed", $("beutel").classList.toggle("an"));
+
+// ---------- Suche (kleiner Ausschnitt der echten Einstellungen) ----------
+const SCHALTER = [["Bedrohungsstreifen", "Namensplaketten", "aggro bedrohung threat tank"], ["Lebensbalken in Aggro-Farbe", "Namensplaketten", "aggro bedrohung farbe"], ["Bedrohungsfarben", "Namensplaketten", "aggro threat farbe"],
+  ["Größe unangeklickt", "Namensplaketten", "größe plaketten klein groß"], ["Größe angeklickt", "Namensplaketten", "größe plaketten ziel groß"], ["Kick-Anzeige", "Namensplaketten", "kick unterbrechen zauberleiste"],
+  ["Blizzards Beutefenster ausblenden", "Nova-Mate", "lootfenster loot beute plündern"], ["Beute einblenden", "Nova-Mate", "loot beute lootfenster"], ["Nova-Fenster", "Nova-Mate", "aussehen look holz händlertafel schlicht"],
+  ["Größe des Fensters", "Nova-Mate", "größe xp fenster"], ["Knopf „Farmen“", "Nova-Mate", "farmen münze gold"], ["Punkt an die Gruppe", "Nova-Mate", "karte wegpunkt marker"],
+  ["Schrott verkaufen", "Module", "händler grau müll verkaufen"], ["Haltbarkeit", "Module", "reparieren rüstung kaputt"], ["Nova-Würfelfenster", "Würfeln", "würfeln bedarf gier loot"], ["Einzelne Drops kompakt", "Würfeln", "würfeln klein"]];
+const REITER = ["Nova-Mate", "Module", "Buff-Leiste", "Namensplaketten", "Würfeln", "Farmen"];
+const abstand = (a, b) => { let v = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(v[j] + 1, n[j - 1] + 1, v[j - 1] + (a[i - 1] !== b[j - 1])); v = n; } return v[b.length]; };
+const FUELL = new Set("wie wo was kann ich ist die der das den ein eine mache man aus an stelle ändere finde mein meine".split(" "));
+function finde(text) {
+  const worte = text.toLowerCase().split(/[^a-zäöüß]+/).filter(w => w && !FUELL.has(w)); if (!worte.length) return [];
+  return SCHALTER.map(s => {
+    const name = s[0].toLowerCase(), alle = (s[0] + " " + s[1] + " " + s[2]).toLowerCase().split(/[^a-zäöüß]+/).filter(Boolean);
+    const p = worte.map(w => name.includes(w) ? 3 : alle.some(a => a.includes(w)) ? 2 : w.length > 3 && alle.some(a => abstand(w, a) <= (w.length > 6 ? 2 : 1)) ? 1 : 0);
+    return [p.includes(0) ? 0 : p.reduce((a, b) => a + b), s];
+  }).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]);
+}
+function reiterMalen(r, ziel) {
+  $("such-aus").innerHTML = `<div class="reiter"><div>${REITER.map(x => `<div class="r${x === r ? " an" : ""}">${x}</div>`).join("")}</div><div>${SCHALTER.filter(s => s[1] === r).map(s => `<div class="zeile${s[0] === ziel ? " blink" : ""}"><span>${s[0]}</span></div>`).join("")}</div></div>`;
+}
+let treffer = [];
+function suchen() {
+  const t = $("such").value; if (!t.trim()) { treffer = []; return reiterMalen("Nova-Mate"); }
+  treffer = finde(t);
+  $("such-aus").innerHTML = treffer.map((s, i) => `<button class="treffer" data-i="${i}">${s[0]}<small>${s[1]}</small></button>`).join("") || `<div class="zeile">Nichts gefunden. Die Suche im Spiel kennt alle Schalter, diese hier nur ein paar.</div>`;
+}
+const springen = i => { const s = treffer[i]; if (!s) return; $("such").value = ""; treffer = []; reiterMalen(s[1], s[0]); };
+$("such").oninput = suchen;
+$("such").onkeydown = e => { if (e.key === "Enter") springen(0); if (e.key === "Escape") { $("such").value = ""; suchen(); } };
+$("such-aus").onclick = e => { const b = e.target.closest(".treffer"); if (b) springen(+b.dataset.i); };
+$("such-wahl").onclick = e => { if (e.target.matches("button")) { $("such").value = e.target.textContent; suchen(); } };
+$("such").value = "aggro"; suchen();
+
+// ---------- Paladin: wirken, vier Blocks, Abklingzeit, bereit – in Schleife ----------
+let palStil = "a", palT0 = performance.now();
+const im = (n, w, extra = "") => `<img src="${B}pal_${n}.png" alt="" width="${w}" height="${w}" ${extra}>`;
+const ganz = 'style="position:absolute;inset:0"';
+function palBauen(v) {
+  palStil = v;
+  const strahl = w => im("strahlen", w, 'class="mitte" data-strahl style="max-width:none"');
+  const ring = (n, w) => `<div data-uhr class="mitte" style="width:${w}px;height:${w}px;-webkit-mask:url(${B}pal_${n}.png) 0 0/100% 100%;mask:url(${B}pal_${n}.png) 0 0/100% 100%"></div>`;
+  $("pal").innerHTML = v === "a"
+    ? `<div class="ganz" style="width:170px;height:170px">${strahl(210)}${im("schild", 170, ganz + " data-grund")}${[1, 2, 3, 4].map(k => im("arm_" + k, 170, ganz + " data-licht")).join("")}${ring("schild_rand", 170)}${im("buckel", 34, 'class="mitte" style="margin-top:-10.6px"')}<span class="mitte" data-sek style="margin-top:-10.6px;color:#3b2605;font-size:13px"></span></div>`
+    : v === "d"
+    ? `<div class="ganz" style="width:150px;height:150px">${strahl(210)}${ring("ring", 150)}${im("siegel", 124, 'class="mitte" data-grund')}${im("fassung", 138, 'class="mitte"')}<span class="mitte zahl" data-sek></span>${[0, 1, 2, 3].map(i => { const w = (-54 + i * 36) * Math.PI / 180; return im("stein", 24, `data-licht style="left:${75 + Math.sin(w) * 70.5 - 12}px;top:${75 - Math.cos(w) * 70.5 - 12}px"`); }).join("")}</div>`
+    : `<div><div class="reihe4">${[0, 1, 2, 3].map(() => im("mini", 34, "data-licht")).join("")}<span data-sek></span></div><div class="strich"><i data-strich></i></div></div>`;
+}
+$("plak").innerHTML = `<div class="hp"></div><div class="u" data-strich></div><span style="left:2px;bottom:20px;font-size:9px">Südmeerpirat</span><span style="right:4px;top:1px">1840</span><span data-sek style="left:4px;top:1px;color:#f2db8f"></span>${[0, 1, 2, 3].map(i => `<img data-licht src="${B}pal_mini.png" alt="" style="left:${37 + i * 14}px">`).join("")}`;
+wahl("pal-wahl", palBauen);
+function palMalen(jetzt) {
+  requestAnimationFrame(palMalen);
+  if (!sichtbar["f-paladin"]) return;
+  const t = ((jetzt - palT0) / 1000) % 13, n = t >= 10 ? 0 : 4 - [1.6, 3.4, 5, 7.6].filter(b => t >= b).length;
+  const art = t >= 10 ? "bereit" : n ? "aktiv" : "cd", rest = Math.max(0, 10 - t), sek = art === "bereit" ? "" : rest >= 3 ? Math.ceil(rest) : rest.toFixed(1).replace(".", ",");
+  const puls = .6 + .4 * Math.sin(jetzt / 170), anteil = art === "aktiv" ? rest / 10 : art === "cd" ? 1 - rest / 10 : 0, farbe = art === "cd" ? "#9aa6c2" : rest < 2.5 ? "#ffb347" : "#fff4c4";
+  for (const f of [$("pal"), $("plak")]) {
+    f.querySelectorAll("[data-licht]").forEach((l, i) => { l.classList.toggle("grau", art !== "bereit" && i >= n); l.style.opacity = art === "bereit" ? puls : n === 1 && i === 0 ? puls : 1; });
+    f.querySelectorAll("[data-sek]").forEach(s => s.textContent = sek);
+    f.querySelectorAll("[data-strich]").forEach(s => { s.style.width = anteil * 100 + "%"; s.style.background = farbe; });
+    f.querySelectorAll("[data-grund]").forEach(g => g.style.filter = art === "cd" ? "grayscale(1) brightness(.6)" : "none");
+    f.querySelectorAll("[data-uhr]").forEach(u => u.style.background = art === "aktiv" ? `conic-gradient(${farbe} ${anteil * 360}deg, transparent 0)` : "none");
+    f.querySelectorAll("[data-strahl]").forEach(s => { s.style.opacity = art === "bereit" ? 1 : 0; s.style.rotate = jetzt / 50 % 360 + "deg"; });
+  }
+  $("pal-lage").textContent = art === "aktiv" ? (n === 1 ? "noch 1 Block" : `noch ${n} Blocks`) : art === "cd" ? "verbraucht, klingt ab" : "bereit – nachlegen";
+}
+requestAnimationFrame(palMalen);
+
+// ---------- Folien ----------
+const folien = [...document.querySelectorAll(".folie")];
+folien.forEach((f, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Folie ${i + 1}: ${f.querySelector("h1,h2").textContent}`); b.onclick = () => f.scrollIntoView(); $("nav").append(b); });
+const beob = new IntersectionObserver(es => es.forEach(e => {
+  if (e.target.id === "f-paladin" && e.isIntersecting && !sichtbar[e.target.id]) palT0 = performance.now();
+  sichtbar[e.target.id] = e.isIntersecting;
+}), { threshold: .3 });
+folien.forEach(f => beob.observe(f));
+const aktuell = () => folien.reduce((a, f, i) => Math.abs(f.getBoundingClientRect().top) < Math.abs(folien[a].getBoundingClientRect().top) ? i : a, 0);
+const punkte = () => { const a = aktuell(); [...$("nav").children].forEach((b, i) => b.classList.toggle("an", i === a)); };
+addEventListener("scroll", punkte, { passive: true }); punkte();
+addEventListener("keydown", e => {
+  if (e.target.closest("input") || e.ctrlKey || e.altKey || e.metaKey || (e.key === " " && e.target.closest("button"))) return;
+  const d = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key) ? -1 : 0;
+  if (!d) return;
+  e.preventDefault(); folien[Math.max(0, Math.min(folien.length - 1, aktuell() + d))].scrollIntoView();
+});
+groesse(); addEventListener("resize", groesse);
+</script>
+</body>
+</html>
