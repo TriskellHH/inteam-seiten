@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova-Greifenpost Un'Goro #1, das Community Update: Jäger sehen die Todeszone, Kristalle zeigen den Weg, der Symbolring markiert per Doppelklick, dazu Gold-Kästchen, Farm-Look Ferdinand und mehr.">
+<title>Un'Goro – Community Update · Nova-Greifenpost</title>
+<style>
+@font-face { font-family: "PT Sans Narrow"; src: url(bilder/ungoro-1/PTSansNarrow.ttf); font-display: swap; }
+:root {
+  color-scheme: dark;
+  --kopf: "Friz Quadrata", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --schrift: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #07100d; --panel: #0e1a16; --linie: #27433a; --tinte: #f1f5ea; --leise: #bccabd;
+  --gold: #e9b94f; --gold-hell: #ffe19a; --gruen: #5ee07d; --rot: #ff3329; --blau: #80b8ff;
+  --kontur: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000, 0 2px 4px #000;
+}
+/* Alles hängt an rem: wächst mit dem Bildschirm, damit es auch auf 4K groß bleibt */
+html { font-size: clamp(16px, min(1.3vw, 2.32vh), 60px); scroll-snap-type: y mandatory; scroll-behavior: smooth; background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tinte); font: 1rem/1.5 var(--schrift); }
+.folie { height: 100svh; min-height: 34rem; scroll-snap-align: start; position: relative; overflow: hidden; display: flex; align-items: center; padding: 1.6rem 3rem; }
+.text { position: relative; z-index: 3; width: 27rem; }
+.marke { font-weight: 600; color: var(--gold); margin: 0 0 .6rem; }
+.neu { margin-left: .5rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .8rem; background: var(--gold); color: #1c1302; }
+h1 { margin: 0 0 .8rem -1rem; line-height: 0; } h1 img { width: 100%; max-width: 33rem; height: auto; filter: drop-shadow(0 .6rem 1.4rem #000c); }
+h2 { font: 400 3.1rem/1.08 var(--kopf); margin: 0 0 1.1rem; text-wrap: balance; text-shadow: 0 .1rem 1.4rem #000c; }
+h3 { font: 400 1.35rem/1.25 var(--kopf); color: var(--gold-hell); margin: 0 0 .35rem; }
+p { margin: 0 0 .9rem; color: var(--leise); }
+b { color: var(--tinte); font-weight: 600; }
+.lock { font-size: 1.45rem; line-height: 1.4; color: #e6eddd; }
+ul.liste { margin: 0 0 1rem; padding: 0; list-style: none; }
+ul.liste li { margin: 0 0 .7rem; padding-left: 1.6rem; position: relative; color: var(--leise); }
+ul.liste li::before { content: ""; position: absolute; left: 0; top: .12em; width: 1.15rem; height: 1.15rem; background: url(bilder/ungoro-1/stein_gold.png) center/contain no-repeat; }
+.klein { font-size: .9rem; color: #9fb0a3; }
+code { font: .88em/1.3 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; background: #13231e; border: 1px solid var(--linie); border-radius: .3rem; padding: .05rem .4rem; color: #eef5e6; white-space: nowrap; }
+.prototyp { display: inline-block; margin-top: .4rem; padding: .45rem .8rem; border: 1px solid #5f5426; border-radius: .35rem; background: #17170bcc; color: #ecd796; font-size: .92rem; }
+.reihe { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+/* Theme von Athena: Holzknopf, Rahmen, Ranke, Farn */
+.reihe button { font: .94rem var(--schrift); color: #f3eedb; text-shadow: 0 1px 2px #000; background: none; border: 0 solid transparent; border-image: url(bilder/ungoro-1/knopf.webp) 34 62 fill / .42rem .85rem; padding: .55rem 1.1rem; cursor: pointer; }
+.reihe button:hover { filter: brightness(1.35); }
+.reihe button[aria-pressed=true] { color: var(--gold-hell); background: radial-gradient(closest-side, #ffbe3d66, transparent); filter: brightness(1.45) saturate(1.3) drop-shadow(0 0 .35rem #ffbe3d99); }
+.karte, .pult { position: relative; }
+.karte::before, .pult::before { content: ""; position: absolute; inset: -.75rem; border: 0 solid transparent; border-image: url(bilder/ungoro-1/rahmen.webp) 150 / 2.5rem; pointer-events: none; }
+.ranke { display: block; width: 24rem; max-width: 100%; margin: .2rem 0 .9rem; }
+.farn { position: absolute; z-index: 2; bottom: 0; right: 0; height: 62%; scale: -1 1; pointer-events: none; }
+:focus-visible { outline: 2px solid var(--gold-hell); outline-offset: 2px; }
+input[type=range] { accent-color: var(--gold); width: 100%; height: 1.4rem; margin: 0; cursor: pointer; }
+.regler { display: grid; grid-template-columns: auto 1fr 4.6rem; gap: .9rem; align-items: center; }
+.regler output { color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Gemalte Szene: .flaeche deckt die Szene ab und behält das Bildmaß 3:2. Darauf liegt alles in Prozent, Spielteile in --e. ---------- */
+.szene { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.szene.rechts { left: 24%; -webkit-mask: linear-gradient(90deg, transparent, #000 26%); mask: linear-gradient(90deg, transparent, #000 26%); }
+.flaeche { --br: max(100cqw, 150cqh); --e: calc(var(--br) / 900); position: absolute; left: 50%; top: 50%; width: var(--br); aspect-ratio: 3/2; transform: translate(-50%, -50%); }
+.flaeche > .bild { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.flaeche .spielschrift { font-family: var(--kopf); text-shadow: var(--kontur); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.schatten::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #07100df2, #07100dc7 30%, transparent 58%); }
+
+/* ---------- Titel ---------- */
+.spruenge { max-width: 33rem; display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin: 1.2rem 0 1.3rem; }
+.spruenge a { color: #fff; text-decoration: none; display: flex; align-items: center; gap: .4rem; font: 1.12rem var(--kopf); padding: .2rem 0; border-bottom: 1px solid transparent; }
+.spruenge a:hover { border-color: var(--gold); }
+.spruenge img { width: 1.6rem; height: 1.6rem; }
+.weiter { position: absolute; z-index: 3; bottom: 1.2rem; left: 3rem; color: #9fb0a3; font-size: .9rem; }
+
+/* ---------- Namensplakette, Maße wie Nova_Plates (130 × 12) ---------- */
+.plak { --u: calc(var(--e) * var(--g, 1.3)); position: absolute; width: calc(130 * var(--u)); height: calc(12 * var(--u)); transform: translateX(-50%); background: linear-gradient(#2a211a, #1d1712); box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #d6b56090; }
+.plak.ziel { box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #d6b560; }
+.plak > * { position: absolute; }
+.plak .hp { inset: calc(2 * var(--u)) 18% calc(2 * var(--u)) calc(2 * var(--u)); background: linear-gradient(90deg, #732919, #b34233); }
+.plak .name { left: calc(8 * var(--u)); bottom: calc(16 * var(--u)); font-size: calc(10 * var(--u)); line-height: 1; color: #f4efe2; }
+.plak .zahl { right: calc(4 * var(--u)); top: 0; font-size: calc(8 * var(--u)); line-height: calc(12 * var(--u)); color: #fff; }
+.plak .raute { left: calc(-19 * var(--u)); top: calc(-2 * var(--u)); width: calc(16 * var(--u)); height: calc(16 * var(--u)); transform: rotate(45deg); background: #140f0b; box-shadow: 0 0 0 calc(1.2 * var(--u)) #d6b560, 0 0 0 calc(2.2 * var(--u)) #000; }
+.plak .stufe { left: calc(-23 * var(--u)); width: calc(24 * var(--u)); top: 0; text-align: center; font-size: calc(8 * var(--u)); line-height: calc(12 * var(--u)); color: #f0e030; }
+.plak .zone { left: calc(-47 * var(--u)); top: calc(-3 * var(--u)); width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+.plak .symbol { left: calc(136 * var(--u)); top: calc(-6 * var(--u)); width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+.plak .rand { inset: -1px; --f: 255 255 255; display: none; pointer-events: none; }
+.plak.hauch .rand { display: block; box-shadow: 0 0 calc(3.5 * var(--u)) calc(1.8 * var(--u)) rgb(var(--f) / .95); }
+.plak.linie .rand { display: block; box-shadow: 0 0 0 calc(.8 * var(--u)) rgb(var(--f) / .8), 0 0 calc(2.5 * var(--u)) calc(1 * var(--u)) rgb(var(--f) / .52); }
+.plak.gold .rand { display: block; box-shadow: 0 0 calc(12 * var(--u)) calc(4 * var(--u)) #f2db8f70; }
+
+/* ---------- Jäger ---------- */
+#f-jaeger { align-items: flex-start; }
+#f-jaeger .oben { position: relative; z-index: 3; width: 100%; display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; }
+#f-jaeger .oben > div:last-child { padding-top: 1.9rem; } #f-jaeger h2 { margin-bottom: .6rem; }
+#f-jaeger .szene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#07100df0, #07100db8 27%, transparent 48%, transparent 84%, #07100dc7); }
+#f-jaeger .flaeche { top: auto; bottom: 0; transform: translateX(-50%); }
+.figur { position: absolute; display: block; height: auto; filter: drop-shadow(0 calc(4 * var(--e)) calc(5 * var(--e)) #000a); pointer-events: none; }
+.kreis { position: absolute; transform: translate(-50%, -50%); -webkit-mask: url(bilder/ungoro-1/grenzkreis.png) 0 0/100% 100%; mask: url(bilder/ungoro-1/grenzkreis.png) 0 0/100% 100%; opacity: .8; transition: background-color .15s; }
+.zonen { position: absolute; transform: translateX(-50%); display: flex; gap: calc(2 * var(--e)); padding: calc(2 * var(--e)); background: #0a0d0fbf; z-index: 2; }
+.zonen span { width: calc(104 * var(--e)); height: calc(27 * var(--e)); line-height: calc(27 * var(--e)); font-size: calc(16 * var(--e)); text-align: center; font-family: var(--kopf); background: #333b4599; color: #a5adb8; }
+.zonen .an { color: #0f1217; background: var(--f); }
+.pult.pult { position: absolute; z-index: 4; left: 3rem; right: 3rem; bottom: 1.4rem; display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; padding: 1.1rem 2.2rem; background: #07100dd9; border-radius: .5rem; }
+.pult .regler { grid-template-columns: 1fr 15rem; } .pult .regler output { text-align: left; }
+#raptor { cursor: ew-resize; pointer-events: auto; touch-action: none; }
+
+/* ---------- Marker ---------- */
+.marker { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.marker > * { position: absolute; transform: translate(-50%, -50%); }
+.marker .tint { background: var(--f); -webkit-mask: var(--b) 0 0/100% 100%; mask: var(--b) 0 0/100% 100%; }
+.marker .strahl { transform: translate(-50%, -100%); }
+.marker .wort { transform: translate(-50%, 0); text-align: center; line-height: 1.25; color: var(--f); }
+.marker .wort small { display: block; color: #ebebf2; font-size: .87em; }
+
+/* ---------- Symbolring ---------- */
+.gegner { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+#f-ring .text { width: 20.6rem; } #f-ring .szene { -webkit-mask: linear-gradient(90deg, transparent, #000 13%); mask: linear-gradient(90deg, transparent, #000 13%); }
+#trio { --br: max(100cqw, 132cqh); left: auto; right: 0; top: auto; bottom: 0; transform: none; -webkit-mask: linear-gradient(transparent, #000 14%); mask: linear-gradient(transparent, #000 14%); }
+#f-ring .flaeche { user-select: none; -webkit-user-select: none; }
+.ring { position: absolute; width: calc(184 * var(--r)); height: calc(184 * var(--r)); --r: calc(var(--e) * 1.15); transform: translate(-50%, -50%); z-index: 5; background: url(bilder/ungoro-1/ring_band.png) 0 0/100% 100%; animation: auf .16s cubic-bezier(.1, .8, .3, 1); }
+.ring.boden { background-color: transparent; } .ring.boden::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 calc(14 * var(--r)) #8dc1ff; }
+@keyframes auf { from { opacity: 0; transform: translate(-50%, -50%) scale(.45); } }
+.ring button { position: absolute; width: calc(42 * var(--r)); height: calc(42 * var(--r)); padding: 0; border: 0; border-radius: 50%; transform: translate(-50%, -50%); cursor: pointer; background: url(bilder/ungoro-1/ring_fassung.png) 0 0/100% 100%; display: grid; place-items: center; }
+.ring button svg { width: 62%; height: 62%; transition: scale .1s; } .ring button:hover svg, .ring button:focus-visible svg { scale: 1.3; }
+.ring button:hover, .ring button:focus-visible, .ring button.liegt { box-shadow: 0 0 calc(14 * var(--r)) calc(2 * var(--r)) var(--f); }
+.ring .mitte { left: 50%; top: 50%; width: calc(60 * var(--r)); height: calc(60 * var(--r)); background: url(bilder/ungoro-1/ring_mitte.png) 0 0/100% 100%, var(--kopfbild, none), #14100c; }
+.ring .wort { position: absolute; top: 101%; left: 50%; transform: translateX(-50%); font-size: calc(14 * var(--r)); color: var(--f, #ffe6a6); }
+.bodenzeichen { position: absolute; width: calc(46 * var(--e)); height: calc(46 * var(--e)); transform: translate(-50%, -70%); pointer-events: none; filter: drop-shadow(0 0 calc(8 * var(--e)) var(--f)); }
+.bodenzeichen::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: 20%; height: calc(150 * var(--e)); background: linear-gradient(0deg, var(--f), transparent); opacity: .45; }
+.bodenzeichen svg { position: relative; width: 100%; height: 100%; }
+.setzen { cursor: crosshair; } .setzen * { cursor: crosshair !important; }
+
+/* ---------- Zielrand ---------- */
+#f-rand .flaeche .figur { left: 47%; width: 50%; bottom: 8%; }
+
+/* ---------- Gold ---------- */
+.geldkasten { --k: .078rem; display: inline-block; position: relative; text-align: left; overflow: hidden; color: #fff; font-family: var(--kopf); cursor: pointer; border: 1px solid #80b8ffcc; border-radius: .3rem; background: #000000b3; padding: .35rem .9rem; font-size: 1.25rem; }
+.geldkasten .in { display: none; }
+.geldkasten.auf { width: 21rem; padding: .8rem 1.1rem 1rem; background: #0a0d12f2; border-color: #ffffff1f; border-radius: 0; box-shadow: 0 1.2rem 3rem #000b; }
+.geldkasten.auf::before { content: ""; position: absolute; left: 1.1rem; right: 1.1rem; top: 0; height: 1px; background: linear-gradient(90deg, transparent, #d6b461, transparent); }
+.geldkasten.auf .in { display: block; border-top: 1px solid #ffffff14; margin-top: .6rem; padding-top: .5rem; }
+.geldkasten .heute { display: block; font-size: .85rem; color: #99a3b3; } .geldkasten .netto { display: block; font-size: 1.75rem; line-height: 1.3; }
+.waage { display: flex; gap: 3px; height: 4px; margin: .5rem 0; } .waage i { min-width: 3px; transition: flex .4s; }
+.gz { display: flex; justify-content: space-between; font-size: 1.1rem; } .gz span:first-child { color: #99a3b3; }
+.mz { display: inline-block; width: .74em; height: .74em; border-radius: 50%; margin: 0 .22em 0 .14em; vertical-align: -.04em; box-shadow: inset 0 0 0 1px #0006; }
+.mz.g { background: radial-gradient(circle at 35% 30%, #ffec9a, #d9a520 60%, #8a6410); } .mz.s { background: radial-gradient(circle at 35% 30%, #fff, #b4bac2 60%, #6c727a); } .mz.k { background: radial-gradient(circle at 35% 30%, #f3b98a, #b0652f 60%, #6b3814); }
+
+/* ---------- Farmen: Farben und Maße aus Nova_Farm/Kleid.lua ---------- */
+#f-farm { justify-content: space-between; gap: 2rem; }
+.farmplatz { position: relative; z-index: 3; flex: 1; display: grid; place-items: center; }
+.farm { zoom: var(--z, 1); position: relative; width: 384px; height: 476px; padding: 5px 14px 12px; display: flex; flex-direction: column; font: 13px/1.4 var(--kopf); color: var(--t); font-variant-numeric: lining-nums tabular-nums; }
+.farm > * { position: relative; } .farm > i { position: absolute; pointer-events: none; }
+.farm .kopf { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ti, var(--a)); padding: 5px 0; } .farm .kopf em { font-style: normal; margin-left: auto; font-size: 12px; color: var(--d); }
+.lk { width: 13px; height: 13px; padding: 0; border: 1px solid #8a8f9c99; background: var(--p); cursor: pointer; margin-left: -4px; } .lk.an { border-color: var(--a); box-shadow: 0 0 0 1px var(--a); }
+.farm .gross { font-size: 27px; line-height: 1.2; } .farm small { font-size: 12px; color: var(--d); }
+.farm .drei { display: grid; grid-template-columns: repeat(3, 1fr); margin: 6px 0; } .farm .drei b { display: block; font-weight: 400; font-size: 15px; line-height: 1.2; color: var(--t); }
+.farm .sp { display: flex; font-size: 11.5px; color: var(--d); border-bottom: 1px solid var(--r); } .farm .sp span:first-child { flex: 1; } .farm .sp span + span, .farm .w { width: 68px; text-align: right; white-space: nowrap; }
+.farm .li { flex: 1; } .farm .zl { display: flex; align-items: center; gap: 8px; height: 29px; border-bottom: 1px solid var(--r); } .farm .n { flex: 1; white-space: nowrap; } .farm .matt { opacity: .5; }
+.ic { width: 23px; height: 23px; flex: none; border: 1px solid var(--q, #7d7666); background: #1a1712 url(bilder/tanaris-1/symbole.webp) calc(mod(var(--s), 4) / 3 * 100%) calc(round(down, var(--s) / 4, 1) / 3 * 100%) / 400% 400%; }
+.q2 { color: #5dfb3f; --q: #5dfb3f; } .q3 { color: #6db4ff; --q: #6db4ff; }
+.farm .st { display: flex; justify-content: space-between; font-size: 12px; margin: 5px 0; color: var(--d); } .farm .st b { font-weight: 400; color: var(--gn); }
+.farm .tas { display: flex; gap: 8px; } .farm .tas span { flex: 1; text-align: center; font-size: 14px; padding: 4px 0 5px; background: var(--k1); border: 1px solid #ffffff38; box-shadow: 0 2px #080a0d; } .farm .tas span + span { background: var(--k3); }
+.farm[data-look=leder] { --t: #f4e6cb; --d: #cdae87; --a: #f2c879; --gn: #a5d676; --r: #ffe6b41f; --k1: linear-gradient(#8a5a33, #60391d); --k3: linear-gradient(#a8772b, #74490f); }
+.farm[data-look=leder] .tas span { border-color: #2b170a; border-radius: 7px; }
+.farm[data-look=schlicht] { --t: #edf0f5; --d: #8a8f9c; --a: #d9bd75; --gn: #73d98c; --r: #ffffff12; --k1: #4a5263; --k3: #755e30; }
+.farm[data-look=tafel] { --t: #f2e6cf; --d: #c2ad8c; --a: #ffd140; --gn: #8cdb80; --r: #ffe6b81f; --k1: #3d3c3c; --k3: #704f1f; }
+.farm[data-look=ferdinand] { --t: #fff; --d: #a6a6a6; --a: #1785d1; --ti: #fff; --gn: #59d966; --r: transparent; --k1: #121212; --k3: #121212; font-family: "PT Sans Narrow", "Arial Narrow", sans-serif; text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; }
+.farm[data-look=ferdinand] .tas span { border-color: #000; box-shadow: none; } .farm[data-look=ferdinand] .tas span:hover { border-color: #1785d1; } .farm[data-look=ferdinand] .ic { --q: #000; }
+.g { color: #ffd24a; } .si { color: #dcdcd6; } .ku { color: #eba06a; }
+#f-farm .regler { margin: 1rem 0; }
+
+/* ---------- Kleinigkeiten, Holen ---------- */
+.karten { display: grid; grid-template-columns: 1fr 1fr; gap: 1.9rem; margin: 1.6rem .75rem .75rem; } .breit { width: 46rem; }
+.karte { background: #0a1512e0; padding: 1.25rem 1.5rem; } .karte p { margin: 0; }
+#f-holen .karten { grid-template-columns: repeat(3, 1fr); } #f-holen .breit { width: 100%; }
+#f-holen .szene::after { content: ""; position: absolute; inset: 0; background: #07100dc2; }
+
+.nav { position: fixed; right: 1rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .6rem; z-index: 10; }
+.nav button { width: .8rem; height: .8rem; rotate: 45deg; border: 1px solid var(--gold-hell); background: #07100d99; padding: 0; cursor: pointer; } .nav button.an { background: var(--gold); }
+
+@media (max-width: 900px) {
+  html { scroll-snap-type: none; }
+  .folie, #f-farm { height: auto; min-height: 0; display: block; padding: 0 1.1rem 2.6rem; }
+  .text, .breit, #f-ring .text, #f-holen .breit { width: auto !important; } h2 { font-size: 2.1rem; } .nav, .weiter { display: none; }
+  .szene, .szene.rechts { position: relative; inset: auto; left: auto; margin: 0 -1.1rem 1.4rem; height: 72vw; -webkit-mask: none; mask: none; } .schatten::after, #f-jaeger .szene::after { display: none; }
+  #f-jaeger .oben, .karten, #f-holen .karten { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.2rem; } #f-jaeger .oben { gap: .6rem; } #f-jaeger .oben > div:last-child { padding: 0; }
+  #f-jaeger { display: flex; flex-direction: column; align-items: stretch; } #f-jaeger .oben { order: 2; margin-top: 1.8rem; } #f-jaeger .szene { flex: none; margin-bottom: 0; } .szene.rechts, #f-ring .szene, #f-marke .szene { -webkit-mask: none; mask: none; }
+  .pult.pult { position: relative; inset: auto; display: block; margin: 1.6rem .75rem 0; padding: 1.5rem; } .pult .regler { grid-template-columns: 1fr; margin-top: 1rem; gap: .2rem; }
+  .geldkasten.auf { width: 100%; } .ring { --r: calc(var(--e) * 1.75); } .farmplatz { margin: 1.4rem -1.1rem 0; padding: 2rem 0; }
+  #f-farm > .szene { position: absolute; inset: 0; height: auto; margin: 0; opacity: .5; } #f-farm { padding-top: 2rem; }
+  #f-holen > .szene { position: absolute; inset: 0; height: auto; margin: 0; } #f-holen { padding-top: 2rem; }
+}
+@media (max-height: 560px) { html { scroll-snap-type: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Folien"></nav>
+
+<section class="folie" id="f-titel">
+  <div class="szene schatten"><div class="flaeche"><img class="bild" src="bilder/ungoro-1/titel.webp" alt="Nachtelfen-Jägerin mit gespanntem Bogen und weißem Säbelzahntiger über dem Krater von Un'Goro"></div></div>
+  <div class="text" style="width:34rem">
+    <p class="marke">Nova-Greifenpost · Un'Goro #1</p>
+    <h1><img src="bilder/ungoro-1/schriftzug.webp" alt="Un'Goro – Community Update"></h1>
+    <p class="lock">Jäger sehen die Todeszone. Kristalle zeigen dir den Weg. Und der Totenkopf sitzt nach einem Doppelklick.</p>
+    <div class="spruenge">
+      <a href="#f-jaeger"><img src="bilder/ungoro-1/zone_fern.png" alt="">Jäger</a>
+      <a href="#f-marke"><img src="bilder/ungoro-1/stein_blau.png" alt="">Marker in der Welt</a>
+      <a href="#f-ring"><img src="bilder/ungoro-1/ring_band.png" alt="">Symbolring</a>
+      <a href="#f-rand"><img src="bilder/ungoro-1/stein_grau.png" alt="">Zielrand</a>
+      <a href="#f-gold"><img src="bilder/ungoro-1/stein_gold.png" alt="">Gold heute</a>
+      <a href="#f-farm"><img src="bilder/ungoro-1/stein_gruen.png" alt="">Farmen</a>
+    </div>
+    <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+  </div>
+  <span class="weiter">weiter mit Pfeiltaste, Leertaste oder Mausrad</span>
+</section>
+
+<section class="folie" id="f-jaeger">
+  <div class="szene"><div class="flaeche" id="jagd">
+    <img class="bild" src="bilder/ungoro-1/lichtung.webp" alt="" style="filter:saturate(.62) brightness(.8)">
+    <div class="kreis" id="kreis"></div>
+    <img class="figur" id="jaegerin" src="bilder/ungoro-1/jaegerin.webp" alt="Jägerin mit gespanntem Bogen">
+    <img class="figur" id="raptor" src="bilder/ungoro-1/raptor.webp" alt="Angreifender Raptor" draggable="false">
+    <div class="plak ziel hauch" id="jagdplak"></div>
+    <div class="zonen" id="zonen"><span data-z="nah">Nah</span><span data-z="tot">Todeszone</span><span data-z="fern">Fern</span></div>
+  </div></div>
+  <div class="oben">
+    <div><p class="marke">Jäger <span class="neu">Neues Addon</span></p>
+      <h2>Rot heißt: Beweg dich!</h2>
+      <p class="lock">Der Schuss geht ab 8 m, der Schlag nur bis 5 m. Dazwischen triffst du gar nichts. Nova zeigt dir das sofort.</p></div>
+    <div><p><b>Vier Anzeigen, frei kombinierbar:</b> Leiste auf dem Schirm, Zeichen an jedem Gegner, Farbe am Ziel, Kreis um dich. Ab Werk ist alles aus, du nimmst dir, was dir liegt.</p>
+      <p class="klein">Zahnrad → Reiter „Jäger“. Nah und Todeszone erkennt Nova, sobald du Zurechtstutzen kannst. Der Kreis ist am Hang ungenau, die Farbe nicht.</p></div>
+  </div>
+  <div class="pult">
+    <div class="reihe" id="jagd-wahl"><button data-v="zonen" aria-pressed="true">Leiste</button><button data-v="zone" aria-pressed="true">Zeichen</button><button data-v="rand" aria-pressed="true">Zielrand</button><button data-v="kreis" aria-pressed="true">Grenzkreis</button></div>
+    <div class="regler"><input type="range" id="meter" min="3" max="16" step="0.1" value="12" aria-label="Abstand zum Raptor in Metern"><output id="meter-text"></output></div>
+  </div>
+</section>
+
+<section class="folie" id="f-marke">
+  <div class="szene rechts"><div class="flaeche" id="weg"><img class="bild" id="wegbild" src="bilder/ungoro-1/weg.webp" alt="Pfad durch den Dschungel von Un'Goro zum Vulkan"><div class="marker" id="marker"></div></div></div>
+  <div class="text">
+    <p class="marke">Wegweiser <span class="neu">Neu</span></p>
+    <h2>Folge dem Kristall</h2>
+    <p class="lock">Dein Ziel steht jetzt mitten in der Welt: ein Kristall mit Lichtstrahl, dazu Name und Entfernung.</p>
+    <ul class="liste">
+      <li><b>Je näher du kommst,</b> desto größer wird er. Kurz vor dem Ziel verschwindet er.</li>
+      <li><b>Falsche Richtung?</b> Ein Winkel zeigt, wohin du dich drehen musst.</li>
+      <li><b>Punkte aus der Gruppe</b> tragen den Namen dessen, der sie gesetzt hat.</li>
+    </ul>
+    <div class="reihe" id="marke-wahl"><button data-v="gold" aria-pressed="true">Quest</button><button data-v="gruen" aria-pressed="false">Quest fertig</button><button data-v="blau" aria-pressed="false">Wegpunkt</button><button data-v="grau" aria-pressed="false">Leiche</button></div>
+    <div class="reihe" style="margin:.6rem 0 1rem;flex-wrap:nowrap"><button id="drehen" aria-pressed="false">Wegdrehen</button><input type="range" id="nah" min="0" max="11" step="0.05" value="0" aria-label="Auf den Kristall zugehen"></div>
+    <p class="klein">Im Spiel ist er ab Werk halb durchsichtig. Größe, Transparenz und Strahl: Zahnrad → „Wegweiser“. Vorführung: <code>/nova pfeil test</code></p>
+  </div>
+</section>
+
+<section class="folie" id="f-ring">
+  <div class="szene rechts"><div class="flaeche" id="trio"><img class="bild" src="bilder/ungoro-1/trio.webp" alt="Raptor, Gorilla und Pflanzenmonster auf einer Lichtung" draggable="false"></div></div>
+  <div class="text">
+    <p class="marke">Namensplaketten <span class="neu">Neu</span></p>
+    <h2>Doppelklick. Totenkopf. Pull!</h2>
+    <p class="lock">Alle acht Symbole springen im Kreis um deinen Mauszeiger. Anklicken, sitzt.</p>
+    <ul class="liste">
+      <li><b>Doppelklick auf einen Gegner</b> öffnet den Ring. Dasselbe Symbol nochmal nimmt es weg.</li>
+      <li><b>Umschalt + Doppelklick in die Welt</b> bringt die Bodensymbole.</li>
+      <li><b>Vor dem Kampf markieren:</b> Im Kampf lässt das Spiel den Ring nicht zu. Im Raid setzen nur Leiter und Assistenten.</li>
+    </ul>
+    <p>Probier es rechts aus, die drei halten still.</p>
+    <div class="reihe"><button id="ring-ziel">Ring am Gorilla</button><button id="ring-boden">Bodensymbole</button><button id="ring-leer">Alles weg</button></div>
+  </div>
+</section>
+
+<section class="folie" id="f-rand">
+  <div class="szene"><div class="flaeche"><img class="bild" src="bilder/ungoro-1/lichtung.webp" alt="" style="filter:brightness(.42) saturate(.8)"><img class="figur" src="bilder/ungoro-1/raptor.webp" alt="Raptor"><div id="randplaketten"></div></div></div>
+  <div class="text">
+    <p class="marke">Namensplaketten</p>
+    <h2>Welcher war noch mal meiner?</h2>
+    <p class="lock">Der, der leuchtet. Dein Ziel trägt jetzt rundum einen schmalen weißen Rand.</p>
+    <p><b>Hauch</b> ist ein enges, weiches Leuchten und ab Werk an. <b>Linie</b> ist fein und scharf. Bei <b>Aus</b> kommt der goldene Schein von früher zurück.</p>
+    <div class="reihe" id="rand-wahl"><button data-v="hauch" aria-pressed="true">Hauch</button><button data-v="linie" aria-pressed="false">Linie</button><button data-v="gold" aria-pressed="false">Aus</button></div>
+    <p class="klein" style="margin-top:1rem">Zahnrad → „Namensplaketten“ → „Weißer Rand am Ziel“. Klick rechts auf eine Plakette.</p>
+  </div>
+</section>
+
+<section class="folie" id="f-gold">
+  <div class="szene schatten"><div class="flaeche"><img class="bild" src="bilder/ungoro-1/gold.webp" alt="Goblin-Händler zählt im Dschungellager Goldmünzen"></div></div>
+  <div class="text" style="width:30rem">
+    <p class="marke">Gold <span class="neu">Neu</span></p>
+    <h2>Wo ist mein Gold hin?</h2>
+    <p class="lock">Der Goblin weiß es. Du jetzt auch: Ein Klick auf den Gold-Knopf, und er klappt zur Tageskasse auf.</p>
+    <button class="geldkasten auf" id="kasten" aria-expanded="true"></button>
+    <div class="reihe" id="gold-wahl" style="margin:.9rem 0 1rem"><button data-v="4250">Beute verkaufen</button><button data-v="3500">Quest abgeben</button><button data-v="-1875">Reparieren</button><button data-v="-42000">Ausbilden</button></div>
+    <p class="klein">Zählt je Char von 0 bis 23:59 Uhr und bleibt offen, auch nach dem Neustart. Verschieben und an der Ecke größer ziehen geht auch. Braucht Nova-Mate und das Gold als Knopf: <code>/nova module gold knopf</code></p>
+  </div>
+</section>
+
+<section class="folie" id="f-farm">
+  <div class="szene schatten"><div class="flaeche"><img class="bild" src="bilder/ungoro-1/weg.webp" alt=""></div></div>
+  <div class="text">
+    <p class="marke">Farmen</p>
+    <h2>Darf ich vorstellen: Ferdinand</h2>
+    <p class="lock">Flach, grau, kein Schnörkel. Für alle, die ihr Interface so mögen wie bei ElvUI.</p>
+    <ul class="liste">
+      <li><b>Viertes Farbfeld</b> oben im Fenster, ein Klick genügt.</li>
+      <li><b>Alle vier werden durchsichtig:</b> Alt + Mausrad über dem Fenster. Jedes Aussehen merkt sich seinen Wert.</li>
+      <li><b>Einfach Start drücken:</b> Ohne markierten Ort nimmt Nova die Stelle, an der du stehst.</li>
+    </ul>
+    <div class="reihe" id="look-wahl"></div>
+    <label class="regler"><span>Transparenz</span><input type="range" id="klar" min="0" max="100" step="5"><output id="klar-text"></output></label>
+    <p class="klein">Die Beute rechts ist ein Beispiel.</p>
+  </div>
+  <div class="farmplatz"><div class="farm" id="farm"></div></div>
+</section>
+
+<section class="folie" id="f-klein">
+  <div class="szene schatten"><div class="flaeche"><img class="bild" src="bilder/ungoro-1/angeln.webp" alt="Zwerg angelt am Kratersee, hinter ihm schaut ein Dinosaurier aus den Farnen"></div></div>
+  <div class="text breit">
+    <p class="marke">Angeln und Kleinigkeiten</p>
+    <h2>Angel weg, Schwert her. Hinter dir!</h2>
+    <div class="karten">
+      <div class="karte"><h3>Waffe zurück, immer</h3><p>Umschalt + Angel-Taste holt deine Waffe jetzt auch, wenn die Kombination schon belegt ist. Das gilt nur mit der Angel in der Hand, danach macht sie wieder ihren alten Dienst.</p></div>
+      <div class="karte"><h3>Angeln auf dem Ziffernblock</h3><p>Dort nimmst du Strg statt Umschalt, weil Windows Umschalt + Ziffer anders versteht.</p></div>
+      <div class="karte"><h3>Farmen zählt wieder</h3><p>Behoben: Nach dem Start wurde manchmal nichts gezählt, bis man neu geladen hat.</p></div>
+      <div class="karte"><h3>Nova-Mate räumt auf</h3><p>Ist „Stufe und Prozent“ abgeschaltet, verschwinden die Knöpfe immer, sobald die Maus weg ist.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="folie" id="f-holen">
+  <div class="szene"><div class="flaeche"><img class="bild" src="bilder/ungoro-1/titel.webp" alt=""></div></div>
+  <img class="farn" src="bilder/ungoro-1/farn.webp" alt="">
+  <div class="text breit">
+    <p class="marke">Holen</p>
+    <h2>Ab in den Krater</h2>
+    <img class="ranke" src="bilder/ungoro-1/ranke.webp" alt="">
+    <div class="karten">
+      <div class="karte"><h3>In Discord</h3><p>Kanal <b>#nova-addons</b>, Knopf <b>Nova-Addons holen</b>. Nova schickt dir das Paket, nur für dich. Oder <code>/addons</code> tippen.</p></div>
+      <div class="karte"><h3>Einbauen</h3><p><b>Windows:</b> Zip entpacken, <code>Nova-Installer.bat</code> doppelklicken, <code>j</code> und Enter.<br><b>Linux:</b> Zip laden, die Zeile aus Novas Antwort ins Terminal einfügen.</p></div>
+      <div class="karte"><h3>Danach</h3><p><b>WoW ganz neu starten.</b> Neue Addons lädt das Spiel nicht per <code>/reload</code>. In der Addon-Liste muss „Nova Jäger“ an sein.</p></div>
+    </div>
+    <p style="margin-top:1.4rem">Zum Nachlesen im Nova-Handbuch: Kapitel 17 (Jäger), 10 (Wegweiser), 9 (Plaketten), 4 (Gold), 15 (Farmen), 8 (Angeln).<br>Fragen und Wünsche: Discord <b>#nova-wünsche-fragen</b>.</p>
+    <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+  </div>
+</section>
+
+<script>
+const B = "bilder/ungoro-1/", $ = id => document.getElementById(id), sichtbar = {};
+const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const E = n => `calc(${n} * var(--e))`;
+function wahl(id, tu) {
+  const el = $(id), zeig = v => [...el.children].forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v));
+  el.onclick = e => { const b = e.target.closest("button"); if (b) { zeig(b.dataset.v); tu(b.dataset.v); } };
+  tu(el.querySelector("[aria-pressed=true]").dataset.v); return zeig;
+}
+const plakette = (name, stufe, leben) => `<span class="rand"></span><span class="hp"></span><span class="name spielschrift">${name}</span><span class="zahl spielschrift">${leben}</span><span class="raute"></span><span class="stufe spielschrift">${stufe}</span>`;
+
+// ---------- Jäger: Grenzen wie im Spiel, Schlag bis 5 m, Schuss ab 8 m ----------
+const FIG = { jx: 13, jb: 17, rb: 25, boden: 13, proM: 3.9 };       // Prozent der Szene: Mitte der Jägerin, Breiten, Bodenhöhe, Breite je Meter
+const ZF = { nah: "#5ee07d", tot: "#ff3329", fern: "#5ee07d" };
+const an = { zonen: true, zone: true, rand: true, kreis: true };
+$("jagdplak").innerHTML = plakette("Ravasaurus", 50, 2614) + `<img class="zone" alt="">`;
+Object.assign($("jaegerin").style, { left: FIG.jx - FIG.jb / 2 + "%", width: FIG.jb + "%", bottom: FIG.boden + "%" });
+Object.assign($("raptor").style, { width: FIG.rb + "%", bottom: FIG.boden - 1 + "%" });
+Object.assign($("kreis").style, { left: FIG.jx + "%", top: 100 - FIG.boden - .5 + "%", width: 2 * 8 * FIG.proM / .94 + "%", height: "15%" });
+Object.assign($("zonen").style, { left: "50%", bottom: "48%" });
+function jagdMalen() {
+  const m = +$("meter").value, z = m <= 5 ? "nah" : m < 8 ? "tot" : "fern", x = FIG.jx + m * FIG.proM, f = ZF[z];
+  $("raptor").style.left = x + "%";
+  const p = $("jagdplak"); p.style.left = x + FIG.rb * .5 + "%"; p.style.bottom = FIG.plak + "%";
+  const r = p.querySelector(".rand"); r.style.setProperty("--f", an.rand ? (z === "tot" ? "255 51 41" : "94 224 125") : "255 255 255");
+  const s = p.querySelector(".zone"); s.hidden = !an.zone; s.src = B + `zone_${z}.png`;
+  $("kreis").hidden = !an.kreis; $("kreis").style.backgroundColor = f;
+  $("zonen").hidden = !an.zonen; $("zonen").style.display = an.zonen ? "" : "none"; $("zonen").style.setProperty("--f", f);
+  [...$("zonen").children].forEach(c => c.classList.toggle("an", c.dataset.z === z));
+  $("meter-text").textContent = m.toFixed(1).replace(".", ",") + " m: " + { nah: "Zuschlagen!", tot: "nichts trifft!", fern: "Feuer frei!" }[z];
+}
+FIG.plak = 36;
+$("jagd-wahl").onclick = e => { const b = e.target.closest("button"); if (!b) return; an[b.dataset.v] = !an[b.dataset.v]; b.setAttribute("aria-pressed", an[b.dataset.v]); jagdMalen(); };
+let jagdFrei = !ruhig, jagdT = 0;
+$("meter").oninput = () => { jagdFrei = false; jagdMalen(); };
+$("raptor").onpointerdown = e => {
+  jagdFrei = false; e.preventDefault(); const el = $("raptor"), x0 = e.clientX, m0 = +$("meter").value, b = $("jagd").clientWidth * FIG.proM / 100;
+  el.setPointerCapture(e.pointerId);
+  el.onpointermove = m => { $("meter").value = m0 + (m.clientX - x0) / b; jagdMalen(); };
+  el.onpointerup = el.onpointercancel = () => { el.onpointermove = null; };
+};
+jagdMalen();
+
+// ---------- Marker: Größe nach Entfernung wie in Marke.lua („Weit weg: Klein“) ----------
+const MARKE = { gold: ["#ffd159", "Ein Ei für Nova", 1500], gruen: ["#73f294", "Ein Ei für Nova", 1500], blau: ["#80b8ff", "Punkt von Brummbart", 900], grau: ["#ccd9f2", "Deine Leiche", 420] };
+let mArt = "gold", mT = ruhig ? 4 : 0, weg = false, mFrei = !ruhig;
+$("marker").innerHTML = `<span class="tint strahl" style="--b:url(${B}strahl.png)"></span><span class="tint puls" style="--b:url(${B}funkel.png)"></span><span class="tint schein" style="--b:url(${B}funkel.png)"></span><img class="stein" alt=""><span class="tint winkel" style="--b:url(${B}richtung.png)"></span><div class="wort spielschrift"><span></span><small></small></div>`;
+const mt = Object.fromEntries(["strahl", "puls", "schein", "stein", "winkel", "wort"].map(k => [k, $("marker").querySelector("." + k)]));
+wahl("marke-wahl", v => { mArt = v; if (mFrei) mT = 0; mt.stein.src = B + `stein_${v}.png`; $("marker").style.setProperty("--f", MARKE[v][0]); mt.wort.firstChild.textContent = MARKE[v][1]; markeMalen(0); });
+$("drehen").onclick = e => { weg = !weg; e.target.setAttribute("aria-pressed", weg); markeMalen(0); };
+$("nah").oninput = () => { mFrei = false; mT = +$("nah").value; markeMalen(0); };
+function markeMalen(uhr) {
+  if (mFrei || uhr === 0) $("nah").value = mT;
+  const start = MARKE[mArt][2], lauf = Math.min(1, mT / 11), d = start * (9 / start) ** lauf;
+  const t = Math.max(0, Math.min(1, Math.log(Math.max(d, 1) / 30) / Math.log(50))), g = (weg ? .9 : 1.5 - t) * 1.25, s = (weg ? .9 : 1.15 - .35 * t) * 1.25;
+  const m = $("marker").style, mass = (el, b, h) => { el.style.width = E(b * g); el.style.height = E(h * g); };
+  m.left = weg ? "39%" : "50%"; m.top = weg ? "47%" : "50%"; m.opacity = Math.max(0, Math.min(1, (d - 10) / 10)) * .92;
+  mass(mt.strahl, 48, 190); mass(mt.puls, 20, 44); mass(mt.schein, 84, 84); mass(mt.stein, 34, 34); mass(mt.winkel, 20, 20);
+  mt.strahl.hidden = mt.puls.hidden = weg; mt.strahl.style.display = mt.puls.style.display = weg ? "none" : ""; mt.winkel.style.display = weg ? "" : "none";
+  mt.schein.style.opacity = .5 + .18 * Math.sin(uhr * 2.4);
+  const p = uhr % 2.4 / 2.4; mt.puls.style.top = E(-(14 + p * 140) * g); mt.puls.style.opacity = .8 * Math.sin(p * Math.PI) * (1 - p / 2);
+  mt.winkel.style.left = E(-32 * g); mt.winkel.style.top = E(0); mt.winkel.style.transform = "translate(-50%,-50%) rotate(-90deg)";
+  mt.wort.style.top = E(weg ? 44 * g : 20 * g + 3); mt.wort.style.fontSize = E(15 * s); mt.wort.firstChild.style.display = weg ? "none" : "";
+  mt.wort.lastChild.textContent = Math.round(d).toLocaleString("de-DE") + " m";
+  $("wegbild").style.transform = weg ? "scale(1.5) translateX(-14%)" : `scale(${1 + .4 * lauf})`;
+}
+
+// ---------- Symbolring: Reihenfolge wie im Spiel, im Uhrzeigersinn ab oben ----------
+const svg = i => `<svg viewBox="0 0 20 20" aria-hidden="true" stroke="#000" stroke-width="1" stroke-linejoin="round">${i}</svg>`;
+const SYM = [["Stern", "#ffe04d", '<path fill="#ffdf3a" d="M10 1l2.6 6 6.4.5-4.9 4.2 1.5 6.3L10 14.6 4.4 18l1.5-6.3L1 7.5 7.4 7z"/>'], ["Kreis", "#ff9426", '<path fill="#ff8a1f" fill-rule="evenodd" d="M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm0 5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/>'],
+  ["Diamant", "#cc61ff", '<path fill="#c455f5" d="M10 1l6.5 9L10 19l-6.5-9z"/>'], ["Dreieck", "#40eb52", '<path fill="#31d544" d="M1.5 3.5h17L10 18z"/>'], ["Mond", "#b8d6ff", '<path fill="#bcd6f7" d="M13.5 1.8A8.6 8.6 0 1 0 18 14 7.6 7.6 0 0 1 13.5 1.8z"/>'],
+  ["Quadrat", "#40a6ff", '<path fill="#2f9cf5" d="M2.5 2.5h15v15h-15z"/>'], ["Kreuz", "#ff5238", '<path fill="#e2342a" d="M4 1.7l6 5.9 6-5.9 2.4 2.4-5.9 6 5.9 6-2.4 2.4-6-5.9-6 5.9-2.4-2.4 5.9-6-5.9-6z"/>'],
+  ["Totenkopf", "#ffffeb", '<path d="M10 1.5C5.2 1.5 2.3 4.7 2.3 8.7c0 2.3 1 3.9 2.4 4.9v2.6c0 .9.7 1.5 1.5 1.5h7.6c.8 0 1.5-.6 1.5-1.5v-2.6c1.4-1 2.4-2.6 2.4-4.9 0-4-2.9-7.2-7.7-7.2z" fill="#f4f1ea"/><ellipse cx="6.9" cy="9.3" rx="2" ry="2.3" fill="#1b1b1b"/><ellipse cx="13.1" cy="9.3" rx="2" ry="2.3" fill="#1b1b1b"/><path d="M8 15v2.5M10 15v2.5M12 15v2.5" fill="none"/>']];
+// Gegner im Bild: Mitte x, Oberkante, Breite, Höhe, Gesicht x/y in Prozent
+const GEGNER = [["Ravasaurus", 50, 2614, 20, 30, 25, 41, 28.5, 40], ["Un'Goro-Donnerer", 52, 3988, 49.5, 28, 29, 43, 49.5, 36], ["Blutblütenschinder", 51, 3102, 81, 28, 28, 43, 81, 38]];
+const trio = $("trio"); let ziel = 1, ring = null; const marken = [null, null, null], boden = {};
+GEGNER.forEach(([n, s, l, x, o, b, h], i) => {
+  trio.insertAdjacentHTML("beforeend", `<button class="gegner" data-i="${i}" aria-label="${n}: Ziel wählen, Doppelklick öffnet den Symbolring" style="left:${x - b / 2}%;top:${o}%;width:${b}%;height:${h}%"></button><div class="plak" data-p="${i}" style="left:${x}%;top:${o - 5}%;pointer-events:none;--g:1.25">${plakette(n, s, l)}<span class="symbol"></span></div>`);
+});
+function trioMalen() {
+  trio.querySelectorAll(".plak").forEach((p, i) => { p.classList.toggle("ziel", i === ziel); p.classList.toggle("hauch", i === ziel); p.querySelector(".symbol").innerHTML = marken[i] === null ? "" : svg(SYM[marken[i]][2]); });
+  trio.querySelectorAll(".bodenzeichen").forEach(x => x.remove());
+  for (const k in boden) trio.insertAdjacentHTML("beforeend", `<span class="bodenzeichen" style="left:${boden[k][0]}%;top:${boden[k][1]}%;--f:${SYM[k][1]}">${svg(SYM[k][2])}</span>`);
+}
+const ringZu = () => { ring?.remove(); ring = null; };
+let hand = null;                                  // Bodensymbol am Mauszeiger
+const handWeg = () => { hand = null; trio.classList.remove("setzen"); };
+function ringAuf(art, x, y) {
+  ringZu(); handWeg(); ring = document.createElement("div"); ring.className = "ring " + art;
+  ring.style.left = Math.max(15, Math.min(85, x)) + "%"; ring.style.top = Math.max(20, Math.min(78, y)) + "%";
+  const G = GEGNER[ziel];
+  ring.innerHTML = SYM.map((s, i) => { const w = i * Math.PI / 4; return `<button data-s="${i}" aria-label="${s[0]}" class="${art === "boden" && boden[i] ? "liegt" : ""}" style="--f:${s[1]};left:${50 + Math.sin(w) * 33.7}%;top:${50 - Math.cos(w) * 33.7}%">${svg(s[2])}</button>`; }).join("")
+    + `<button class="mitte" aria-label="${art === "boden" ? "Alle Bodensymbole entfernen" : "Symbol entfernen"}" style="--f:#ffe6a6;${art === "ziel" ? `--kopfbild:url(${B}trio.webp) ${(G[7] - 4) / 92 * 100}% ${(G[8] - 6) / 88 * 100}%/1200% auto` : ""}">${art === "boden" ? svg('<path fill="#d33" d="M4 2l6 6 6-6 2 2-6 6 6 6-2 2-6-6-6 6-2-2 6-6-6-6z"/>') : ""}</button><span class="wort spielschrift">${art === "boden" ? "Bodensymbol wählen" : G[0]}</span>`;
+  const wort = ring.querySelector(".wort"), grund = wort.textContent;
+  ring.onpointerover = ring.onfocusin = e => { const b = e.target.closest("button"); wort.textContent = b ? b.getAttribute("aria-label") : grund; wort.style.setProperty("--f", b ? b.style.getPropertyValue("--f") : "#ffe6a6"); };
+  ring.onclick = e => {
+    e.stopPropagation(); const b = e.target.closest("button"); if (!b) return; const s = b.dataset.s === undefined ? null : +b.dataset.s;
+    if (art === "ziel") { if (s !== null) marken.forEach((m, i) => { if (m === s && i !== ziel) marken[i] = null; }); marken[ziel] = s === marken[ziel] ? null : s; }
+    else if (s === null) Object.keys(boden).forEach(k => delete boden[k]);
+    else if (boden[s]) delete boden[s];
+    else { hand = s; trio.classList.add("setzen"); }
+    ringZu(); trioMalen();
+  };
+  trio.append(ring);
+}
+// Doppelklick selbst messen: gilt so auch für Fingertipps
+let letzter = { t: 0, x: 0, y: 0 };
+trio.onclick = e => {
+  const r = trio.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+  const g = e.target.closest(".gegner"), tastatur = !e.detail && g;
+  if (hand !== null && !tastatur) { boden[hand] = [x, Math.max(62, y)]; handWeg(); return trioMalen(); }
+  const doppelt = e.timeStamp - letzter.t < 400 && Math.hypot(e.clientX - letzter.x, e.clientY - letzter.y) < 24;
+  letzter = { t: doppelt ? 0 : e.timeStamp, x: e.clientX, y: e.clientY };
+  if (ring) ringZu();
+  if (g) ziel = +g.dataset.i;
+  trioMalen();
+  if (tastatur) return ringAuf("ziel", GEGNER[ziel][3], 55);
+  if (doppelt && e.shiftKey) ringAuf("boden", x, y); else if (doppelt && g) ringAuf("ziel", x, y);
+};
+$("ring-ziel").onclick = () => { ziel = 1; trioMalen(); ringAuf("ziel", 50, 56); };
+$("ring-boden").onclick = () => ringAuf("boden", 50, 70);
+$("ring-leer").onclick = () => { marken.fill(null); Object.keys(boden).forEach(k => delete boden[k]); ringZu(); handWeg(); trioMalen(); };
+marken[0] = 6; boden[5] = [35, 90]; trioMalen(); ringAuf("ziel", 50, 56);
+
+// ---------- Zielrand ----------
+const RP = [["Ravasaurus", 50, 2614, 72, 15], ["Ravasaurus-Jäger", 51, 2790, 60, 29], ["Ravasaurus", 49, 1872, 84, 29]]; let rZiel = 0, rArt = "hauch";
+$("randplaketten").innerHTML = RP.map(([n, s, l, x, y], i) => `<button class="plak" data-i="${i}" aria-label="Ziel: ${n}" style="left:${x}%;top:${y}%;border:0;padding:0;cursor:pointer">${plakette(n, s, l)}</button>`).join("");
+const randMalen = () => [...$("randplaketten").children].forEach((p, i) => { const z = i === rZiel; p.className = "plak" + (z ? " ziel " + rArt : ""); p.style.setProperty("--g", z ? 1.5 : 1.1); });
+$("randplaketten").onclick = e => { const p = e.target.closest(".plak"); if (p) { rZiel = +p.dataset.i; randMalen(); } };
+wahl("rand-wahl", v => { rArt = v; randMalen(); });
+
+// ---------- Gold ----------
+const muenzen = k => { k = Math.abs(k); const g = Math.floor(k / 1e4), s = Math.floor(k / 100) % 100, c = k % 100, t = []; if (g) t.push(g + '<i class="mz g"></i>'); if (s) t.push(s + '<i class="mz s"></i>'); if (c || !t.length) t.push(c + '<i class="mz k"></i>'); return t.join(" "); };
+let kasse = { hat: 384215, rein: 42195, raus: 5970 };
+function goldMalen() {
+  const n = kasse.rein - kasse.raus;
+  $("kasten").innerHTML = `${muenzen(kasse.hat)}<span class="in"><span class="heute">Heute</span><span class="netto"><span style="color:${n < 0 ? "#dc7d73" : "#7fc98c"}">${n < 0 ? "−" : "+"}</span>${muenzen(n)}</span><span class="waage"><i style="flex:${kasse.rein};background:#7fc98c"></i><i style="flex:${kasse.raus};background:#dc7d73"></i></span><span class="gz"><span>Einnahmen</span><span>${muenzen(kasse.rein)}</span></span><span class="gz"><span>Ausgaben</span><span>${muenzen(kasse.raus)}</span></span></span>`;
+}
+$("kasten").onclick = () => $("kasten").setAttribute("aria-expanded", $("kasten").classList.toggle("auf"));
+$("gold-wahl").onclick = e => { const v = +e.target.dataset?.v; if (!v || kasse.hat + v < 0) return; kasse.hat += v; v > 0 ? kasse.rein += v : kasse.raus -= v; goldMalen(); };
+goldMalen();
+
+// ---------- Farmen ----------
+const geld = c => { const g = Math.floor(c / 1e4), s = Math.floor(c / 100) % 100; return (g ? `<span class="g">${g}g</span> ` : "") + `<span class="si">${s}s</span>` + (g ? "" : ` <span class="ku">${Math.floor(c % 100)}k</span>`); };
+const LOOKS = [["leder", "Sammlertasche", "#9e5429", 0], ["schlicht", "Schlicht", "#293045", 5], ["tafel", "Händlertafel", "#808085", 0], ["ferdinand", "Ferdinand", "#4d4d4d", 20]];
+const klar = Object.fromEntries(LOOKS.map(l => [l[0], l[3]])); let look = "ferdinand";
+const FUNDE = [["Schweres Leder", 0, 1, 34, 150, 420], ["Beulengras", 1, 1, 18, 75, 610], ["Wildstahlblume", 2, 1, 9, 125, 900], ["Seidenstoff", 3, 1, 27, 150, 260], ["Gürtel des Spähers", 4, 2, 1, 1840, 5200], ["Schuppiger Reif", 5, 3, 1, 2310, 0]]
+  .map(([n, s, q, m, h, a]) => ({ n, s, q, m, h: h * m, a: Math.floor(a * .95) * m })).sort((x, y) => Math.max(y.h, y.a) - Math.max(x.h, x.a));
+const wert = FUNDE.reduce((x, f) => x + Math.max(f.h, f.a), 8460), nurH = FUNDE.reduce((x, f) => x + f.h, 8460), SEK = 2538;
+const T = "bilder/tanaris-1/";
+function farmGrund(f) {                            // Grund und Rahmen je Aussehen; nur sie werden durchsichtig
+  const teil = css => { const i = document.createElement("i"); i.style.cssText = css; f.prepend(i); return i; };
+  if (look === "leder") teil(`left:-36px;right:-36px;top:-38px;bottom:-22px;background:url(${T}leder.webp) 0 0/100% 100%`);
+  if (look === "schlicht") teil("inset:0;background:#0e1117;box-shadow:0 0 0 1px #ffffff1a;border-top:1px solid #d9bd7599");
+  if (look === "ferdinand") teil("inset:0;background:#0f0f0f;box-shadow:0 0 0 1px #000");
+  if (look !== "tafel") return;
+  const s = .24, r = 62 * s, e = 144 * s, k = 72 * s, u = 38 * s, bild = (css, b, g, l = "0 0", w = "repeat") => teil(css + `;background:url(${T}tafel_klein_${b}.png) ${l}/${g} ${w}`);
+  for (let n = 0; n < 4; n++) { const x = n % 2, y = n >> 1; bild(`width:${e}px;height:${e}px;${x ? "right" : "left"}:${-r}px;${y ? "bottom" : "top"}:${-r}px`, "ecken", `${2 * e}px ${2 * e}px`, `${-x * e}px ${-y * e}px`); }
+  for (const q of ["oben", "unten"]) bild(`left:${u}px;right:${u}px;height:${k}px;${q === "oben" ? "top" : "bottom"}:${-r}px`, q, `${270 * s}px ${k}px`, "0 0", "round no-repeat");
+  for (const q of ["links", "rechts"]) bild(`top:${u}px;bottom:${u}px;width:${k}px;${q === "links" ? "left" : "right"}:${-r}px`, q, `${k}px ${270 * s}px`, "0 0", "no-repeat round");
+  teil(`inset:${-8 * s}px;background:url(${T}tafel_holz.png) 0 0/256px`);
+}
+function farmMalen() {
+  const f = $("farm"); f.dataset.look = look;
+  f.innerHTML = `<div class="kopf">FARMEN<em>Krater von Un'Goro</em>${LOOKS.map(([k, n, p]) => `<button class="lk${k === look ? " an" : ""}" data-v="${k}" style="--p:${p}" aria-label="Aussehen: ${n}" title="${n}"></button>`).join("")}</div>
+    <div class="gross">${geld(wert)}</div><small>nur Händler ${geld(nurH)} · Auktionshaus bringt +${geld(wert - nurH)}</small>
+    <div class="drei"><span><small>Zeit</small><b>42:18</b></span><span><small>pro Stunde</small><b>${geld(wert * 3600 / SEK)}</b></span><span><small>Geld</small><b>${geld(8460)}</b></span></div>
+    <div class="sp"><span></span><span>AH −5 %</span><span>Händler</span></div><div class="li">${FUNDE.map(r => `<div class="zl"><span class="ic q${r.q}" style="--s:${r.s}"></span><span class="n q${r.q}">${r.n}</span><span>${r.m}</span><span class="w${r.a > r.h ? "" : " matt"}">${r.a ? geld(r.a) : "gebunden"}</span><span class="w${r.a > r.h ? " matt" : ""}">${geld(r.h)}</span></div>`).join("")}</div>
+    <div class="st"><b>Zählt mit</b><span>11 Plätze frei</span></div><div class="tas"><span>Pause</span><span>Beenden</span></div>`;
+  farmGrund(f); klarMalen();
+}
+function klarMalen() {
+  const a = 1 - klar[look] / 100; $("klar").value = klar[look]; $("klar-text").textContent = klar[look] + " %";
+  [...$("farm").querySelectorAll(":scope > i")].forEach(i => i.style.opacity = a);
+}
+const lookSetzen = v => { look = v; [...$("look-wahl").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); farmMalen(); };
+$("look-wahl").innerHTML = LOOKS.map(([k, n]) => `<button data-v="${k}">${n}</button>`).join("");
+for (const id of ["look-wahl", "farm"]) $(id).addEventListener("click", e => { const v = e.target.closest("button")?.dataset.v; if (v) lookSetzen(v); });
+$("klar").oninput = () => { klar[look] = +$("klar").value; klarMalen(); };
+$("farm").addEventListener("wheel", e => { if (!e.altKey) return; e.preventDefault(); klar[look] = Math.max(0, Math.min(100, klar[look] + Math.sign(e.deltaY) * 5)); klarMalen(); }, { passive: false });
+lookSetzen("ferdinand");
+function groesse() { const p = document.querySelector(".farmplatz"); $("farm").style.setProperty("--z", Math.max(.6, Math.min(p.clientWidth / 470, innerWidth > 900 ? innerHeight * .84 / 540 : 1.3)).toFixed(3)); }
+groesse(); addEventListener("resize", groesse);
+
+// ---------- Takt: nur was man sieht, bewegt sich ----------
+let vorher = performance.now();
+function takt(jetzt) {
+  const dt = Math.min(.1, (jetzt - vorher) / 1000); vorher = jetzt;
+  if (sichtbar["f-jaeger"] && jagdFrei) { jagdT += dt; $("meter").value = 9.3 + 5.8 * Math.cos(jagdT * .75 + .9); jagdMalen(); }
+  if (sichtbar["f-marke"]) { if (mFrei && !weg) mT = (mT + dt) % 12; markeMalen(jetzt / 1000); }
+  requestAnimationFrame(takt);
+}
+if (!ruhig) requestAnimationFrame(takt);
+
+// ---------- Folien ----------
+const folien = [...document.querySelectorAll(".folie")];
+folien.forEach((f, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Folie ${i + 1}: ${f.querySelector("h1,h2").textContent}`); b.onclick = () => f.scrollIntoView(); $("nav").append(b); });
+const beob = new IntersectionObserver(es => es.forEach(e => sichtbar[e.target.id] = e.isIntersecting), { threshold: .2 });
+folien.forEach(f => beob.observe(f));
+const aktuell = () => folien.reduce((a, f, i) => Math.abs(f.getBoundingClientRect().top) < Math.abs(folien[a].getBoundingClientRect().top) ? i : a, 0);
+const punkte = () => { const a = aktuell(); [...$("nav").children].forEach((b, i) => b.classList.toggle("an", i === a)); };
+addEventListener("scroll", punkte, { passive: true }); punkte();
+addEventListener("keydown", e => {
+  if (e.key === "Escape") { ringZu(); handWeg(); }
+  if (e.target.closest?.("input") || e.ctrlKey || e.altKey || e.metaKey || (e.key === " " && e.target.closest?.("button, a"))) return;
+  const d = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key) ? -1 : 0;
+  if (!d) return;
+  e.preventDefault(); folien[Math.max(0, Math.min(folien.length - 1, aktuell() + d))].scrollIntoView();
+});
+</script>
+</body>
+</html>
