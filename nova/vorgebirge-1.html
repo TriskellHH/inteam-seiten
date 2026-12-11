@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova-Greifenpost Vorgebirge des Hügellands #1: Twinks übernehmen deine Einrichtung, Gegner-Spieler in Klassenfarbe mit Heiler-Zeichen, dazu vier neue Addons – Dungeon-Suche, Mana-Tafel, Hafen und Mob-Wissen.">
+<title>Vorgebirge des Hügellands – Gemeinsam los · Nova-Greifenpost</title>
+<style>
+:root {
+  color-scheme: dark;
+  --kopf: "Friz Quadrata", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --schrift: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #0b100b; --panel: #131a12; --linie: #33452f; --tinte: #f3f4ea; --leise: #c3cbb9;
+  --gold: #e9b94f; --gold-hell: #ffe19a; --gruen: #5ee07d; --rot: #ff3329; --blau: #80b8ff;
+  --kontur: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000, 0 2px 4px #000;
+}
+html { font-size: clamp(16px, min(1.3vw, 2.32vh), 60px); scroll-snap-type: y mandatory; scroll-behavior: smooth; background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tinte); font: 1rem/1.5 var(--schrift); }
+.folie { height: 100svh; min-height: 34rem; scroll-snap-align: start; position: relative; overflow: hidden; display: flex; align-items: center; gap: 2.5rem; padding: 1.6rem 3rem; }
+.text { position: relative; z-index: 3; width: 27rem; flex: none; }
+.marke { font-weight: 600; color: var(--gold); margin: 0 0 .6rem; }
+.neu { margin-left: .5rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .8rem; background: var(--gold); color: #1c1302; }
+.neu.addon { background: #5ee07d; color: #08200f; }
+h1 { margin: 0 0 .8rem -1rem; line-height: 0; } h1 img { width: 100%; max-width: 34rem; height: auto; filter: drop-shadow(0 .6rem 1.4rem #000c); }
+h2 { font: 400 3.1rem/1.08 var(--kopf); margin: 0 0 1.1rem; text-wrap: balance; text-shadow: 0 .1rem 1.4rem #000c; }
+h3 { font: 400 1.35rem/1.25 var(--kopf); color: var(--gold-hell); margin: 0 0 .35rem; }
+p { margin: 0 0 .9rem; color: var(--leise); }
+b { color: var(--tinte); font-weight: 600; }
+.lock { font-size: 1.45rem; line-height: 1.4; color: #eceee0; }
+ul.liste { margin: 0 0 1rem; padding: 0; list-style: none; }
+ul.liste li { margin: 0 0 .6rem; padding-left: 1.6rem; position: relative; color: var(--leise); }
+ul.liste li::before { content: ""; position: absolute; left: 0; top: .12em; width: 1.15rem; height: 1.15rem; background: url(bilder/ungoro-1/stein_gold.png) center/contain no-repeat; }
+.klein { font-size: .9rem; color: #a6b29c; }
+code { font: .88em/1.3 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; background: #172015; border: 1px solid var(--linie); border-radius: .3rem; padding: .05rem .4rem; color: #eef5e6; white-space: nowrap; }
+.prototyp { display: inline-block; margin-top: .4rem; padding: .45rem .8rem; border: 1px solid #5f5426; border-radius: .35rem; background: #17170bcc; color: #ecd796; font-size: .92rem; }
+.reihe { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+.reihe button, .knopf { font: .94rem var(--schrift); color: #f3eedb; text-shadow: 0 1px 2px #000; background: none; border: 0 solid transparent; border-image: url(bilder/ungoro-1/knopf.webp) 34 62 fill / .42rem .85rem; padding: .55rem 1.1rem; cursor: pointer; }
+.reihe button:hover, .knopf:hover { filter: brightness(1.35); }
+.reihe button[aria-pressed=true] { color: var(--gold-hell); background: radial-gradient(closest-side, #ffbe3d66, transparent); filter: brightness(1.45) saturate(1.3) drop-shadow(0 0 .35rem #ffbe3d99); }
+.reihe button:disabled { opacity: .4; cursor: default; filter: grayscale(1); }
+.karte { position: relative; }
+.karte::before { content: ""; position: absolute; inset: -.75rem; border: 0 solid transparent; border-image: url(bilder/ungoro-1/rahmen.webp) 150 / 2.5rem; pointer-events: none; }
+:focus-visible { outline: 2px solid var(--gold-hell); outline-offset: 2px; }
+
+.szene { position: absolute; inset: 0; overflow: hidden; }
+.szene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.szene.rechts { left: 22%; -webkit-mask: linear-gradient(90deg, transparent, #000 28%); mask: linear-gradient(90deg, transparent, #000 28%); }
+.schatten::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #0b100bf2, #0b100bcc 32%, #0b100b40 62%, transparent); }
+.dunkel::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #0b100bc4; }
+.buehne { position: relative; z-index: 3; flex: 1; display: grid; place-items: center; min-width: 0; }
+.spiel { font-family: var(--kopf); text-shadow: var(--kontur); font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---------- Titel ---------- */
+.spruenge { max-width: 34rem; display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin: 1.2rem 0 1.3rem; }
+.spruenge a { color: #fff; text-decoration: none; display: flex; align-items: center; gap: .4rem; font: 1.12rem var(--kopf); padding: .2rem 0; border-bottom: 1px solid transparent; }
+.spruenge a:hover { border-color: var(--gold); }
+.spruenge img { width: 1.5rem; height: 1.5rem; }
+.weiter { position: absolute; z-index: 3; bottom: 1.2rem; left: 3rem; color: #a6b29c; font-size: .9rem; }
+
+/* ---------- Twinks: ein kleiner Bildschirm ---------- */
+.schirm { position: relative; width: min(100%, 36rem); aspect-ratio: 16/10; border-radius: .5rem; overflow: hidden; background: linear-gradient(170deg, #34482c, #1f2b1b 60%, #141b11); box-shadow: 0 0 0 .3rem #1a1a16, 0 0 0 .4rem #5b4a26, 0 1.5rem 3rem #000c; }
+.schirm::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 120%, #6d8a4f55, transparent 60%); }
+.fen { position: absolute; border-radius: .2rem; background: #0c0f13e6; border: 1px solid #d6b56088; color: #f0ead8; font: .62rem/1.2 var(--kopf); padding: .3rem .4rem; transition: left .9s cubic-bezier(.3, .9, .3, 1), top .9s cubic-bezier(.3, .9, .3, 1), width .9s, height .9s; overflow: hidden; }
+.fen small { display: block; color: #b9b29c; font: .52rem var(--schrift); }
+.fen .bal { height: .3rem; margin-top: .25rem; background: #2a2a2a; } .fen .bal i { display: block; height: 100%; width: 63%; background: linear-gradient(90deg, #7a3fd0, #b07aff); }
+.fen.mm { border-radius: 50%; background: radial-gradient(#4f6a3c, #23301b); border: 2px solid #b0955a; }
+.fen.mm::after { content: ""; position: absolute; left: 0; top: 50%; width: .6rem; height: .6rem; transform: translate(-40%, -50%) rotate(45deg); background: #6ab4ff; box-shadow: 0 0 .4rem #6ab4ff; }
+.wer { position: absolute; z-index: 4; left: .6rem; bottom: .5rem; font: .8rem var(--kopf); color: var(--gold-hell); text-shadow: var(--kontur); }
+.frage { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; background: #000a; }
+.frage > div { width: 76%; padding: 1rem 1.2rem; text-align: center; background: #120f0b; border: 1px solid #d6b560; box-shadow: 0 0 2rem #000; }
+.frage h3 { font-size: 1.15rem; } .frage p { font-size: .85rem; margin: .3rem 0 .8rem; }
+.frage .reihe { justify-content: center; }
+#twink-charwahl { margin: 1rem 0 .6rem; }
+
+/* ---------- Namensplakette wie Nova_Plates (130 × 12) ---------- */
+.plak { --u: var(--g, .135rem); position: relative; width: calc(130 * var(--u)); height: calc(12 * var(--u)); background: linear-gradient(#2a211a, #1d1712); box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #d6b56090; }
+.plak > * { position: absolute; }
+.plak .hp { inset: calc(2 * var(--u)); right: var(--rest, 18%); background: var(--hp, linear-gradient(90deg, #732919, #b34233)); transition: right .3s; }
+.plak .name { left: calc(8 * var(--u)); bottom: calc(15 * var(--u)); font-size: calc(10 * var(--u)); line-height: 1; color: var(--nf, #f4efe2); white-space: nowrap; }
+.plak .zahl { right: calc(4 * var(--u)); top: 0; font-size: calc(8 * var(--u)); line-height: calc(12 * var(--u)); color: #fff; }
+.plak .raute { left: calc(-19 * var(--u)); top: calc(-2 * var(--u)); width: calc(16 * var(--u)); height: calc(16 * var(--u)); transform: rotate(45deg); background: #140f0b; box-shadow: 0 0 0 calc(1.2 * var(--u)) #d6b560, 0 0 0 calc(2.2 * var(--u)) #000; }
+.plak .stufe { left: calc(-23 * var(--u)); width: calc(24 * var(--u)); top: 0; text-align: center; font-size: calc(8 * var(--u)); line-height: calc(12 * var(--u)); color: #f0e030; }
+.plak .heiler { right: calc(-12 * var(--u)); top: calc(-22 * var(--u)); width: calc(20 * var(--u)); height: calc(20 * var(--u)); background: url(bilder/vorgebirge-1/heiler.png) 0 0/100% 100%; transition: opacity .3s; }
+.plak .heiler.vermutet { opacity: .55; filter: saturate(.75) brightness(.9); }
+.plak .heiler.sicher { filter: drop-shadow(0 0 calc(4 * var(--u)) #40e06b); animation: atmen 1.6s ease-in-out infinite; }
+.plak .heiler.weg { opacity: 0; }
+@keyframes atmen { 50% { filter: drop-shadow(0 0 calc(1 * var(--u)) #40e06b); scale: .92; } }
+.feld { display: grid; gap: 3.4rem; padding: 3rem 4rem 2.2rem 5rem; background: #0a0d09b3; border-radius: .6rem; }
+.zauber { margin-top: .4rem; font: .9rem var(--kopf); color: #9fe0a9; min-height: 1.4em; text-shadow: var(--kontur); }
+
+/* ---------- Dungeon-Suche ---------- */
+.tafel { width: min(100%, 37rem); padding: 1.1rem 1.3rem 1.2rem; background: #12100d; border: 1px solid #6b5a33; box-shadow: 0 1.4rem 3rem #000c; font-family: var(--kopf); }
+.tafel .titel { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.15rem; color: var(--gold-hell); margin-bottom: .6rem; }
+.tafel .titel small { font: .8rem var(--schrift); color: #a69a7f; }
+.tafel .ab { font: .66rem var(--schrift); letter-spacing: .12em; text-transform: uppercase; color: #a69a7f; margin: .7rem 0 .35rem; }
+.kacheln { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.kachel { position: relative; height: 3.3rem; padding: .25rem .45rem; text-align: left; color: #fff; font: .85rem/1.15 var(--kopf); text-shadow: var(--kontur); border: 2px solid var(--k); background: linear-gradient(90deg, #000c, #0004 70%), var(--b) center/cover; cursor: pointer; }
+.kachel small { position: absolute; right: .35rem; bottom: .2rem; padding: 0 .3rem; font: .7rem var(--schrift); color: #111; background: var(--k); text-shadow: none; border-radius: .15rem; }
+.kachel[aria-pressed=true] { box-shadow: 0 0 0 2px var(--gold-hell), 0 0 1rem #ffd36a88; }
+.kachel.grau { --k: #9a9a9a; filter: saturate(.3); } .kachel.gruen { --k: #4fcf63; } .kachel.gelb { --k: #f2c94c; } .kachel.rot { --k: #e5533d; }
+.rollen { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: .4rem; }
+.rolle { display: flex; align-items: center; gap: .4rem; padding: .35rem .45rem; background: #1b1813; border: 1px solid #3a3122; }
+.rolle > img { width: 2rem; height: 2rem; }
+.rolle .n { font-size: .8rem; color: var(--rf); min-width: 3.2rem; }
+.stein { width: 1.55rem; height: 1.55rem; padding: 0; border: 0; cursor: pointer; background: url(bilder/vorgebirge-1/mock-stein-leer-gold.png) 0 0/100% 100%; }
+.stein.frei { animation: atmen2 1.8s ease-in-out infinite; }
+.stein.ich, .stein.ja { background-image: var(--sb); }
+.stein.ich { box-shadow: 0 0 .5rem .1rem #ffd36a; border-radius: 50%; }
+.stein.wart { background-image: var(--sb); opacity: .35; }
+@keyframes atmen2 { 50% { filter: brightness(1.6) drop-shadow(0 0 .3rem #ffd36a); } }
+.gefragt { min-height: 5.4rem; font: .82rem/1.45 var(--schrift); color: #d8d0bd; }
+.gefragt div { display: flex; gap: .5rem; } .gefragt .q { font-size: .65rem; padding: 0 .3rem; border-radius: .15rem; background: #2d281e; color: #ffd100; align-self: center; }
+.gefragt .ant { margin-left: auto; } .ant.ja { color: #7fe08f; } .ant.gl { color: #f2c94c; } .ant.nein { color: #e08a7f; }
+.tafel .fuss { display: flex; justify-content: space-between; align-items: center; margin-top: .6rem; }
+.tafel .fuss span { font: .78rem var(--schrift); color: #a69a7f; }
+.anfragen { font: .95rem var(--kopf); color: #fff; background: linear-gradient(#8a2e22, #5a1a12); border: 1px solid #c9663f; padding: .45rem 1.2rem; cursor: pointer; }
+.anfragen:disabled { opacity: .4; cursor: default; }
+.ruf-karte { width: 21rem; font-size: 1.1rem; padding: .3rem 1rem 1rem; background: #12100d; border: 1px solid #6b5a33; font-family: var(--kopf); text-align: center; }
+.ruf-karte .kopfbild { height: 4rem; margin: .4rem -2rem .8rem; display: grid; place-items: center; background: url(bilder/vorgebirge-1/karte-kopf.png) center/100% 100% no-repeat; color: var(--gold-hell); font-size: 1rem; }
+.ruf-karte p { font: .8rem/1.4 var(--schrift); color: #d8d0bd; margin: 0 0 .6rem; }
+.ruf-karte .reihe { justify-content: center; } .ruf-karte .reihe button { font-size: .8rem; padding: .4rem .8rem; }
+.ruf-karte small { display: block; margin-top: .5rem; font: .72rem var(--schrift); color: #a69a7f; }
+
+/* ---------- Mana-Tafel ---------- */
+.mana { width: min(100%, 27rem); padding: 1.2rem 1.4rem 1.1rem 2.6rem; background: #1d1813; border: 2px solid #b08a3f; border-radius: .7rem; box-shadow: 0 1.4rem 3rem #000c; position: relative; }
+.mana .nadel { position: absolute; right: .55rem; top: .45rem; width: 1.1rem; opacity: .85; }
+.mbal { position: relative; display: grid; grid-template-columns: 1fr 3.2rem; align-items: center; gap: .9rem; margin: .55rem 0; }
+.mbal .rohr { position: relative; height: 1.35rem; border-radius: .7rem; background: #0b0b0b; box-shadow: inset 0 0 0 1px #000; overflow: hidden; }
+.mbal .voll { position: absolute; inset: 0; right: auto; width: var(--p); background: var(--f); border-radius: .7rem 0 0 .7rem; transition: width .5s; }
+.mbal .rohr::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(25% - 1px), #000 calc(25% - 1px) calc(25% + 2px), transparent calc(25% + 2px) calc(50% - 1px), #000 calc(50% - 1px) calc(50% + 2px), transparent calc(50% + 2px) calc(75% - 1px), #000 calc(75% - 1px) calc(75% + 2px), transparent calc(75% + 2px)); }
+.mbal .pz { font: 1.1rem var(--schrift); color: #d7dce6; text-align: right; font-variant-numeric: tabular-nums; }
+.mbal .kreuz { position: absolute; left: -1.75rem; top: .12rem; width: 1.1rem; height: 1.1rem; }
+.mbal .wer2 { position: absolute; left: .2rem; bottom: 100%; font: .8rem/1.3 var(--kopf); color: var(--f); text-shadow: var(--kontur); }
+.mbal { margin-top: 1.35rem !important; }
+.mbal.leer .rohr { box-shadow: inset 0 0 0 1px #000, 0 0 .9rem .25rem #ff2a1f; animation: warn 1s ease-in-out infinite; }
+@keyframes warn { 50% { box-shadow: inset 0 0 0 1px #000, 0 0 .3rem .05rem #ff2a1f55; } }
+
+/* ---------- Hafen ---------- */
+.hafen { width: 20rem; padding: .7rem .9rem .8rem; background: #0c0f13ee; border: 1px solid #d6b56099; border-top-color: #d6b560; box-shadow: 0 1.2rem 3rem #000c; font-family: var(--kopf); position: relative; }
+.hafen .kopf { display: flex; align-items: center; gap: .5rem; color: var(--gold-hell); font-size: 1rem; margin-bottom: .45rem; }
+.hafen .kopf span { flex: 1; } .hafen .kopf button { width: 1.4rem; height: 1.4rem; padding: 0; border: 1px solid #6a5b3a; background: #1d1912; color: #ead8a8; cursor: pointer; font: .9rem/1 var(--schrift); }
+.hafen .zl { display: grid; grid-template-columns: 1fr auto; padding: .35rem 0; border-top: 1px solid #ffffff14; }
+.hafen .ziel { font-size: 1.05rem; color: #fff; } .hafen .art { font: .75rem var(--schrift); color: #a6a08e; }
+.hafen .uhr { grid-row: span 2; align-self: center; font-size: 1.5rem; color: #9fd8ff; font-variant-numeric: tabular-nums; }
+.hafen .uhr.an { color: #7fe08f; } .hafen .uhr.bald { color: #ffd36a; }
+.kaestchen { padding: .35rem .8rem; background: #0c0f13ee; border: 1px solid #d6b56099; font: 1rem var(--kopf); color: #fff; cursor: pointer; }
+.kaestchen b { color: #9fd8ff; font-weight: 400; }
+
+/* ---------- Mob-Wissen ---------- */
+.tip { width: 21rem; padding: .7rem .85rem .75rem; background: #0a0d12eb; border: 1px solid #d6b56059; border-top-color: #d6b561; font-size: .82rem; position: relative; box-shadow: 0 1.2rem 3rem #000c; }
+.tip .nm { font: 1.1rem var(--kopf); color: #ff4a3d; } .tip .un { color: #8b93a3; margin-bottom: .45rem; }
+.tip .rt { display: inline-block; min-width: 1.5rem; text-align: center; color: #ffd100; border: 1px solid #d6b561; font-size: .72rem; padding: 0 .2rem; margin-right: .35rem; }
+.tip .quest { color: #ffd100; } .tip .qz { color: var(--qf); animation: qatm 1.6s ease-in-out infinite; } .tip .qz.fertig { animation: none; }
+@keyframes qatm { 50% { opacity: .55; } }
+.tip .werte { display: grid; grid-template-columns: 1fr 1fr; gap: .15rem 1rem; } .tip .w { display: flex; justify-content: space-between; } .tip .w span { color: #8b93a3; } .tip .w b { font-weight: 600; }
+.tip .strich { height: 1px; background: #ffffff17; margin: .45rem 0 .4rem; }
+.tip .drop { display: grid; grid-template-columns: 1rem 1fr auto; gap: .45rem; align-items: center; padding: .08rem 0; }
+.tip .ik { width: 1rem; height: 1rem; border: 1px solid #ffffff40; border-radius: 2px; }
+.tip .pz { color: #8b93a3; font-variant-numeric: tabular-nums; }
+.tip .bal { grid-column: 2/4; height: 2px; background: #ffffff14; margin-top: -1px; } .tip .bal i { display: block; height: 100%; background: #d6b561cc; }
+.q0 { color: #9d9d9d; } .q1 { color: #fff; } .q2 { color: #1eff00; }
+.tip .kue span { color: #d6b561; } .tip .kue.rot span, .tip .kue.rot em { color: #ff5a4a; } .tip .kue em { font-style: normal; color: #8b93a3; }
+.tip .hin { color: #8b93a3; font-size: .72rem; margin-top: .4rem; }
+.muenze { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin: 0 .1rem 0 .15rem; vertical-align: -.05rem; }
+.mg { background: #e7c44b; } .ms { background: #c9ccd3; } .mk { background: #c97b4a; }
+kbd { font: .8em/1 ui-monospace, monospace; border: 1px solid #fff9; border-radius: .2rem; padding: .1rem .3rem; }
+
+/* ---------- Fixes, Holen ---------- */
+.karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.9rem; margin: 1.6rem .75rem .75rem; } .breit { width: 100%; max-width: 64rem; }
+.karte { background: #0d130ce6; padding: 1.15rem 1.4rem; } .karte p { margin: 0; }
+.karte h3 small { display: block; font: .75rem var(--schrift); color: #a6b29c; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2rem; }
+
+.nav { position: fixed; right: 1rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .6rem; z-index: 10; }
+.nav button { width: .8rem; height: .8rem; rotate: 45deg; border: 1px solid var(--gold-hell); background: #0b100b99; padding: 0; cursor: pointer; } .nav button.an { background: var(--gold); }
+
+@media (max-width: 900px) {
+  html { scroll-snap-type: none; }
+  .folie { height: auto; min-height: 0; display: block; padding: 0 1.1rem 2.6rem; }
+  .text, .breit { width: auto !important; } h2 { font-size: 2.1rem; } .nav, .weiter { display: none; }
+  .szene, .szene.rechts { position: relative; inset: auto; left: auto; margin: 0 -1.1rem 1.4rem; height: 62vw; -webkit-mask: none; mask: none; }
+  .schatten::after { background: linear-gradient(transparent 60%, #0b100b); }
+  .dunkel { position: absolute !important; inset: 0 !important; height: auto !important; margin: 0 !important; }
+  #f-fix, #f-holen, #f-pvp, #f-ruf, #f-mana { padding-top: 2rem; }
+  .buehne { margin: 1.4rem 0 0; } .karten { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .feld { padding: 2.5rem 1rem 2rem 3.5rem; gap: 3.6rem; } .plak { --g: .12rem; }
+  .rollen { grid-template-columns: 1fr; } .kacheln { grid-template-columns: 1fr 1fr; }
+}
+@media (max-height: 560px) { html { scroll-snap-type: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Folien"></nav>
+
+<section class="folie" id="f-titel">
+  <div class="szene schatten"><img src="bilder/vorgebirge-1/titel.webp" alt="Fünf Abenteurer brechen im Morgennebel durch grüne Hügel zu einem Dungeon auf"></div>
+  <div class="text" style="width:34rem">
+    <p class="marke">Nova-Greifenpost · Vorgebirge des Hügellands #1</p>
+    <h1><img src="bilder/vorgebirge-1/schriftzug.webp" alt="Vorgebirge des Hügellands – Gemeinsam los"></h1>
+    <p class="lock">Vier neue Addons: Leute für den Dungeon finden, das Mana der Gruppe im Blick, die Fähre pünktlich erwischen und wissen, was ein Gegner bringt. Dazu fühlen sich deine Twinks sofort zu Hause.</p>
+    <div class="spruenge">
+      <a href="#f-twink"><img src="bilder/ungoro-1/stein_gold.png" alt="">Twinks</a>
+      <a href="#f-pvp"><img src="bilder/vorgebirge-1/heiler.png" alt="">PvP-Plaketten</a>
+      <a href="#f-ruf"><img src="bilder/vorgebirge-1/rolle-tank.png" alt="">Dungeon-Suche</a>
+      <a href="#f-mana"><img src="bilder/vorgebirge-1/kreuz.png" alt="">Mana-Tafel</a>
+      <a href="#f-hafen"><img src="bilder/ungoro-1/stein_blau.png" alt="">Hafen</a>
+      <a href="#f-mob"><img src="bilder/ungoro-1/stein_gruen.png" alt="">Mob-Wissen</a>
+      <a href="#f-fix"><img src="bilder/ungoro-1/stein_grau.png" alt="">Fixes</a>
+    </div>
+    <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+  </div>
+  <span class="weiter">weiter mit Pfeiltaste, Leertaste oder Mausrad</span>
+</section>
+
+<section class="folie" id="f-twink">
+  <div class="szene schatten"><img src="bilder/vorgebirge-1/twinks.webp" alt="Ein Abenteurer vor dem Spiegel, im Spiegel steht sein Twink"></div>
+  <div class="text">
+    <p class="marke">Twinks <span class="neu">Neu</span></p>
+    <h2>Einmal einrichten. Überall zu Hause.</h2>
+    <p class="lock">Fenster hingeschoben, Größen passend, Schalter gesetzt. Und beim Twink alles von vorn? Ab jetzt nicht mehr.</p>
+    <ul class="liste">
+      <li><b>Ein Char gibt die Vorlage vor.</b> Neue Chars starten genauso eingerichtet.</li>
+      <li><b>Twinks holen sie sich mit einem Klick.</b> Wahlweise bei jedem Einloggen.</li>
+      <li><b>Was nur dem Char gehört, bleibt bei ihm:</b> Stufenzeiten, Farm-Läufe, Ausrüstungs-Sets, Chat-Verlauf.</li>
+    </ul>
+    <div class="reihe" id="twink-charwahl"><button data-v="vorlage" aria-pressed="true">Brummbart</button><button data-v="twink" aria-pressed="false">Lirael (Twink)</button><button data-v="neu" aria-pressed="false">Neuer Char</button></div>
+    <div class="reihe"><button id="twink-holen">Vorlage holen</button></div>
+    <p class="klein" style="margin-top:.9rem">Nach dem Update fragt Nova einmal in einem großen Fenster. Später: Nova-Mate-Zahnrad → „Twinks“ oder <code>/nova vorlage</code></p>
+  </div>
+  <div class="buehne"><div class="schirm" id="schirm"></div></div>
+</section>
+
+<section class="folie" id="f-pvp">
+  <div class="szene dunkel"><img src="bilder/vorgebirge-1/mob.webp" alt="" style="filter:saturate(.6)"></div>
+  <div class="text">
+    <p class="marke">Namensplaketten <span class="neu">Neu</span></p>
+    <h2>Erst den Heiler!</h2>
+    <p class="lock">Gegnerische Spieler tragen ihren Balken jetzt in Klassenfarbe. Wer heilt, bekommt eine Münze mit grünem Kreuz.</p>
+    <ul class="liste">
+      <li><b>Sicher</b> (volles Grün, atmet): Nova hat einen Zauber gesehen, den nur Heiler-Skillungen haben.</li>
+      <li><b>Vermutet</b> (blass): erst nach drei großen Heilungen in 30 Sekunden, eine allein reicht nicht. Vergelter und Eulen heilen sich auch mal.</li>
+      <li>Das Zeichen bleibt bis zum nächsten Ladebildschirm.</li>
+    </ul>
+    <div class="reihe"><button id="pvp-heil">Velaria heilt (3× klicken)</button><button id="pvp-sicher">Mooruk: Rasche Heilung</button><button id="pvp-klasse" aria-pressed="true">Klassenfarbe</button><button id="pvp-leer">Ladebildschirm</button></div>
+    <p class="klein" style="margin-top:.9rem">Zahnrad → „Namensplaketten“ → Rubrik „PvP“. Vorführung: <code>/nova plates pvp test</code></p>
+  </div>
+  <div class="buehne"><div class="feld" id="pvp-feld"></div></div>
+</section>
+
+<section class="folie" id="f-ruf">
+  <div class="szene dunkel"><img src="bilder/vorgebirge-1/titel.webp" alt=""></div>
+  <div class="text" style="width:24rem">
+    <p class="marke">Dungeon-Suche <span class="neu addon">Neues Addon</span></p>
+    <h2>Wer kommt mit?</h2>
+    <p class="lock">Gildenliste auf, Dungeon antippen, deine Rolle wählen. Nova fragt alle, die passen.</p>
+    <ul class="liste">
+      <li><b>Passt heißt:</b> online, richtige Stufe, freie Rolle, nicht schon unterwegs.</li>
+      <li><b>Mit Nova</b> kommt eine Karte zum Zusagen. <b>Ohne Nova</b> ein Flüstern: 1 = ja, 2 = nein.</li>
+      <li><b>Rollen</b> aus der Skillung, aus der Gildennotiz oder aus #charaktere.</li>
+    </ul>
+    <div class="reihe" id="ruf-ansicht"><button data-v="tafel" aria-pressed="true">Deine Tafel</button><button data-v="karte" aria-pressed="false">Was der Gefragte sieht</button></div>
+    <p class="klein" style="margin-top:.9rem">Probier es rechts: Dungeon wählen, deinen Stein anklicken, „Anfragen“. Die Antworten sind ausgedacht.</p>
+  </div>
+  <div class="buehne" style="justify-items:center">
+    <div class="tafel" id="ruf-tafel">
+      <div class="titel">Wer kommt mit? <small>Du: Tank, Stufe 24</small></div>
+      <div class="ab">Dungeon</div><div class="kacheln" id="kacheln"></div>
+      <div class="ab">Freie Plätze · Klick auf einen Stein</div><div class="rollen" id="rollen"></div>
+      <div class="ab">Wird gefragt</div><div class="gefragt" id="gefragt"><div style="color:#a69a7f">Erst wählen, was du selbst spielst.</div></div>
+      <div class="fuss"><span id="ruf-stand">Mit Nova-Ruf: Karte · ohne: ein Flüstern</span><button class="anfragen" id="anfragen" disabled>Anfragen</button></div>
+    </div>
+    <div class="ruf-karte" id="ruf-karte" hidden></div>
+  </div>
+</section>
+
+<section class="folie" id="f-mana">
+  <div class="szene dunkel"><img src="bilder/vorgebirge-1/hafen.webp" alt="" style="filter:saturate(.4) brightness(.6)"></div>
+  <div class="text">
+    <p class="marke">Mana-Tafel <span class="neu addon">Neues Addon</span></p>
+    <h2>Geht noch einer?</h2>
+    <p class="lock">Für Tanks: Ein Blick auf die Tafel, und du weißt, ob die Caster noch können oder erst trinken müssen.</p>
+    <ul class="liste">
+      <li><b>Ein Balken je Caster</b> in seiner Klassenfarbe, der Heiler oben mit Kreuz.</li>
+      <li><b>Unter 30 %</b> leuchtet der Balken rot und pulsiert.</li>
+      <li><b>Von selbst da</b> in Dungeons und Raids, auch im Kampf. Mit der Nadel heftest du sie an.</li>
+    </ul>
+    <div class="reihe"><button id="mana-pull">Pull!</button><button id="mana-trinken">Alle trinken</button></div>
+    <p class="klein" style="margin-top:.9rem">Forever hält Mana geheim: Nova darf es zeigen, aber nicht damit rechnen. Darum gibt es nur Balken und keine Zeitangabe. Zahnrad → Reiter „Tank“, Vorführung <code>/nova mana test</code></p>
+  </div>
+  <div class="buehne"><div class="mana" id="mana"><img class="nadel" src="bilder/vorgebirge-1/nadel.png" alt="angeheftet"></div></div>
+</section>
+
+<section class="folie" id="f-hafen">
+  <div class="szene schatten"><img src="bilder/vorgebirge-1/hafen.webp" alt="Ein Segelschiff legt im Abendlicht am Holzsteg an"></div>
+  <div class="text">
+    <p class="marke">Hafen <span class="neu addon">Neues Addon</span></p>
+    <h2>Noch Zeit zum Reparieren?</h2>
+    <p class="lock">Im Hafenort und am Zeppelinturm sagt dir Nova, wohin das Schiff fährt und wann es an- und ablegt.</p>
+    <ul class="liste">
+      <li><b>Mehrere Schiffe?</b> Sie stehen untereinander.</li>
+      <li><b>„_“</b> macht ein Kästchen mit einer Zeile daraus. Ein Klick, und es ist wieder groß.</li>
+      <li><b>Die Uhr stellt sich selbst nach</b>, wenn du mitfährst. Liegt sie daneben: <code>/nova hafen da</code>, sobald das Schiff steht.</li>
+    </ul>
+    <p class="klein">Rechts läuft die Uhr schneller als im Spiel. Zahnrad → Reiter „Hafen“.</p>
+  </div>
+  <div class="buehne" id="hafen-platz"></div>
+</section>
+
+<section class="folie" id="f-mob">
+  <div class="szene schatten"><img src="bilder/vorgebirge-1/mob.webp" alt="Ein Jäger liest am Lagerfeuer im Bestiarium, im Wald ein Wolf und ein Bär"></div>
+  <div class="text">
+    <p class="marke">Mob-Wissen <span class="neu addon">Neues Addon</span></p>
+    <h2>Was bringt der da?</h2>
+    <p class="lock">Nova merkt sich bei jedem Gegner, was er dir gegeben hat. Maus drauf, und du siehst es.</p>
+    <ul class="liste">
+      <li><b>Erfahrung, Geld, Beute mit Chance</b>, beim Kürschnern das Leder mit Händler- und AH-Preis.</li>
+      <li><b>„ab 115“</b> zeigt, wie viel Kürschnerei er braucht. Rot heißt: Deine reicht noch nicht.</li>
+      <li><b>Quest-Zeilen</b> färben sich von rot über gelb nach grün und atmen, bis das Ziel erfüllt ist.</li>
+    </ul>
+    <div class="reihe"><button id="mob-kill">Wolf erlegen</button><button id="mob-shift" aria-pressed="false">Umschalt halten</button><button id="mob-skill" aria-pressed="false">Kürschnerei 100 → 130</button></div>
+    <p class="klein" style="margin-top:.9rem">Nova lernt nur aus dem, was du selbst erlebst. Am Anfang weiß es nichts, je mehr du spielst, desto genauer wird es. Zahnrad → Reiter „Mob-Wissen“.</p>
+  </div>
+  <div class="buehne"><div class="tip" id="tip"></div></div>
+</section>
+
+<section class="folie" id="f-fix">
+  <div class="szene dunkel"><img src="bilder/vorgebirge-1/titel.webp" alt=""></div>
+  <div class="text breit">
+    <p class="marke">Fixes</p>
+    <h2>Kleine Schrauben, fest angezogen</h2>
+    <div class="karten">
+      <div class="karte"><h3><small>Angeln</small>Deine Taste kommt zurück</h3><p>Gibst du die Angel-Taste frei, liegt dort wieder, was vorher drauf war.</p></div>
+      <div class="karte"><h3><small>Angeln</small>Waffe zuverlässiger</h3><p>Die Waffe kommt zuverlässiger zurück, auch Waffen mit einem Zusatz im Namen.</p></div>
+      <div class="karte"><h3><small>Karte</small>Wieder verschiebbar</h3><p>Beim Punktsetzen lässt sich die Karte wieder mit der Maus verschieben. Das gilt auch für „Ort markieren“ beim Farmen.</p></div>
+      <div class="karte"><h3><small>Namensplaketten</small>DoT-Vorschau bleibt</h3><p>In der Gruppe verschwindet sie nicht mehr, wenn Mitspieler danebenschlagen (Krieger, Schurke, Katze).</p></div>
+      <div class="karte"><h3><small>WechselWäsche</small>Freie Sicht</h3><p>Im Fenster legt sich kein „Ausgerüstet“-Vergleich mehr über die Liste.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="folie" id="f-holen">
+  <div class="szene dunkel"><img src="bilder/vorgebirge-1/titel.webp" alt=""></div>
+  <div class="text breit">
+    <p class="marke">Holen</p>
+    <h2>Gemeinsam los</h2>
+    <div class="karten">
+      <div class="karte"><h3>In Discord</h3><p>Kanal <b>#nova-addons</b>, Knopf <b>Nova-Addons holen</b>. Nova schickt dir das Paket, nur für dich. Oder <code>/addons</code> tippen.</p></div>
+      <div class="karte"><h3>Einbauen</h3><p><b>Windows:</b> Zip entpacken, <code>Nova-Installer.bat</code> doppelklicken, <code>j</code> und Enter.<br><b>Linux:</b> Zip laden, die Zeile aus Novas Antwort ins Terminal einfügen.</p></div>
+      <div class="karte"><h3>Danach</h3><p><b>WoW ganz neu starten.</b> Neue Addons lädt das Spiel nicht per <code>/reload</code>. In der Addon-Liste müssen Nova Ruf, Nova Mana, Nova Hafen und Nova Mob-Wissen an sein.</p></div>
+    </div>
+    <p style="margin-top:1.4rem">Zum Nachlesen im Nova-Handbuch: Kapitel 18 (Dungeon-Suche), 19 (Mana-Tafel), 20 (Hafen), 21 (Mob-Wissen), 2 (Twinks), 9 (Plaketten).<br>Fragen und Wünsche: Discord <b>#nova-wünsche-fragen</b>.</p>
+    <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+  </div>
+</section>
+
+<script>
+const B = "bilder/vorgebirge-1/", $ = id => document.getElementById(id), sichtbar = {};
+const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function wahl(id, tu) {
+  const el = $(id), zeig = v => [...el.children].forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v));
+  el.onclick = e => { const b = e.target.closest("button"); if (b) { zeig(b.dataset.v); tu(b.dataset.v); } };
+  tu(el.querySelector("[aria-pressed=true]").dataset.v); return zeig;
+}
+const umschalt = (b, an) => { b.setAttribute("aria-pressed", an); return an; };
+
+// ---------- Twinks: Fensterlagen in Prozent des Schirms ----------
+const FEN = {
+  mate: ['<b>Nova-Mate</b><small>Stufe 31 · 63 %</small><div class="bal"><i></i></div>', [3, 4, 30, 19], [36, 40, 30, 19]],
+  farm: ['<b>Farmen</b><small>42:18 · 3g 12s</small>', [3, 56, 24, 28], [30, 50, 24, 28]],
+  buff: ['<b>Buffs</b><small>fehlt: Mal der Wildnis</small>', [36, 4, 28, 13], [16, 34, 28, 13]],
+  mana: ['<b>Mana</b><small>▬▬▬ ▬▬ ▬▬▬</small>', [74, 68, 23, 22], [50, 26, 23, 22]],
+  mm: ['', [83, 4, 14, 22.4], [83, 4, 14, 22.4]]
+};
+let vorlage = null, char = "vorlage", geholt = false, gefragt = false;
+const CHARS = { vorlage: "Brummbart · Krieger 31", twink: "Lirael · Priesterin 12", neu: "Fennick · Druide 1" };
+function schirmMalen() {
+  const s = $("schirm"), sitzt = char === "vorlage" || (vorlage && (geholt || char === "neu"));
+  if (!s.children.length) s.innerHTML = Object.entries(FEN).map(([k, [h]]) => `<div class="fen${k === "mm" ? " mm" : ""}" data-k="${k}">${h}</div>`).join("") + `<span class="wer"></span>`;
+  s.querySelector(".frage")?.remove();
+  s.querySelectorAll(".fen").forEach(el => { const [, a, b] = FEN[el.dataset.k], p = sitzt || el.dataset.k === "mm" ? a : b;
+    Object.assign(el.style, { left: p[0] + "%", top: p[1] + "%", width: p[2] + "%", height: p[3] + "%" }); });
+  s.querySelector(".wer").innerHTML = `${CHARS[char]}${char === "vorlage" && vorlage ? " · Vorlage" : ""}${char !== "vorlage" && vorlage && (geholt || char === "neu") ? " · wie die Vorlage" : ""}`;
+  if (!gefragt && char === "vorlage") s.insertAdjacentHTML("beforeend", `<div class="frage"><div><h3>Soll Brummbart die Vorlage sein?</h3><p>Dann starten neue Chars mit seinen Fenstern und Einstellungen, und Twinks holen sie sich mit einem Klick.</p><div class="reihe"><button data-a="ja">Ja, Vorlage</button><button data-a="nein">Nein</button></div></div></div>`);
+  $("twink-holen").disabled = !(vorlage && char === "twink" && !geholt);
+  $("twink-holen").textContent = char === "twink" && geholt ? "Geholt" : "Vorlage holen";
+}
+$("schirm").onclick = e => { const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return; gefragt = true; vorlage = a === "ja" ? "Brummbart" : null; schirmMalen(); };
+wahl("twink-charwahl", v => { char = v; schirmMalen(); });
+$("twink-holen").onclick = () => { geholt = true; schirmMalen(); };
+
+// ---------- PvP-Plaketten ----------
+const KLASSE = { krieger: [198, 155, 109], priester: [255, 255, 255], druide: [255, 124, 10] };
+const PVP = [["Grashak", 30, "krieger", 3412, .78], ["Velaria", 29, "priester", 1980, .52], ["Mooruk", 31, "druide", 2655, .9]];
+const pvp = PVP.map(() => ({ art: null, heil: [] })); let klasse = true;
+const hpText = n => n >= 1e4 ? Math.round(n / 1e3) + "K" : n;
+function pvpMalen() {
+  const alt = PVP.map((_, i) => $("z" + i)?.textContent || "");
+  $("pvp-feld").innerHTML = PVP.map(([n, s, k, l, r], i) => { const c = KLASSE[k].map(x => Math.round(x * .7)).join(",");
+    const hp = klasse ? `linear-gradient(rgb(${c}), rgb(${KLASSE[k].map(x => Math.round(x * .55)).join(",")}))` : "";
+    return `<div><div class="plak" style="--rest:${(1 - r) * 100}%;${klasse ? `--hp:${hp};--nf:#fff` : ""}"><span class="hp"></span><span class="name spiel">${n}</span><span class="zahl spiel">${hpText(Math.round(l * r))}</span><span class="raute"></span><span class="stufe spiel">${s}</span><span class="heiler ${pvp[i].art || "weg"}"></span></div><div class="zauber" id="z${i}"></div></div>`; }).join("");
+  alt.forEach((t, i) => $("z" + i).textContent = t);
+}
+function zauber(i, t, bleibt) { const z = $("z" + i); if (z) { z.textContent = t; clearTimeout(z._t); if (!bleibt) z._t = setTimeout(() => z.textContent = "", 2200); } }
+$("pvp-heil").onclick = () => { const s = pvp[1], jetzt = performance.now(); s.heil = s.heil.filter(t => jetzt - t < 30000).concat(jetzt);
+  if (s.art !== "sicher" && s.heil.length >= 3) s.art = "vermutet"; pvpMalen(); zauber(1, s.art ? "3 große Heilungen in 30 s – vermutlich Heilerin" : `Große Heilung – ${s.heil.length} von 3 in 30 s`, true); };
+$("pvp-sicher").onclick = () => { pvp[2].art = "sicher"; pvpMalen(); zauber(2, "Rasche Heilung – nur Heiler-Druiden haben das"); };
+$("pvp-klasse").onclick = e => { klasse = umschalt(e.currentTarget, !klasse); pvpMalen(); };
+$("pvp-leer").onclick = () => { pvp.forEach(s => { s.art = null; s.heil = []; }); pvpMalen(); };
+pvpMalen();
+
+// ---------- Dungeon-Suche ----------
+const DG = [["16919", "Die Halle der Thanen", 13, 20, "grau"], ["43", "Die Höhlen des Wehklagens", 15, 24, "gruen"], ["36", "Die Todesminen", 17, 26, "gruen"],
+  ["33", "Burg Shadowfang", 20, 30, "gruen"], ["48", "Blackfathom-Tiefe", 24, 32, "gelb"], ["90", "Gnomeregan", 29, 38, "rot"]];
+const ROLLE = { tank: ["Tank", "#7fb2ff", "rolle-tank.png", "mock-stein-tank.png", 1], heiler: ["Heiler", "#7fe08f", "rolle-heiler.png", "mock-stein-heiler.png", 1], schaden: ["Schaden", "#ff8a7a", "rolle-schaden.png", "mock-stein-schaden.png", 3] };
+const LEUTE = [["Am", "Krieger", 25, "schaden", "FUNK", "ja", 1400], ["Rosamunde", "Priesterin", 23, "heiler", "NOTIZ", "ja", 2300], ["Kalvin", "Magier", 26, "schaden", "FUNK", "gl", 3200],
+  ["Tilda", "Schurkin", 22, "schaden", "DC", "nein", 3900], ["Brakk", "Jäger", 24, "schaden", "KLASSE", "ja", 4700]];
+let dg = "36", ich = null, lauf = 0, plaetze = {};
+$("kacheln").innerHTML = DG.map(([b, n, a, z, f]) => `<button class="kachel ${f}" data-v="${b}" aria-pressed="${b === dg}" style="--b:url(${B}banner_${b}.webp)">${n}<small>${a}–${z}</small></button>`).join("");
+$("kacheln").onclick = e => { const k = e.target.closest(".kachel"); if (!k) return; dg = k.dataset.v; [...$("kacheln").children].forEach(x => x.setAttribute("aria-pressed", x === k)); rufReset(); };
+function rufReset() { lauf++; plaetze = { tank: [], heiler: [], schaden: [] }; if (ich) plaetze[ich].push("ich"); rollenMalen(); $("gefragt").innerHTML = `<div style="color:#a69a7f">${ich ? "Bereit – „Anfragen“ fragt die Gilde." : "Erst wählen, was du selbst spielst."}</div>`; $("anfragen").disabled = !ich; $("anfragen").textContent = "Anfragen"; }
+function rollenMalen() {
+  $("rollen").innerHTML = Object.entries(ROLLE).map(([k, [n, f, w, st, max]]) => `<div class="rolle" style="--rf:${f}"><img src="${B}${w}" alt=""><span class="n">${n}</span>${Array.from({ length: max }, (_, i) => { const p = plaetze[k]?.[i];
+    const cls = p === "ich" ? "ich" : p === "wart" ? "wart" : p ? "ja" : !ich ? "frei" : ""; return `<button class="stein ${cls}" data-r="${k}" style="--sb:url(${B}${st})" aria-label="${n}${p === "ich" ? ": du" : p ? ": " + p : ": frei"}" title="${p === "ich" ? "Du – Klick macht den Platz wieder frei" : p && p !== "wart" ? p + " ist dabei" : p ? "wird gefragt" : "Wird gesucht"}"></button>`; }).join("")}</div>`).join("");
+}
+$("rollen").onclick = e => { const s = e.target.closest(".stein"); if (!s) return; const r = s.dataset.r; ich = ich === r ? null : r; rufReset(); };
+$("anfragen").onclick = () => {
+  const mein = ++lauf, dung = DG.find(d => d[0] === dg); $("anfragen").disabled = true; $("anfragen").textContent = "Läuft …";
+  const wer = LEUTE.filter(l => l[3] !== ich || l[3] === "schaden"), zeile = {};
+  $("gefragt").innerHTML = wer.map(([n, k, s, r, q], i) => `<div id="gf${i}"><span style="color:${ROLLE[r][1]}">${n}</span> ${s} <span class="q">${q}</span><span class="ant">gefragt …</span></div>`).join("");
+  wer.forEach(([n, k, s, r, q, a, t], i) => setTimeout(() => {
+    if (mein !== lauf) return; const el = $("gf" + i).querySelector(".ant"), frei = plaetze[r].length < ROLLE[r][4];
+    const ant = !frei && a !== "nein" ? ["nein", "schon voll"] : { ja: ["ja", "Bin dabei"], gl: ["gl", "Gleich"], nein: ["nein", "Nein"] }[a];
+    el.className = "ant " + ant[0]; el.textContent = ant[1]; if (frei && a !== "nein") plaetze[r].push(n); rollenMalen();
+    const voll = Object.entries(ROLLE).every(([k2, v]) => plaetze[k2].length >= v[4]);
+    if (i === wer.length - 1) { $("anfragen").disabled = false; $("anfragen").textContent = "Neu anfragen"; }
+    $("ruf-stand").textContent = voll ? `Gruppe für ${dung[1]} steht!` : `${dung[1]} · ${Object.values(plaetze).flat().length}/5`;
+  }, ruhig ? 0 : t));
+};
+rufReset();
+function karteMalen(info) {
+  const d = DG.find(x => x[0] === dg), r = ich || "tank", such = Object.keys(ROLLE).filter(k => k !== r).map(k => `<span style="color:${ROLLE[k][1]}">${ROLLE[k][0]}</span>`).join(" oder ");
+  $("ruf-karte").innerHTML = `<div class="kopfbild">Lust auf ${d[1]}?</div><p>Brummbart sucht einen ${such} · Stufe ${d[2]}–${d[3]}</p>
+    <p style="color:#a69a7f">Dabei: Brummbart (Krieger 24, ${ROLLE[r][0]})</p><div class="reihe" id="ruf-antwort"><button data-a="ja">Bin dabei</button><button data-a="gl">Gleich</button><button data-a="nein">Nein</button></div>
+    <small>${info || "Heute nicht mehr fragen"}</small>`;
+}
+$("ruf-karte").onclick = e => { const a = e.target.closest("[data-a]")?.dataset.a; if (a) karteMalen(a === "nein" ? "Danke – Nova sagt Brummbart Bescheid." : "Gesendet – warte auf die Bestätigung …"); };
+wahl("ruf-ansicht", v => { $("ruf-tafel").hidden = v !== "tafel"; $("ruf-karte").hidden = v !== "karte"; if (v === "karte") karteMalen(); });
+
+// ---------- Mana-Tafel ----------
+const MANA = [["Rosamunde", "#ffffff", 84, true], ["Kalvin", "#69ccf0", 66], ["Morwen", "#9482c9", 41], ["Eibe", "#ff7d0a", 23]];
+$("mana").insertAdjacentHTML("beforeend", MANA.map(([n, f, p, h], i) => `<div class="mbal" id="mb${i}" style="--f:${f}">${h ? `<img class="kreuz" src="${B}kreuz.png" alt="Heiler">` : ""}<span class="wer2">${n}</span><div class="rohr"><span class="voll"></span></div><span class="pz"></span></div>`).join(""));
+function manaMalen() { MANA.forEach((m, i) => { const el = $("mb" + i), p = Math.max(0, Math.min(100, m[2])); el.style.setProperty("--p", p + "%"); el.querySelector(".pz").textContent = Math.round(p) + " %"; el.classList.toggle("leer", p < 30); }); }
+$("mana-pull").onclick = () => { MANA.forEach(m => m[2] -= 12 + Math.random() * 18); manaMalen(); };
+let trinkt = null;
+$("mana-trinken").onclick = () => { clearInterval(trinkt); trinkt = setInterval(() => { let fertig = true; MANA.forEach(m => { if (m[2] < 100) { m[2] = Math.min(100, m[2] + 7); fertig = false; } }); manaMalen(); if (fertig) clearInterval(trinkt); }, ruhig ? 1 : 260); };
+manaMalen();
+
+// ---------- Hafen: zwei Schiffe, Uhr läuft dreimal so schnell ----------
+const SCHIFFE = [["Theramore", "Schiff", 150, 40, 37], ["Auberdine", "Schiff", 180, 45, 120]];   // Ziel, Art, Umlauf s, Liegezeit s, Startversatz
+let hafenArt = "gross", hafenT = 0, hafenAus = false;
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+function lage([z, a, u, l, v]) { const t = (hafenT + v) % u; return t < u - l ? { an: false, rest: u - l - t } : { an: true, rest: u - t }; }
+function hafenMalen() {
+  const p = $("hafen-platz");
+  if (hafenAus) { p.innerHTML = `<button class="knopf" id="hafen-wieder">Steg verlassen und wiederkommen</button>`; return; }
+  if (hafenArt === "klein") { const s = SCHIFFE[0], l = lage(s); p.innerHTML = `<div class="kaestchen" id="hafen-k" role="button" tabindex="0">${s[0]} · <b>${l.an ? "ab" : "an"} ${mmss(l.rest)}</b></div>`; return; }
+  p.innerHTML = `<div class="hafen"><div class="kopf"><span>Hafen · Menethil</span><button id="hafen-min" aria-label="Klein">_</button><button id="hafen-zu" aria-label="Schließen">×</button></div>${SCHIFFE.map(s => { const l = lage(s);
+    return `<div class="zl"><span class="ziel">${s[0]}</span><span class="uhr ${l.an ? "an" : l.rest < 30 ? "bald" : ""}">${l.an ? "ab " : "an "}${mmss(l.rest)}</span><span class="art">${s[1]} · ${l.an ? "liegt am Steg" : "unterwegs"}</span></div>`; }).join("")}</div>`;
+}
+$("hafen-platz").onclick = e => { const id = e.target.closest("[id]")?.id;
+  if (id === "hafen-min") hafenArt = "klein"; else if (id === "hafen-k") hafenArt = "gross"; else if (id === "hafen-zu") hafenAus = true; else if (id === "hafen-wieder") { hafenAus = false; hafenArt = "gross"; } else return; hafenMalen(); };
+hafenMalen();
+
+// ---------- Mob-Wissen ----------
+let kills = 17, quest = 3, shift = false, skill = 100;
+const DROPS = [["Wolfsfleisch", "q1", "#9a5a44", 46], ["Graufellpelz", "q1", "#8a8a8a", 31], ["Verfilzter Zahn", "q0", "#6c6455", 24], ["Leinenstoff", "q1", "#d8d0b8", 9], ["Wolfsfellhandschuhe", "q2", "#5d9a6a", 2], ["Schimmernder Splitter", "q2", "#6ab4d8", 1]];
+function tipMalen() {
+  const q = Math.min(quest, 10), anteil = q / 10, f = anteil >= 1 ? "#40e06b" : anteil >= .8 ? "#7fe08f" : anteil >= .5 ? "#ffd36a" : "#ff6a5a";
+  const liste = shift ? DROPS : DROPS.slice(0, 3);
+  $("tip").innerHTML = `<div class="nm">Grauwolf</div><div class="un"><span class="rt">24</span>Wildtier</div>
+    <div class="quest">Felle für Tarrens Mühle</div><div class="qz${q >= 10 ? " fertig" : ""}" style="--qf:${f}">– Graufellpelz: ${q}/10</div>
+    <div class="strich"></div><div class="werte"><div class="w"><span>XP</span><b>156</b></div><div class="w"><span>bis 25</span><b>${Math.max(0, 52 - kills + 17)} Kills</b></div>
+    <div class="w"><span>Ø Geld</span><b>41<i class="muenze mk"></i></b></div><div class="w"><span>getötet</span><b>${kills}×</b></div></div>
+    <div class="strich"></div>${liste.map(([n, c, i, p]) => `<div class="drop"><i class="ik" style="background:${i}"></i><span class="${c}">${n}</span><span class="pz">${p} %</span><div class="bal"><i style="width:${p}%"></i></div></div>`).join("")}
+    <div class="strich"></div><div class="w kue${skill < 115 ? " rot" : ""}"><span>Kürschnern · ab 115</span><em>${skill < 115 ? `du: ${skill}` : `Ø 1,4 Mittleres Leder`}</em></div>
+    <div class="w"><span style="color:#8b93a3">Händler 12<i class="muenze ms"></i> · AH 38<i class="muenze ms"></i></span><span></span></div>
+    <div class="hin">${shift ? "Alles, was Nova weiß" : "<kbd>Umschalt</kbd>: alles zeigen"}</div>`;
+}
+$("mob-kill").onclick = () => { kills++; quest++; if (quest > 12) quest = 0; tipMalen(); };
+$("mob-shift").onclick = e => { shift = umschalt(e.currentTarget, !shift); tipMalen(); };
+$("mob-skill").onclick = e => { skill = umschalt(e.currentTarget, skill < 115) ? 130 : 100; tipMalen(); };
+addEventListener("keydown", e => { if (e.key === "Shift" && sichtbar["f-mob"] && !shift) { shift = true; umschalt($("mob-shift"), true); tipMalen(); } });
+addEventListener("keyup", e => { if (e.key === "Shift" && sichtbar["f-mob"]) { shift = false; umschalt($("mob-shift"), false); tipMalen(); } });
+tipMalen();
+
+// ---------- Takt ----------
+let vorher = performance.now(), hafenSek = -1;
+function takt(jetzt) {
+  const dt = Math.min(.1, (jetzt - vorher) / 1000); vorher = jetzt;
+  if (sichtbar["f-hafen"]) { hafenT += dt * 3; if (Math.floor(hafenT) !== hafenSek) { hafenSek = Math.floor(hafenT); hafenMalen(); } }
+  requestAnimationFrame(takt);
+}
+requestAnimationFrame(takt);
+schirmMalen();
+
+// ---------- Folien ----------
+const folien = [...document.querySelectorAll(".folie")];
+folien.forEach((f, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Folie ${i + 1}: ${(f.querySelector("h2") || f.querySelector("h1 img"))?.textContent || f.querySelector("h1 img")?.alt}`); b.onclick = () => f.scrollIntoView(); $("nav").append(b); });
+const beob = new IntersectionObserver(es => es.forEach(e => sichtbar[e.target.id] = e.isIntersecting), { threshold: .2 });
+folien.forEach(f => beob.observe(f));
+const aktuell = () => folien.reduce((a, f, i) => Math.abs(f.getBoundingClientRect().top) < Math.abs(folien[a].getBoundingClientRect().top) ? i : a, 0);
+const punkte = () => { const a = aktuell(); [...$("nav").children].forEach((b, i) => b.classList.toggle("an", i === a)); };
+addEventListener("scroll", punkte, { passive: true }); punkte();
+addEventListener("keydown", e => {
+  if (e.target.closest?.("input") || e.ctrlKey || e.altKey || e.metaKey || (e.key === " " && e.target.closest?.("button, a, [role=button]"))) return;
+  const d = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key) ? -1 : 0;
+  if (!d) return;
+  e.preventDefault(); folien[Math.max(0, Math.min(folien.length - 1, aktuell() + d))].scrollIntoView();
+});
+</script>
+</body>
+</html>
