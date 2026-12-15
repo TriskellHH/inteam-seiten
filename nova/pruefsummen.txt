@@ -1,0 +1,32 @@
+Nova-Addons von FLo-Shi: Prüfsummen (SHA-256), Stand 15.12.2026
+
+Nova                   1e100c89265adffc487cc3ae3680c4dbaf19c9fb30fe46fffbee942cbef0367a
+Nova_Angeln            dd3b8758eb4f6ac979c9d5c2e09ba443851c7a4dcbc6baf922ac3de789a678cc
+Nova_Buffs             9d76b132a162d1488a7a9ab011f010b4989a9bb8f3e2af9d66403383ecfd1e78
+Nova_Chat              dd8088b4f2a070cb9de21bb47f09ccfc96d0a230d19e7097709d2708b5917c6a
+Nova_Eclipse           b5a80cd9f0de7895e3cbdcebef0adb53a4d31cd7f0ad770ed1869462ced4a6e6
+Nova_Farm              0548354efbbb22a9831a19f356cfdeb6d022594570bc005c341fe0779f4bc800
+Nova_Gefaehrten        e82943cbbb11ddb8bb7d37f495d0c40eb8716da5dfa9cdb395a2ad74d2aa62e2
+Nova_Hafen             c395220a99da46948fd34b346fbe398aa9c3dccfd594d4e2bc4616fe6e47aad4
+Nova_Jaeger            be157b3438e8a73f9722337942b4ab628b6ca3c760bec4e6e2e47796e3eb3652
+Nova_Mana              ea52855208f914549c1144991d74bb9af4a559e6588329053a8b8f6dfc5199ca
+Nova_Maus              15987c604d9812ba2a38426a287b85ee4d29a217372db4f703adbbbe14900b1e
+Nova_Mob               7384d68ca001d5b9cb5074295d9ff46cf6b69ac0dd6b22074b6812d5592ac3f7
+Nova_Module            f3d1688eeee4380fd37eb9f8eb84d954fc13bc4268861eeeeee26e6a178dfcc6
+Nova_Paladin           a6ff49f26739ca7ec92a4e987c22757432124b29dec5e3419b9e50aea0d36a24
+Nova_Plates            ee125ebc612b68ba46cf6db87544f6b0c663868478756a8bf93bebe810aa9b79
+Nova_Pull              7a1cc1b02519e21b40a5a876ab07339c8fe1ad0e5d7ff44e2366e633fd84291c
+Nova_Raid              858952593e93d25325844a6c656623b01872771adc20933c49c4e68347b8e2be
+Nova_Ready             1d607ae95754e0d18417af8322d4d8ed515f77f32b3f2f03995d9b2e6dd88106
+Nova_Ruf               89e55f40ac53f099eeef28f0336290fd982896580036506f0d59b40a4cee9109
+Nova_Run               f84bfa215f7781d5b28925e03732a49c28b35594dff2d647a448cc7534e6eb84
+Nova_Segen             2a19ad1938c166929edb543c7ad7be2fe87269c48bc39463cc39f5f4deb573c2
+Nova_Spiel             51d15de65976b38ebe2a2000995ec916f5b60ae123f5c4ee321d4e2c3a5949bb
+Nova_Status            2a222ea31da062bce5b9a1c3d041638802f6dfd387921d205bca6a55955b8bf1
+Nova_Takt              d09f909d007fe6b5d2fdecc281a9826ea3f7a2ca39f9e937970400c4f0722df3
+Nova_Tempo             8a188b712cf9030de70167e0a8d8f2c14d265a67690160ac4eb5c91cfe0b7087
+Nova_Totems            dd2e696089f23f4050d96a68a385699efc5e738782d9bcbc353055a3375d2df9
+Nova_Vote              9ec6a31518d5fb2895aab0f3be3c3d5eee5832de8023da44ba34dfb006ed5dda
+Nova_WechselWaesche    0c18b900faa6291d00d3fd7869f1289e2cd1cd6a9adfaf04832b4d26370bcf2f
+Nova_Wegweiser         e3c63c383572be3c3d9b2c95a6e77bee5c654d5098d3813b728be80ed518f8e8
+Nova_Wuerfel           2e5ca51e89560bd8c69a9d34a79a568e27c6cd574bf09eb8f89235e5fe53b2fb
