@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova-Greifenpost Zulfarak #1: Ein Klick, ein Leben. Heil-Klick legt deine Heilzauber auf die Maus, direkt auf die Gruppenbilder. Dazu Wellen in der Mana-Tafel, das Plaketten-Aussehen „Ferdinand“ und Fixes.">
+<title>Zulfarak #1 – Ein Klick, ein Leben · Nova-Greifenpost</title>
+<style>
+@font-face { font-family: "PT Sans Narrow"; src: url(bilder/ungoro-1/PTSansNarrow.ttf); }
+:root {
+  color-scheme: dark;
+  --kopf: "Friz Quadrata", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --schrift: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #100c08; --panel: #1a140e; --linie: #4a3a26; --tinte: #f5efe2; --leise: #d2c8b6;
+  --gold: #e9b94f; --gold-hell: #ffe19a; --gruen: #6fe07f; --rot: #ff4a3a; --blau: #80b8ff;
+  --kontur: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000, 0 2px 4px #000;
+}
+html { font-size: clamp(16px, min(1.3vw, 2.32vh), 60px); scroll-snap-type: y mandatory; scroll-behavior: smooth; background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tinte); font: 1rem/1.5 var(--schrift); }
+.folie { height: 100svh; min-height: 34rem; scroll-snap-align: start; position: relative; overflow: hidden; display: flex; align-items: center; gap: 2.5rem; padding: 1.6rem 3rem; }
+.text { position: relative; z-index: 3; width: 27rem; flex: none; }
+.marke { font-weight: 600; color: var(--gold); margin: 0 0 .6rem; }
+.neu { margin-left: .5rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .8rem; background: var(--gold); color: #1c1302; }
+.neu.addon { background: #6fe07f; color: #08200f; }
+h1.wort { font: 400 4rem/1.02 var(--kopf); margin: 0 0 1rem; color: var(--gold-hell); text-shadow: 0 .1rem 1.6rem #000; text-wrap: balance; }
+h2 { font: 400 3.1rem/1.08 var(--kopf); margin: 0 0 1.1rem; text-wrap: balance; text-shadow: 0 .1rem 1.4rem #000c; }
+h3 { font: 400 1.35rem/1.25 var(--kopf); color: var(--gold-hell); margin: 0 0 .35rem; }
+p { margin: 0 0 .9rem; color: var(--leise); }
+b { color: var(--tinte); font-weight: 600; }
+.lock { font-size: 1.45rem; line-height: 1.4; color: #f0eadc; }
+ul.liste { margin: 0 0 1rem; padding: 0; list-style: none; }
+ul.liste li { margin: 0 0 .6rem; padding-left: 1.6rem; position: relative; color: var(--leise); }
+ul.liste li::before { content: ""; position: absolute; left: 0; top: .12em; width: 1.15rem; height: 1.15rem; background: url(bilder/ungoro-1/stein_gold.png) center/contain no-repeat; }
+.klein { font-size: .9rem; color: #b3a892; }
+code, kbd { font: .88em/1.3 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; background: #221a10; border: 1px solid var(--linie); border-radius: .3rem; padding: .05rem .4rem; color: #f5ecd8; white-space: nowrap; }
+.prototyp { display: inline-block; margin-top: .4rem; padding: .45rem .8rem; border: 1px solid #5f5426; border-radius: .35rem; background: #17170bcc; color: #ecd796; font-size: .92rem; }
+.reihe { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+.reihe button, .knopf { font: .94rem var(--schrift); color: #f3eedb; text-shadow: 0 1px 2px #000; background: none; border: 0 solid transparent; border-image: url(bilder/ungoro-1/knopf.webp) 34 62 fill / .42rem .85rem; padding: .55rem 1.1rem; cursor: pointer; }
+.reihe button:hover, .knopf:hover { filter: brightness(1.35); }
+.reihe button[aria-pressed=true] { color: var(--gold-hell); background: radial-gradient(closest-side, #ffbe3d66, transparent); filter: brightness(1.45) saturate(1.3) drop-shadow(0 0 .35rem #ffbe3d99); }
+:focus-visible { outline: 2px solid var(--gold-hell); outline-offset: 2px; }
+
+.szene { position: absolute; inset: 0; overflow: hidden; }
+.szene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.schatten::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #100c08f5, #100c08d9 30%, #100c0840 55%, transparent 75%); }
+.schatten img { object-position: right center; }
+.dunkel::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #100c08d4; }
+@media (min-width: 901px) and (max-aspect-ratio: 16/10) { .schatten img { position: absolute; right: 0; bottom: 0; height: min(100%, 62.5vw); -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); } }
+#f-titel .schatten::after { background: linear-gradient(90deg, #100c08f0, #100c08b8 24%, #100c0833 42%, transparent 55%); }
+#f-titel .lock, #f-titel .marke { text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.buehne { position: relative; z-index: 3; flex: 1; display: grid; place-items: center; min-width: 0; }
+.kasten { background: #0d0a07d6; border-radius: .6rem; padding: 1.3rem 1.5rem; box-shadow: 0 10px 40px #000a; }
+
+/* ---------- Titel ---------- */
+.spruenge { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin: 1.2rem 0 1.3rem; }
+.spruenge a { color: #fff; text-decoration: none; font: 1.12rem var(--kopf); padding: .2rem 0; border-bottom: 1px solid transparent; text-shadow: 0 1px 4px #000; }
+.spruenge a:hover { border-color: var(--gold); }
+.weiter { position: absolute; z-index: 3; bottom: 1.2rem; left: 3rem; color: #b3a892; font-size: .9rem; }
+
+/* ---------- Symbole (wie im Spickzettel) ---------- */
+.sym { width: 1.6rem; height: 1.6rem; flex: none; display: grid; place-items: center; font-size: .85rem; color: #fff; border-radius: .2rem; border: 1px solid #000e; outline: 1px solid #d6b56073;
+  box-shadow: inset 0 0 0 1px #ffffff29, inset 0 -.5rem .6rem #00000073, 0 1px 3px #0009; text-shadow: 0 1px 2px #000; font-family: "DejaVu Sans", var(--schrift); }
+.sym.heil { background: linear-gradient(135deg, #5fbf57, #1f5a22); } .sym.hot { background: linear-gradient(135deg, #8de08a, #2c7a3c); }
+.sym.schild { background: linear-gradient(135deg, #f0e6a0, #8a7a2a); } .sym.rein { background: linear-gradient(135deg, #9b7be0, #3a2770); }
+.sym.gross { background: linear-gradient(135deg, #f7d070, #9a5a12); } .sym.res { background: linear-gradient(135deg, #f0f0ff, #7d86a8); color: #333; text-shadow: none; }
+
+/* ---------- Probier es: Gruppe ---------- */
+.spielfeld { display: flex; gap: 2.2rem; align-items: flex-start; user-select: none; }
+.gruppe { display: flex; flex-direction: column; gap: .25rem; }
+.gl { width: 10.5rem; height: 3.1rem; background: #111; border: 1px solid #000; position: relative; cursor: crosshair; touch-action: manipulation; }
+.gl i { position: absolute; inset: 1px; right: auto; background: linear-gradient(#2f9a2f, #1d6b1d); transition: width .35s; }
+.gl.knapp i { background: linear-gradient(#c8a32a, #7a5f12); } .gl.tot i { background: none; }
+.gl b { position: absolute; left: .45rem; top: .3rem; font: 600 .85rem var(--schrift); color: var(--k, #fff); text-shadow: 0 1px 2px #000; }
+.gl em { position: absolute; left: .45rem; bottom: .25rem; font: .75rem var(--schrift); color: #ddd; font-style: normal; text-shadow: 0 1px 2px #000; }
+.gl:hover { outline: 1px solid #fff; }
+.gl.ziel { outline: 2px solid var(--gold-hell); }
+.gl .zahl { position: absolute; right: .5rem; top: 50%; font: 700 1rem var(--kopf); color: #7dff8a; text-shadow: var(--kontur); pointer-events: none; animation: steigen 1.1s ease-out forwards; }
+@keyframes steigen { from { transform: translateY(-50%); opacity: 1; } to { transform: translateY(-190%); opacity: 0; } }
+.mods { display: flex; gap: .4rem; margin: 1rem 0 .4rem; }
+.mods button { font: .85rem var(--schrift); color: #f3eedb; background: #1d160e; border: 1px solid var(--linie); border-radius: .3rem; padding: .35rem .7rem; cursor: pointer; }
+.mods button[aria-pressed=true] { border-color: var(--gold); color: var(--gold-hell); box-shadow: 0 0 .5rem #ffbe3d66; }
+.meldung { min-height: 1.6em; font: 1.05rem var(--kopf); color: #fff; text-shadow: var(--kontur); }
+
+/* ---------- Spickzettel ---------- */
+.zettel { opacity: .38; transition: opacity .25s; }
+.zettel.wach { opacity: 1; }
+.zMaus { display: flex; gap: .6rem; align-items: flex-start; }
+.maus { position: relative; width: 8.6rem; height: 11.8rem; background: url(bilder/zulfarak-1/maus-dunkel.png) center / contain no-repeat; filter: drop-shadow(0 3px 6px #0009); }
+.maus .sym { position: absolute; width: 1.85rem; height: 1.85rem; font-size: .95rem; }
+.maus .p-1 { left: 1.05rem; top: 2.4rem; } .maus .p-2 { left: 5.6rem; top: 2.4rem; }
+.maus .p-rauf { left: 3.55rem; top: .1rem; width: 1.45rem; height: 1.45rem; font-size: .75rem; }
+.maus .p-3 { left: 3.55rem; top: 3rem; width: 1.45rem; height: 1.45rem; font-size: .75rem; }
+.maus .p-runter { left: 3.55rem; top: 5.2rem; width: 1.45rem; height: 1.45rem; font-size: .75rem; }
+.maus .p-4 { left: -.9rem; top: 4.4rem; width: 1.4rem; height: 1.4rem; font-size: .7rem; } .maus .p-5 { left: -.9rem; top: 6.1rem; width: 1.4rem; height: 1.4rem; font-size: .7rem; }
+.zMaus .seite { display: flex; flex-direction: column; gap: .3rem; padding-top: .3rem; font: 600 .78rem var(--schrift); color: #d9c896; }
+.zMaus .seite span { display: flex; align-items: center; gap: .35rem; white-space: nowrap; }
+.zMaus .seite .sym { width: 1.2rem; height: 1.2rem; font-size: .6rem; }
+.modkopf { font: 400 .9rem var(--kopf); color: var(--gold-hell); text-align: center; margin-bottom: .3rem; letter-spacing: .04em; }
+.rahmen { border: .75rem solid transparent; border-image: url(bilder/zulfarak-1/rahmen-dunkel.png) 48 fill / .75rem stretch; }
+.zKompakt { display: flex; flex-direction: column; gap: .3rem; padding: .1rem .3rem .1rem 0; }
+.zKompakt .zeile { display: flex; gap: .2rem; align-items: center; } .zKompakt .zeile.aus { opacity: .25; }
+.zKompakt .mod { width: 4.2rem; text-align: right; padding-right: .4rem; font: 600 .75rem var(--schrift); color: var(--gold); }
+.zKompakt .feld { width: 1.9rem; display: grid; justify-items: center; font: 600 .6rem var(--schrift); color: #d9c896; }
+.zLeiste { display: flex; gap: .35rem; align-items: center; padding: .15rem .3rem; }
+.zLeiste .feld { display: grid; justify-items: center; gap: .1rem; font: 600 .62rem var(--schrift); color: #d9c896; }
+.zLeiste .mod { font: 600 .8rem var(--schrift); color: var(--gold-hell); margin-right: .3rem; }
+
+/* ---------- Raster ---------- */
+.raster { display: grid; grid-template-columns: 5.2rem repeat(7, 3.3rem); gap: .3rem; align-items: center; }
+.raster .k { font: 600 .74rem var(--schrift); color: #d9c896; text-align: center; line-height: 1.15; }
+.raster .m { font: 600 .85rem var(--schrift); color: var(--gold); text-align: right; padding-right: .5rem; }
+.raster button { height: 3.3rem; border: 1px solid var(--linie); border-radius: .3rem; background: #17110b; cursor: pointer; display: grid; place-items: center; padding: 0; color: #7d6e55; font-size: 1.2rem; }
+.raster button:hover { border-color: var(--gold); }
+.raster button.zu { background: repeating-linear-gradient(135deg, #17110b 0 .35rem, #1e170f .35rem .7rem); color: #6e6250; font: .65rem var(--schrift); cursor: default; }
+.raster button .sym { width: 2.3rem; height: 2.3rem; font-size: 1.15rem; }
+.raster button.wahl { border-color: var(--gold-hell); box-shadow: 0 0 .6rem #ffbe3d88; }
+.zauberwahl { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; min-height: 2.6rem; max-width: 30rem; }
+.zauberwahl button { display: flex; align-items: center; gap: .4rem; font: .85rem var(--schrift); color: #f3eedb; background: #1d160e; border: 1px solid var(--linie); border-radius: .3rem; padding: .25rem .6rem .25rem .3rem; cursor: pointer; }
+.zauberwahl button:hover { border-color: var(--gold); }
+.zauberwahl .sym { width: 1.4rem; height: 1.4rem; font-size: .7rem; }
+
+/* ---------- Mana-Tafel ---------- */
+.tafel { display: flex; gap: .9rem; align-items: flex-end; padding: 1rem 1.2rem .8rem; background: #0b0d12e6; border: 1px solid #2b3242; border-radius: .4rem; }
+.saeule { display: grid; justify-items: center; gap: .35rem; font: 600 .8rem var(--schrift); color: #e8e8f0; }
+.saeule .wert { font: 700 .95rem var(--kopf); text-shadow: var(--kontur); }
+.rohr { position: relative; width: 2.3rem; height: 13rem; background: #07080b; border: 1px solid #000; box-shadow: inset 0 0 0 1px #2a3040; overflow: hidden; }
+.rohr .fuell { position: absolute; left: 1px; right: 1px; bottom: 1px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 55%, #000)); transition: height .5s linear; }
+.rohr .welle { position: absolute; left: 1px; right: 1px; height: 1.2rem; border-radius: 50%; background: radial-gradient(closest-side, #ffffffaa, transparent); opacity: 0; }
+.trinkt .welle { animation: welle 1.6s ease-in infinite; } .trinkt .welle:nth-child(3) { animation-delay: .55s; } .trinkt .welle:nth-child(4) { animation-delay: 1.1s; }
+@keyframes welle { from { bottom: 0; opacity: .85; } to { bottom: var(--bis); opacity: 0; } }
+.trinkt .fuell { box-shadow: 0 -2px 6px #ffffffaa; }
+.rohr .strich { position: absolute; left: 0; right: 0; height: 1px; background: #ffffff40; }
+.niedrig .rohr { animation: warn 1.2s ease-in-out infinite alternate; } @keyframes warn { to { box-shadow: inset 0 0 0 1px #2a3040, 0 0 .9rem #ff3a2ad0; } }
+.saeule .ks { color: #6fe07f; font-size: 1.1rem; line-height: 1; height: 1rem; }
+.trinkzeile { margin-top: .8rem; font: 1rem var(--kopf); color: #9fd0ff; text-shadow: var(--kontur); min-height: 1.5em; text-align: center; }
+
+/* ---------- Plaketten ---------- */
+.plaketten { display: grid; gap: 4.2rem; justify-items: center; padding: 3rem 3rem 2rem; }
+.pl { position: relative; width: 17rem; }
+.pl .hp { position: relative; height: 1.4rem; background: #000; }
+.pl .hp i { position: absolute; inset: 0; right: 32%; }
+.pl .n { position: absolute; bottom: 100%; margin-bottom: .2rem; white-space: nowrap; }
+.pl .s { position: absolute; bottom: 100%; margin-bottom: .2rem; }
+.pl .lp { position: absolute; right: .4rem; top: 0; line-height: 1.4rem; font-size: .85rem; color: #fff; }
+.nova .hp { box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #d6b56090; background: linear-gradient(#2a211a, #1d1712); }
+.nova .hp i { inset: 2px; right: 32%; background: linear-gradient(90deg, #732919, #b34233); }
+.nova .n { left: 1rem; font: 1.15rem var(--kopf); color: #f4efe2; text-shadow: var(--kontur); }
+.nova .s { left: -2.1rem; top: -.15rem; bottom: auto; margin: 0; width: 1.7rem; height: 1.7rem; transform: rotate(45deg); background: #140f0b; box-shadow: 0 0 0 2px #d6b560, 0 0 0 3px #000; }
+.nova .s span { display: block; transform: rotate(-45deg); text-align: center; line-height: 1.7rem; font: .85rem var(--kopf); color: #f0e030; }
+.nova .lp { font-family: var(--kopf); text-shadow: var(--kontur); }
+.ferd .hp { border: 1px solid #000; background: #1a1a1a; }
+.ferd .hp i { background: #c03a2b; }
+.ferd .n { left: 0; font: 1.15rem "PT Sans Narrow", var(--schrift); color: #fff; text-shadow: 1px 1px 0 #000; }
+.ferd .s { right: 0; font: 1.15rem "PT Sans Narrow", var(--schrift); color: #ffcc33; text-shadow: 1px 1px 0 #000; }
+.ferd .lp { font-family: "PT Sans Narrow", var(--schrift); text-shadow: 1px 1px 0 #000; }
+
+/* ---------- Fixes ---------- */
+.karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.9rem; margin: 1.6rem .75rem .75rem; } .breit { width: 100%; max-width: 64rem; }
+.karte { position: relative; background: #140f09e6; padding: 1.15rem 1.4rem; } .karte p { margin: 0; }
+.karte::before { content: ""; position: absolute; inset: -.75rem; border: 0 solid transparent; border-image: url(bilder/ungoro-1/rahmen.webp) 150 / 2.5rem; pointer-events: none; }
+.karte h3 small { display: block; font: .75rem var(--schrift); color: #b3a892; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2rem; }
+#f-fix .karten { gap: 1.5rem; margin-top: 1rem; } #f-fix .karte p { font-size: .92rem; } #f-fix h2 { margin-bottom: .4rem; font-size: 2.5rem; } #f-fix .karte { padding: .9rem 1.2rem; } #f-fix { padding-top: 1rem; padding-bottom: 1rem; }
+.recht { margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #5f5426; font-size: .95rem; }
+
+.nav { position: fixed; right: 1rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .6rem; z-index: 10; }
+.nav button { width: .8rem; height: .8rem; rotate: 45deg; border: 1px solid var(--gold-hell); background: #100c0899; padding: 0; cursor: pointer; } .nav button.an { background: var(--gold); }
+
+@media (max-width: 1300px) { .spielfeld { gap: 1.2rem; } }
+@media (max-width: 900px) {
+  html { scroll-snap-type: none; }
+  .folie { height: auto; min-height: 0; display: block; padding: 0 1.1rem 2.6rem; }
+  .text, .breit { width: auto !important; } h2 { font-size: 2.1rem; } h1.wort { font-size: 2.8rem; } .nav, .weiter { display: none; }
+  .szene { position: relative; inset: auto; margin: 0 -1.1rem 1.4rem; height: 62vw; }
+  .schatten::after { background: linear-gradient(transparent 60%, #100c08); }
+  .dunkel { position: absolute !important; inset: 0 !important; height: auto !important; margin: 0 !important; }
+  #f-raster, #f-fix { padding-top: 2rem; }
+  .buehne { margin: 1.4rem 0 0; } .karten { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .spielfeld { flex-direction: column; align-items: center; } .raster { grid-template-columns: 3.6rem repeat(7, 2.3rem); } .raster button { height: 2.3rem; } .raster button .sym { width: 1.7rem; height: 1.7rem; }
+  .plaketten { padding: 2.5rem 1rem 1rem 3rem; } .pl { width: 14rem; }
+}
+@media (max-height: 560px) { html { scroll-snap-type: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Folien"></nav>
+
+<section class="folie" id="f-titel">
+  <div class="szene schatten"><img src="bilder/zulfarak-1/titel.webp" alt="Vier Heiler in einem Trolltempel in der Wüste lenken goldene und grüne Heilströme auf einen Tank, der einen Schlag abfängt"></div>
+  <div class="text" style="width:26rem">
+    <p class="marke">Nova-Greifenpost · Zulfarak #1</p>
+    <h1 class="wort">Ein Klick, ein Leben</h1>
+    <p class="lock">Heil-Klick legt deine Heilzauber auf die Maus. Ein Klick aufs Gruppenbild, und der Zauber sitzt. Dein Ziel musst du dafür nicht mehr wechseln.</p>
+    <div class="spruenge">
+      <a href="#f-klick">Probier es</a><a href="#f-raster">Dein Raster</a><a href="#f-zettel">Spickzettel</a><a href="#f-mana">Mana-Tafel</a><a href="#f-ferdinand">Ferdinand</a><a href="#f-fix">Fixes</a>
+    </div>
+    <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+  </div>
+  <span class="weiter">weiter mit Pfeiltaste, Leertaste oder Mausrad</span>
+</section>
+
+<section class="folie" id="f-klick">
+  <div class="szene schatten"><img src="bilder/zulfarak-1/heilen.webp" alt="Lichtstrahlen springen von der Hand einer Heilerin auf fünf schwebende Wappen, eines davon flackert rot"></div>
+  <div class="text">
+    <p class="marke">Heil-Klick <span class="neu addon">Neues Addon</span></p>
+    <h2>Maus drauf, klicken, geheilt</h2>
+    <p class="lock">Probier es gleich hier aus. Die Gruppe nimmt Schaden. Halte <kbd>Umschalt</kbd>, <kbd>Strg</kbd> oder <kbd>Alt</kbd> und klick auf ein Bild.</p>
+    <ul class="liste">
+      <li><b>Jede Maustaste</b> mit jeder Zusatztaste: Links, Rechts, Rad drücken, Rad rauf und runter, Maustaste 4 und 5.</li>
+      <li><b>Links und Rechts allein</b> bleiben Ziel und Menü, bis du sie selbst belegst.</li>
+      <li><b>Nur für Heiler:</b> Nova schaltet es mit deiner Skillung an und aus.</li>
+    </ul>
+    <div class="mods" id="mods"><button data-m="" aria-pressed="true">Ohne</button><button data-m="shift" aria-pressed="false">Umschalt</button><button data-m="ctrl" aria-pressed="false">Strg</button><button data-m="alt" aria-pressed="false">Alt</button></div>
+    <p class="klein">Am Handy: Zusatztaste hier antippen und dann aufs Bild tippen.</p>
+  </div>
+  <div class="buehne"><div class="kasten">
+    <div class="spielfeld">
+      <div class="gruppe" id="gruppe" aria-label="Gruppenbilder"></div>
+      <div class="zettel" id="zettel-demo"></div>
+    </div>
+    <div class="meldung" id="meldung" aria-live="polite"></div>
+  </div></div>
+</section>
+
+<section class="folie" id="f-raster">
+  <div class="szene dunkel"><img src="bilder/zulfarak-1/titel.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Heil-Klick · Belegen</p>
+    <h2>Dein Raster, deine Hand</h2>
+    <p class="lock">Mit <code>/nova heilklick</code> öffnest du ein Raster. Jede Zeile ist eine Zusatztaste, jede Spalte eine Maustaste.</p>
+    <ul class="liste">
+      <li><b>Feld anklicken,</b> dann einen Zauber wählen. Du kannst suchen, die Liste „Heilen &amp; Helfen“ nehmen oder dein ganzes Zauberbuch.</li>
+      <li><b>Rechtsklick</b> leert ein Feld. Ab Werk ist alles leer.</li>
+      <li><b>Auch Tasten</b> wie Umschalt + 4 wirken, solange die Maus über der Gruppe steht.</li>
+      <li><b>Im Kampf</b> lässt das Spiel nichts umbauen. Änderungen greifen danach.</li>
+    </ul>
+    <p class="klein">Hier im Raster belegst du die Gruppe auf der Folie davor.</p>
+  </div>
+  <div class="buehne"><div class="kasten">
+    <div class="raster" id="raster"></div>
+    <div class="zauberwahl" id="zauberwahl" aria-live="polite"></div>
+  </div></div>
+</section>
+
+<section class="folie" id="f-zettel">
+  <div class="szene schatten"><img src="bilder/zulfarak-1/zettel.webp" alt="Ein Gnom-Tüftler pinnt einen Spickzettel mit einer gezeichneten Maus an ein Brett"></div>
+  <div class="text">
+    <p class="marke">Heil-Klick · Spickzettel</p>
+    <h2>Für die ersten Abende</h2>
+    <p class="lock">Wer kennt schon 28 Tasten auswendig? Der Spickzettel liegt blass neben der Gruppe. Fährst du mit der Maus über die Gruppe oder hältst eine Zusatztaste, wird er hell.</p>
+    <ul class="liste">
+      <li><b>Drei Formen:</b> Kompakt, Maus oder Leiste.</li>
+      <li><b>Klicks gehen durch ihn hindurch.</b> Er steht dir also nie im Weg.</li>
+      <li><b>Lernmodus:</b> Nova zählt mit. Hast du eine Taste 25-mal benutzt, sitzt sie, und sie fällt vom Zettel.</li>
+    </ul>
+    <div class="reihe" id="zettel-look"><button data-v="kompakt" aria-pressed="false">Kompakt</button><button data-v="maus" aria-pressed="true">Maus</button><button data-v="leiste" aria-pressed="false">Leiste</button></div>
+    <p class="klein" style="margin-top:.9rem">Verschieben: <code>/nova heilklick zettel lösen</code>, danach <code>… zettel fest</code></p>
+  </div>
+  <div class="buehne"><div class="kasten">
+    <div class="mods" id="mods-zettel" style="justify-content:center;margin-top:0"><button data-m="" aria-pressed="true">Ohne</button><button data-m="shift" aria-pressed="false">Umschalt</button><button data-m="ctrl" aria-pressed="false">Strg</button><button data-m="alt" aria-pressed="false">Alt</button></div>
+    <div class="zettel wach" id="zettel-gross" style="display:grid;place-items:center;min-height:15rem"></div>
+  </div></div>
+</section>
+
+<section class="folie" id="f-mana">
+  <div class="szene schatten"><img src="bilder/zulfarak-1/trinken.webp" alt="Eine erschöpfte Heilerin trinkt auf einer Tempelstufe, blaue Wellen steigen auf, hinten wartet ein Tank"></div>
+  <div class="text">
+    <p class="marke">Mana-Tafel und Heiler trinkt</p>
+    <h2>Erst trinken, dann pullen</h2>
+    <p class="lock">Die Mana-Tafel für Tanks hat neue Tricks.</p>
+    <ul class="liste">
+      <li><b>Senkrechte Balken:</b> Säulen nebeneinander, der Heiler links. Rechtsklick auf die Tafel → „Senkrechte Balken“.</li>
+      <li><b>Trinkt jemand,</b> steigen Wellen durch sein Mana bis an den Rand.</li>
+      <li><b>Linksklick auf einen Balken</b> schaltet das rote Leuchten für diesen Mitspieler aus. Das hilft bei Druiden in Tiergestalt.</li>
+      <li><b>„Heiler trinkt“</b> sieht der Tank jetzt auch, wenn der Heiler kein Nova hat. Und es kommt nur noch bei echten Heilern.</li>
+    </ul>
+    <div class="reihe"><button id="trinken" class="knopf">Heiler trinkt</button><button id="druide" class="knopf" aria-pressed="false">Druide: Leuchten aus</button></div>
+  </div>
+  <div class="buehne"><div>
+    <div class="tafel" id="tafel"></div>
+    <div class="trinkzeile" id="trinkzeile" aria-live="polite"></div>
+  </div></div>
+</section>
+
+<section class="folie" id="f-ferdinand">
+  <div class="szene schatten"><img src="bilder/zulfarak-1/ferdinand.webp" alt="Ein pedantischer Gnom-Schneidermeister mit Monokel zieht mit dem Lineal gerade Linien auf eine graue Tafel"></div>
+  <div class="text">
+    <p class="marke">Namensplaketten <span class="neu">Neu</span></p>
+    <h2>Darf es etwas schlichter sein?</h2>
+    <p class="lock">Ferdinand ist das neue, zweite Aussehen für die Nova-Plaketten. Es ist flach und grau, mit dünnem Rand, und hält sich an das Vorbild ElvUI.</p>
+    <ul class="liste">
+      <li><b>Name links, Stufe rechts</b> darüber, in schmaler Schrift.</li>
+      <li><b>Alles andere bleibt:</b> Bedrohungsstreifen, Kick, DoTs und Zielrand.</li>
+      <li><b>Umschalten:</b> Zahnrad → Namensplaketten → Aussehen. Danach WoW einmal ganz neu starten.</li>
+    </ul>
+    <div class="reihe" id="plak-look"><button data-v="nova" aria-pressed="false">Nova</button><button data-v="ferd" aria-pressed="true">Ferdinand</button></div>
+  </div>
+  <div class="buehne"><div class="kasten plaketten" id="plaketten"></div></div>
+</section>
+
+<section class="folie" id="f-fix">
+  <div class="szene dunkel"><img src="bilder/zulfarak-1/heilen.webp" alt=""></div>
+  <div class="text breit">
+    <p class="marke">Fixes und Holen</p>
+    <h2>Und das ist auch noch drin</h2>
+    <div class="karten">
+      <div class="karte"><h3><small>Buff-Ring</small>Aufgeräumt</h3><p>Leere Plätze lassen sich ausblenden, dann rückt der Rest auf. Nach sechs Buffs bricht die kleine Reihe in die nächste Zeile um. Ein Rechtsklick nimmt einen Buff weg.</p></div>
+      <div class="karte"><h3><small>Zielbild</small>Buffs verschieben</h3><p>Buffs und Debuffs deines Ziels kannst du frei verschieben. Das geht unter Zahnrad → Plakette → Gegner.</p></div>
+      <div class="karte"><h3><small>Plaketten</small>Der richtige Name</h3><p>Unter dem Bedrohungsstreifen steht jetzt, auf wen der Gegner wirklich einschlägt.</p></div>
+      <div class="karte"><h3><small>Hafen</small>Pünktlich</h3><p>Das Schiff zwischen Rut'theran und Auberdine lag rund 6 Sekunden neben der Anzeige. Jetzt kommt es zur angezeigten Zeit.</p></div>
+      <div class="karte"><h3><small>Holen</small>In Discord</h3><p>Kanal <b>#nova-addons</b>, Knopf <b>Nova-Addons holen</b>. Oder <code>/addons</code> tippen.</p></div>
+      <div class="karte"><h3><small>Danach</small>WoW ganz neu starten</h3><p>Heil-Klick ist ein neues Addon, da reicht <code>/reload</code> nicht.</p></div>
+    </div>
+    <p style="margin-top:1.4rem">Im Nova-Handbuch: Kapitel 22 (Heil-Klick), 19 (Mana-Tafel), 9 (Namensplaketten) und 5 (Buffs). Stimmt etwas nicht, sag es im Discord-Forum <b>nova-werkstatt</b>.</p>
+    <p class="recht"><b>© 2026 FLo-Shi. Alle Rechte vorbehalten.</b> Benutzen darfst du Nova gern und kostenlos. Willst du Teile daraus übernehmen, frag bitte vorher. Kopien lassen sich erkennen. Blizzards Symbole gehören Blizzard.</p>
+  </div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id), sichtbar = {};
+function wahl(el, tu) { el.onclick = e => { const b = e.target.closest("button"); if (!b) return; [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); tu(b.dataset.v ?? b.dataset.m); }; }
+
+// ---------- Zauber und Tasten (wie im Addon: 4 Zusatztasten × 7 Maustasten) ----------
+const ZAUBER = {
+  blitz: ["Blitzheilung", "✚", "heil", 420], heilen: ["Heilen", "✚", "heil", 300], gross: ["Große Heilung", "✚", "gross", 900],
+  erneuerung: ["Erneuerung", "❦", "hot", 250], schild: ["Machtwort: Schild", "◈", "schild", 0], bannen: ["Magie bannen", "✧", "rein", 0],
+  krankheit: ["Krankheit heilen", "✧", "rein", 0], wieder: ["Wiederbelebung", "☀", "res", 0] };
+const MODS = [["", "Ohne"], ["shift", "Umschalt"], ["ctrl", "Strg"], ["alt", "Alt"]];
+const KN = [["1", "Links", "L"], ["2", "Rechts", "R"], ["3", "Rad drücken", "◉"], ["rauf", "Rad rauf", "▲"], ["runter", "Rad runter", "▼"], ["4", "Maustaste 4", "4"], ["5", "Maustaste 5", "5"]];
+const beleg = { "shift-1": "blitz", "shift-2": "erneuerung", "ctrl-1": "gross", "ctrl-2": "schild", "rauf": "heilen", "4": "bannen", "alt-3": "wieder" };
+const taste = (m, k) => m ? m + "-" + k : k;
+const sym = (z, extra = "") => z ? `<span class="sym ${ZAUBER[z][2]}" title="${ZAUBER[z][0]}" ${extra}>${ZAUBER[z][1]}</span>` : "";
+const gesperrt = (m, k) => m === "alt" && (k === "1" || k === "2");   // Alt + Links/Rechts = Ziel und Menü
+
+// ---------- Gruppe ----------
+const LEUTE = [["Borgar", "Krieger", "#c79c6e", 4200], ["Du", "Priester", "#ffffff", 2100], ["Nyssa", "Schurke", "#fff569", 2300], ["Elwin", "Magier", "#69ccf0", 1900], ["Taruk", "Jäger", "#abd473", 2400]];
+const hp = LEUTE.map(l => l[3] * .8);
+let mod = "", schwebt = false;
+$("gruppe").innerHTML = LEUTE.map(([n, k, c], i) => `<div class="gl" data-i="${i}" role="button" tabindex="0" aria-label="${n}, ${k}" style="--k:${c}"><i></i><b>${n}</b><em></em></div>`).join("");
+const bilder = [...$("gruppe").children];
+function gruppeMalen() { bilder.forEach((b, i) => { const p = hp[i] / LEUTE[i][3]; b.querySelector("i").style.width = `calc(${Math.max(0, p) * 100}% - 2px)`; b.classList.toggle("knapp", p < .35 && p > 0); b.classList.toggle("tot", p <= 0); b.querySelector("em").textContent = p <= 0 ? "Tot" : Math.round(hp[i]) + " / " + LEUTE[i][3]; }); }
+function sagen(t) { $("meldung").textContent = t; }
+function wirken(i, k) {
+  const b = bilder[i], n = LEUTE[i][0];
+  if (gesperrt(mod, k)) return sagen(k === "1" ? `Alt + Links: ${n} ist dein Ziel` : `Alt + Rechts: Menü von ${n}`), zielen(i);
+  const z = beleg[taste(mod, k)];
+  if (!z) { if (!mod && k === "1") return sagen(`${n} ist dein Ziel`), zielen(i); if (!mod && k === "2") return sagen(`Menü von ${n}`);
+    return sagen(`${MODS.find(m => m[0] === mod)[1]} + ${KN.find(x => x[0] === k)[1]}: noch nichts belegt`); }
+  const [name, , , wert] = ZAUBER[z];
+  if (hp[i] <= 0 && z !== "wieder") return sagen(`${n} ist tot. ${name} hilft da nicht mehr`);
+  if (z === "wieder") { if (hp[i] > 0) return sagen(`${n} lebt doch noch`); hp[i] = LEUTE[i][3] * .35; }
+  else hp[i] = Math.min(LEUTE[i][3], hp[i] + (wert || LEUTE[i][3] * .15));
+  const zahl = document.createElement("span"); zahl.className = "zahl"; zahl.textContent = z === "schild" ? "Schild" : z === "bannen" || z === "krankheit" ? "rein" : "+" + (wert || "");
+  b.append(zahl); setTimeout(() => zahl.remove(), 1100);
+  sagen(`${name} auf ${n}`); gruppeMalen();
+}
+function zielen(i) { bilder.forEach((b, j) => b.classList.toggle("ziel", j === i)); }
+const KNOPF = { 0: "1", 2: "2", 1: "3", 3: "4", 4: "5" };
+bilder.forEach((b, i) => {
+  b.addEventListener("pointerup", e => { if (KNOPF[e.button]) wirken(i, KNOPF[e.button]); });
+  b.addEventListener("contextmenu", e => e.preventDefault());
+  b.addEventListener("mousedown", e => { if (e.button === 1) e.preventDefault(); });
+  b.addEventListener("wheel", e => { e.preventDefault(); wirken(i, e.deltaY < 0 ? "rauf" : "runter"); }, { passive: false });
+  b.addEventListener("keydown", e => { if (e.key === "Enter") wirken(i, "1"); });
+});
+$("gruppe").addEventListener("pointerenter", () => { schwebt = true; zettelMalen(); });
+$("gruppe").addEventListener("pointerleave", () => { schwebt = false; zettelMalen(); });
+
+// ---------- Zusatztasten: Knöpfe und echte Tasten ----------
+const modKnoepfe = [$("mods"), $("mods-zettel")];
+let modFest = "";
+function modSetzen(m) { mod = m; modKnoepfe.forEach(el => [...el.children].forEach(x => x.setAttribute("aria-pressed", x.dataset.m === m))); zettelMalen(); }
+modKnoepfe.forEach(el => el.onclick = e => { const b = e.target.closest("button"); if (b) { modFest = b.dataset.m; modSetzen(modFest); } });
+const TASTE_MOD = e => e.shiftKey ? "shift" : e.ctrlKey ? "ctrl" : e.altKey ? "alt" : modFest;
+addEventListener("keydown", e => { if (["Shift", "Control", "Alt"].includes(e.key)) { if (e.key === "Alt") e.preventDefault(); modSetzen(TASTE_MOD(e)); } });
+addEventListener("keyup", e => { if (["Shift", "Control", "Alt"].includes(e.key)) modSetzen(TASTE_MOD(e)); });
+addEventListener("pointerdown", e => { if (e.shiftKey || e.ctrlKey || e.altKey) modSetzen(TASTE_MOD(e)); }, true);
+
+// ---------- Spickzettel ----------
+let zettelLook = "maus";
+function zettelHtml(look) {
+  const name = MODS.find(m => m[0] === mod)[1];
+  if (look === "maus") {
+    const z = k => beleg[taste(mod, k)];
+    const seite = MODS.filter(m => m[0] !== mod).map(([m, t]) => { const s = KN.map(([k]) => beleg[taste(m, k)]).filter(Boolean); return s.length ? `<span>${t}: ${s.map(x => sym(x)).join("")}</span>` : ""; }).join("");
+    return `<div class="rahmen"><div class="modkopf">${name}</div><div class="zMaus"><div class="maus">${KN.map(([k]) => { const s = gesperrt(mod, k) ? null : z(k); return s ? `<span class="sym ${ZAUBER[s][2]} p-${k}" title="${ZAUBER[s][0]}">${ZAUBER[s][1]}</span>` : ""; }).join("")}</div><div class="seite">${seite}</div></div></div>`;
+  }
+  if (look === "kompakt")
+    return `<div class="rahmen"><div class="modkopf">Heil-Klick</div><div class="zKompakt">${MODS.map(([m, t]) => { const f = KN.filter(([k]) => beleg[taste(m, k)]); return f.length ? `<div class="zeile${mod && m !== mod ? " aus" : ""}"><span class="mod">${t}</span>${f.map(([k, , kurz]) => `<span class="feld">${sym(beleg[taste(m, k)])}${kurz}</span>`).join("")}</div>` : ""; }).join("")}</div></div>`;
+  const f = KN.filter(([k]) => beleg[taste(mod, k)]);
+  return `<div class="rahmen"><div class="zLeiste"><span class="mod">${name}</span>${f.length ? f.map(([k, , kurz]) => `<span class="feld">${sym(beleg[taste(mod, k)])}${kurz}</span>`).join("") : '<span class="klein">nichts belegt</span>'}</div></div>`;
+}
+function zettelMalen() {
+  $("zettel-demo").innerHTML = zettelHtml("maus"); $("zettel-demo").classList.toggle("wach", schwebt || !!mod);
+  $("zettel-gross").innerHTML = zettelHtml(zettelLook);
+}
+wahl($("zettel-look"), v => { zettelLook = v; zettelMalen(); });
+
+// ---------- Raster ----------
+let feld = null;
+function rasterMalen() {
+  let h = `<span></span>` + KN.map(([, t]) => `<span class="k">${t.replace("Maustaste", "Taste")}</span>`).join("");
+  MODS.forEach(([m, t]) => { h += `<span class="m">${t}</span>` + KN.map(([k]) => {
+    const tk = taste(m, k);
+    if (gesperrt(m, k)) return `<button class="zu" disabled title="Alt + ${k === "1" ? "Links = Ziel" : "Rechts = Menü"}">${k === "1" ? "Ziel" : "Menü"}</button>`;
+    const z = beleg[tk];
+    return `<button data-t="${tk}" class="${feld === tk ? "wahl" : ""}" aria-label="${t} + ${KN.find(x => x[0] === k)[1]}: ${z ? ZAUBER[z][0] : "leer"}" title="${z ? ZAUBER[z][0] : "leer – anklicken"}">${z ? sym(z) : "+"}</button>`; }).join(""); });
+  $("raster").innerHTML = h;
+  $("zauberwahl").innerHTML = feld ? Object.entries(ZAUBER).map(([id, [n]]) => `<button data-z="${id}">${sym(id)}${n}</button>`).join("") + (beleg[feld] ? `<button data-z="">Leeren</button>` : "") : `<span class="klein">Feld anklicken, um einen Zauber zu wählen. Rechtsklick leert es.</span>`;
+}
+$("raster").onclick = e => { const b = e.target.closest("button[data-t]"); if (!b) return; feld = feld === b.dataset.t ? null : b.dataset.t; rasterMalen(); };
+$("raster").oncontextmenu = e => { const b = e.target.closest("button[data-t]"); if (!b) return; e.preventDefault(); delete beleg[b.dataset.t]; feld = null; rasterMalen(); zettelMalen(); };
+$("zauberwahl").onclick = e => { const b = e.target.closest("button"); if (!b || !feld) return; if (b.dataset.z) beleg[feld] = b.dataset.z; else delete beleg[feld]; feld = null; rasterMalen(); zettelMalen(); };
+
+// ---------- Mana-Tafel ----------
+const CASTER = [["Du", "Priester", "#ffffff", .42, true], ["Elwin", "Magier", "#69ccf0", .66], ["Lunara", "Druide", "#ff7d0a", .18], ["Taruk", "Jäger", "#abd473", .81]];
+let trinkt = false, druideStumm = false;
+$("tafel").innerHTML = CASTER.map(([n, k, c], i) => `<div class="saeule" data-i="${i}"><span class="wert"></span><div class="rohr" style="--c:${c}"><i class="fuell"></i><i class="welle"></i><i class="welle"></i><i class="welle"></i><i class="strich" style="bottom:25%"></i><i class="strich" style="bottom:50%"></i><i class="strich" style="bottom:75%"></i></div><span style="color:${c}">${n}</span><span class="ks">${i === 0 ? "✚" : ""}</span></div>`).join("");
+const saeulen = [...$("tafel").children];
+function tafelMalen() {
+  saeulen.forEach((s, i) => { const v = CASTER[i][3]; s.querySelector(".fuell").style.height = `calc(${v * 100}% - 2px)`; s.querySelector(".wert").textContent = Math.round(v * 100);
+    s.querySelector(".rohr").style.setProperty("--bis", `calc(${v * 100}% - .6rem)`);
+    s.classList.toggle("niedrig", v < .3 && !(i === 2 && druideStumm)); s.querySelector(".wert").style.color = i === 2 && druideStumm ? "#888" : "";
+    s.querySelector(".rohr").classList.toggle("trinkt", trinkt && i === 0); });
+  $("trinkzeile").textContent = trinkt ? "Heiler trinkt – kurz warten" : "";
+}
+$("trinken").onclick = () => { trinkt = !trinkt; tafelMalen(); };
+const druideUm = () => { druideStumm = !druideStumm; $("druide").setAttribute("aria-pressed", druideStumm); tafelMalen(); };
+$("druide").onclick = druideUm; saeulen[2].onclick = druideUm; saeulen[2].style.cursor = "pointer";
+
+// ---------- Plaketten ----------
+let plakLook = "ferd";
+const GEGNER = [["Trollwache", 44, "2.104"], ["Tempelzombie", 45, "1.830"]];
+function plakMalen() { $("plaketten").innerHTML = GEGNER.map(([n, s, lp]) => `<div class="pl ${plakLook}"><span class="n">${n}</span><span class="s"><span>${s}</span></span><div class="hp"><i></i><span class="lp">${lp}</span></div></div>`).join(""); }
+wahl($("plak-look"), v => { plakLook = v; plakMalen(); });
+
+// ---------- Takt: Schaden an der Gruppe, Mana beim Trinken ----------
+setInterval(() => {
+  if (sichtbar["f-klick"]) { const i = Math.random() < .55 ? 0 : 1 + Math.floor(Math.random() * 4); if (hp[i] > 0) hp[i] = Math.max(i === 0 ? 1 : 0, hp[i] - LEUTE[i][3] * (.06 + Math.random() * .12)); gruppeMalen(); }
+  if (sichtbar["f-mana"] && trinkt) { CASTER[0][3] = Math.min(1, CASTER[0][3] + .04); if (CASTER[0][3] >= 1) trinkt = false; tafelMalen(); }
+}, 900);
+
+gruppeMalen(); zettelMalen(); rasterMalen(); tafelMalen(); plakMalen();
+
+// ---------- Folien ----------
+const folien = [...document.querySelectorAll(".folie")];
+folien.forEach((f, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Folie ${i + 1}: ${f.querySelector("h1,h2").textContent}`); b.onclick = () => f.scrollIntoView(); $("nav").append(b); });
+const beob = new IntersectionObserver(es => es.forEach(e => sichtbar[e.target.id] = e.isIntersecting), { threshold: .2 });
+folien.forEach(f => beob.observe(f));
+const aktuell = () => folien.reduce((a, f, i) => Math.abs(f.getBoundingClientRect().top) < Math.abs(folien[a].getBoundingClientRect().top) ? i : a, 0);
+const punkte = () => { const a = aktuell(); [...$("nav").children].forEach((b, i) => b.classList.toggle("an", i === a)); };
+addEventListener("scroll", punkte, { passive: true }); punkte();
+addEventListener("keydown", e => {
+  if (e.target.closest?.("input") || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || (e.key === " " && e.target.closest?.("button, a, [role=button]"))) return;
+  const d = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key) ? -1 : 0;
+  if (!d) return;
+  e.preventDefault(); folien[Math.max(0, Math.min(folien.length - 1, aktuell() + d))].scrollIntoView();
+});
+</script>
+</body>
+</html>
