@@ -1,7 +1,8 @@
-Nova-Addons von FLo-Shi: Prüfsummen (SHA-256), Stand 15.12.2026, Nova_Heilklick ergänzt 18.12.2026
+Nova-Addons von FLo-Shi: Prüfsummen (SHA-256), Stand 15.12.2026, Nova_Heilklick ergänzt 18.12.2026, Nova_Bank und Nova_Krieger ergänzt 20.12.2026
 
 Nova                   1e100c89265adffc487cc3ae3680c4dbaf19c9fb30fe46fffbee942cbef0367a
 Nova_Angeln            dd3b8758eb4f6ac979c9d5c2e09ba443851c7a4dcbc6baf922ac3de789a678cc
+Nova_Bank              bfeb39ec4a8834fb77a1afb5110a055edc65c50ad1eb6ef5d6157bd4fa12439a
 Nova_Buffs             9d76b132a162d1488a7a9ab011f010b4989a9bb8f3e2af9d66403383ecfd1e78
 Nova_Chat              dd8088b4f2a070cb9de21bb47f09ccfc96d0a230d19e7097709d2708b5917c6a
 Nova_Eclipse           b5a80cd9f0de7895e3cbdcebef0adb53a4d31cd7f0ad770ed1869462ced4a6e6
@@ -10,6 +11,7 @@ Nova_Gefaehrten        e82943cbbb11ddb8bb7d37f495d0c40eb8716da5dfa9cdb395a2ad74d
 Nova_Hafen             c395220a99da46948fd34b346fbe398aa9c3dccfd594d4e2bc4616fe6e47aad4
 Nova_Heilklick         ec289f67ea9ed3d46baf12668b92be049abb0b1244eda9c5b30b06c7c2c07cde
 Nova_Jaeger            be157b3438e8a73f9722337942b4ab628b6ca3c760bec4e6e2e47796e3eb3652
+Nova_Krieger           a5a1d089de3454ee65eb101f0d2f5cdba2200e1773182146d689345038e73173
 Nova_Mana              ea52855208f914549c1144991d74bb9af4a559e6588329053a8b8f6dfc5199ca
 Nova_Maus              15987c604d9812ba2a38426a287b85ee4d29a217372db4f703adbbbe14900b1e
 Nova_Mob               7384d68ca001d5b9cb5074295d9ff46cf6b69ac0dd6b22074b6812d5592ac3f7

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova-Greifenpost Auberdine #1: Sesam, sortier dich. Die Nova-Bank zeigt deine ganze Bank in einem Fenster, nach Art geordnet, auch von unterwegs und für deine Twinks. Dazu Instanz-Zähler, Wut-Balken für Krieger und ein aufgeräumter Buff-Ring.">
+<title>Auberdine #1 – Sesam, sortier dich · Nova-Greifenpost</title>
+<style>
+@font-face { font-family: "PT Sans Narrow"; src: url(bilder/ungoro-1/PTSansNarrow.ttf); }
+:root {
+  color-scheme: dark;
+  --kopf: "Friz Quadrata", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --schrift: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #100c08; --panel: #1a140e; --linie: #4a3a26; --tinte: #f5efe2; --leise: #d2c8b6;
+  --gold: #e9b94f; --gold-hell: #ffe19a; --gruen: #6fe07f; --rot: #ff4a3a; --blau: #80b8ff;
+  --kontur: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000, 0 2px 4px #000;
+}
+html { font-size: clamp(16px, min(1.3vw, 2.32vh), 60px); scroll-snap-type: y mandatory; scroll-behavior: smooth; background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tinte); font: 1rem/1.5 var(--schrift); }
+.folie { height: 100svh; min-height: 34rem; scroll-snap-align: start; position: relative; overflow: hidden; display: flex; align-items: center; gap: 2.5rem; padding: 1.6rem 3rem; }
+.text { position: relative; z-index: 3; width: 27rem; flex: none; }
+.marke { font-weight: 600; color: var(--gold); margin: 0 0 .6rem; }
+.neu { margin-left: .5rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .8rem; background: var(--gold); color: #1c1302; }
+.neu.addon { background: #6fe07f; color: #08200f; }
+h1.wort { font: 400 4rem/1.02 var(--kopf); margin: 0 0 1rem; color: var(--gold-hell); text-shadow: 0 .1rem 1.6rem #000; text-wrap: balance; }
+h2 { font: 400 3.1rem/1.08 var(--kopf); margin: 0 0 1.1rem; text-wrap: balance; text-shadow: 0 .1rem 1.4rem #000c; }
+h3 { font: 400 1.35rem/1.25 var(--kopf); color: var(--gold-hell); margin: 0 0 .35rem; }
+p { margin: 0 0 .9rem; color: var(--leise); }
+b { color: var(--tinte); font-weight: 600; }
+.lock { font-size: 1.45rem; line-height: 1.4; color: #f0eadc; }
+ul.liste { margin: 0 0 1rem; padding: 0; list-style: none; }
+ul.liste li { margin: 0 0 .6rem; padding-left: 1.6rem; position: relative; color: var(--leise); }
+ul.liste li::before { content: ""; position: absolute; left: 0; top: .12em; width: 1.15rem; height: 1.15rem; background: url(bilder/ungoro-1/stein_gold.png) center/contain no-repeat; }
+.klein { font-size: .9rem; color: #b3a892; }
+code, kbd { font: .88em/1.3 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; background: #221a10; border: 1px solid var(--linie); border-radius: .3rem; padding: .05rem .4rem; color: #f5ecd8; white-space: nowrap; }
+.prototyp { display: inline-block; margin-top: .4rem; padding: .45rem .8rem; border: 1px solid #5f5426; border-radius: .35rem; background: #17170bcc; color: #ecd796; font-size: .92rem; }
+.reihe { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+.reihe button, .knopf { font: .94rem var(--schrift); color: #f3eedb; text-shadow: 0 1px 2px #000; background: none; border: 0 solid transparent; border-image: url(bilder/ungoro-1/knopf.webp) 34 62 fill / .42rem .85rem; padding: .55rem 1.1rem; cursor: pointer; }
+.reihe button:hover, .knopf:hover { filter: brightness(1.35); }
+.reihe button[aria-pressed=true] { color: var(--gold-hell); background: radial-gradient(closest-side, #ffbe3d66, transparent); filter: brightness(1.45) saturate(1.3) drop-shadow(0 0 .35rem #ffbe3d99); }
+:focus-visible { outline: 2px solid var(--gold-hell); outline-offset: 2px; }
+
+.szene { position: absolute; inset: 0; overflow: hidden; }
+.szene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.schatten::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #100c08f5, #100c08d9 30%, #100c0840 55%, transparent 75%); }
+.schatten img { object-position: right center; }
+.dunkel::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #100c08d4; }
+@media (min-width: 901px) and (max-aspect-ratio: 16/10) { .schatten img { position: absolute; right: 0; bottom: 0; height: min(100%, 62.5vw); -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); } }
+#f-titel .schatten::after { background: linear-gradient(90deg, #100c08f0, #100c08b8 24%, #100c0833 42%, transparent 55%); }
+#f-titel .lock, #f-titel .marke { text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.buehne { position: relative; z-index: 3; flex: 1; display: grid; place-items: center; min-width: 0; }
+.kasten { background: #0d0a07d6; border-radius: .6rem; padding: 1.3rem 1.5rem; box-shadow: 0 10px 40px #000a; }
+
+/* ---------- Titel ---------- */
+.spruenge { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin: 1.2rem 0 1.3rem; }
+.spruenge a { color: #fff; text-decoration: none; font: 1.12rem var(--kopf); padding: .2rem 0; border-bottom: 1px solid transparent; text-shadow: 0 1px 4px #000; }
+.spruenge a:hover { border-color: var(--gold); }
+.weiter { position: absolute; z-index: 3; bottom: 1.2rem; left: 3rem; color: #b3a892; font-size: .9rem; }
+
+/* ---------- Bankfenster (Maße, Farben und Texturen aus dem Addon) ---------- */
+.bank { --g:#0d0f14f7;--r:#454f6b;--t:#7aa3f7;--x:#ebebf2;--d:#99a6bf;--a:#7aa3f7;--l:#333b4f;--f:#050609;--p:#13161c;--e:#262b38;--k:#1f2940;--kh:#2e3d5e; font: 12px var(--kopf); line-height: 1.3; zoom: var(--s, 1); }
+.bank.tafel { --g:transparent;--r:transparent;--t:#ffd140;--x:#f2e6cf;--d:#c2ad8c;--a:#ffd140;--l:#664a2e;--f:#0d0805e6;--p:#0f0906e6;--e:#38261a;--k:#4d3617;--kh:#6b4d21; padding: 14px; }
+.bank.ferdinand { --g:#0f0f0fe0;--r:#000;--t:#fff;--x:#fff;--d:#9e9e9e;--a:#339ef2;--l:#000;--f:#1a1a1a;--p:#1a1a1a;--e:#000;--k:#1a1a1a;--kh:#292929; font: 13px "PT Sans Narrow", sans-serif; text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; }
+.bank button { font: inherit; text-shadow: inherit; border-radius: 0; }
+.bank .k { position: relative; width: calc(var(--sp) * 40px + 28px); } .bank .grund { position: absolute; inset: 0; background: var(--g); border: 1px solid var(--r); opacity: var(--klar, 1); }
+.bank .grund i { position: absolute; display: block; } .bank .k > div:not(.grund), .bank .k > button { z-index: 1; }
+.bank .kopf { position: relative; height: 70px; } .bank .titel { position: absolute; left: 14px; top: 10px; color: var(--t); font-size: 16px; } .bank .titel small { font-size: 11px; color: var(--d); margin-left: 10px; }
+.bank .lk { position: absolute; top: 10px; width: 14px; height: 14px; border: 1px solid var(--d); padding: 0; opacity: .75; cursor: pointer; } .bank .lk.an { border-color: var(--a); opacity: 1; box-shadow: 0 0 5px var(--a); } .bank .lk::after { content: ""; position: absolute; inset: -5px -3px; }
+.bank .linie { position: absolute; left: 14px; right: 14px; top: 61px; height: 1px; background: var(--l); }
+.bank .tabs { position: absolute; left: 10px; top: 38px; display: flex; } .bank .tabs button { background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; padding: 0 7px; height: 24px; color: var(--d); } .bank .tabs button:hover { color: var(--x); } .bank .tabs button[aria-pressed=true] { color: var(--a); border-color: var(--a); }
+.bank .such { position: absolute; right: 14px; top: 34px; width: 170px; height: 22px; background: var(--f); border: 1px solid var(--l); color: var(--x); padding: 3px 8px; font: 11px var(--schrift); } .bank .such::placeholder { color: #85858d; }
+.bank .inh { position: relative; padding: 0 14px 14px; } .bank .g { display: grid; grid-template-columns: repeat(var(--n), 40px); }
+.bank .p { width: 38px; height: 38px; margin: 1px; position: relative; background: var(--p); border: 1px solid var(--q, var(--e)); transition: opacity .2s; } .bank .p.voll { background: url(bilder/auberdine-1/symbole.webp) var(--bx) var(--by) / 1000% auto; } .bank .p.blass { opacity: .16; }
+.bank .p span { position: absolute; right: 2px; bottom: 0; font: bold 12px sans-serif; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000, 1px 1px #000; }
+.bank .p.voll:hover { outline: 1px solid #fff; z-index: 2; }
+.bank .p.tl::before { content: ""; position: absolute; left: -3px; top: -3px; bottom: -3px; width: 2px; background: var(--a); opacity: .8; } .bank .p.to::after { content: ""; position: absolute; top: -3px; left: -3px; right: -3px; height: 2px; background: var(--a); opacity: .8; }
+.bank .leiste { display: flex; flex-wrap: wrap; gap: 0 10px; margin: 0 0 4px; font-size: 11px; line-height: 18px; }
+.bank .arten { display: flex; flex-wrap: wrap; gap: 8px 14px; } .bank .arten h3 { margin: 0; height: 18px; line-height: 18px; font: 11px var(--kopf); color: var(--d); white-space: nowrap; display: flex; gap: 7px; align-items: center; } .bank.ferdinand .arten h3 { font: 12px "PT Sans Narrow"; }
+.bank .art, .bank .sort { background: none; border: 0; padding: 0; cursor: pointer; color: var(--d); font-size: 11px; } .bank .art:hover, .bank .art.an { color: var(--x); } .bank .sort { color: var(--a); } .bank .sort:hover { text-decoration: underline; }
+.bank .frei { color: #73d98c; display: grid; place-items: center; font: bold 12px sans-serif; }
+.bank .feld { height: 52px; margin-top: var(--luft, 8px); } .bank .feld .w { position: absolute; left: 14px; top: 17px; color: var(--d); font-size: 11px; } .bank .feld .ta { position: absolute; right: 14px; top: 11px; display: flex; gap: 4px; } .bank .feld .p { width: 30px; height: 30px; margin: 0; cursor: help; }
+.zeigt { min-height: 1.6em; margin-top: .6rem; text-align: center; font: 1rem var(--kopf); color: #fff; text-shadow: var(--kontur); }
+
+/* ---------- Auffüllen ---------- */
+.tasche { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .8rem; padding: .7rem; background: #0d0a07c9; border: 1px solid var(--linie); border-radius: .4rem; max-width: 24rem; min-height: 4.4rem; }
+.ding { width: 3rem; height: 3rem; position: relative; border: 1px solid var(--q, #262b38); background: url(bilder/auberdine-1/symbole.webp) var(--bx) var(--by) / 1000% auto; transition: transform .7s cubic-bezier(.4, -.3, .7, 1), opacity .7s; } .ding span { position: absolute; right: 2px; bottom: 0; font: bold .85rem sans-serif; text-shadow: var(--kontur); }
+.ding { padding: 0; cursor: pointer; } .ding.gemerkt { outline: 2px solid #ffd133; outline-offset: 1px; } .ding.gemerkt::after { content: "✓"; position: absolute; left: 2px; top: -2px; color: #6fe07f; font: bold 1rem sans-serif; text-shadow: var(--kontur); } .waehlt .ding:not(.gemerkt) { filter: brightness(.4); } .waehlt .ding:hover { filter: none; }
+#muenze { width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid #000; border-radius: .25rem; background: url(bilder/auberdine-1/muenze.webp) center / cover; box-shadow: 0 0 .7rem #ffd13399; cursor: pointer; } #muenze:hover { filter: brightness(1.25); } #muenze[aria-pressed=true] { background: url(bilder/auberdine-1/muenze.webp) center / cover; outline: 2px solid #ffd133; box-shadow: 0 0 1.1rem #ffd133; }
+.ding.weg { transform: translate(24rem, -11rem) rotate(50deg) scale(.35); opacity: 0; } .ding.bleibt { box-shadow: 0 0 .7rem #ffbe3dc0; }
+
+/* ---------- Form ---------- */
+.regler { display: grid; grid-template-columns: 8rem 1fr 4rem; gap: .45rem .8rem; align-items: center; margin: .9rem 0 0; color: var(--leise); } .regler input { width: 100%; accent-color: var(--gold); } .regler output { color: var(--gold-hell); text-align: right; }
+.wiese { position: relative; width: 100%; height: min(100%, 44rem); display: grid; place-items: center; }
+.griff { position: absolute; right: 2px; bottom: 2px; width: 22px; height: 22px; padding: 0; background: linear-gradient(135deg, transparent 55%, var(--a) 55% 63%, transparent 63% 72%, var(--a) 72% 80%, transparent 80%); border: 0; cursor: nwse-resize; touch-action: none; z-index: 4; }
+.mitgriff { position: relative; }
+
+/* ---------- Instanzen (Maße wie im Addon: 248 breit, Zeile 38, Ring 24) ---------- */
+.inst { width: 248px; zoom: 1.35; box-sizing: border-box; padding: 11px 14px 8px; background: #0d0f14f7; border: 1px solid #333b4f; font: 9px/1.2 var(--kopf); color: #99a6bf; box-shadow: 0 8px 30px #000a; text-shadow: 1px 1px #000; }
+.inst header { position: relative; height: 28px; } .inst header b { display: block; color: #7aa3f7; font-weight: 400; font-size: 12px; margin-bottom: 3px; } .inst header strong { position: absolute; right: 0; top: 0; font-weight: 400; font-size: 18px; line-height: 1; } .inst header i { font-style: normal; color: #6f7482; }
+.inst .st { display: flex; gap: 4px; margin: 6px 0 2px; } .inst .st i { flex: 1; height: 2px; background: var(--c); }
+.ik { position: relative; height: 38px; color: #99a6bf; } .ik svg { position: absolute; left: 0; top: 6px; width: 24px; height: 24px; transform: rotate(-90deg); fill: none; stroke: var(--c); stroke-width: 1.7; } .ik svg .bahn { opacity: .17; }
+.ik .nr9 { position: absolute; left: 0; top: 6px; width: 24px; line-height: 24px; text-align: center; } .ik .n { position: absolute; left: 36px; top: 5px; font-size: 12px; color: #ededf5; } .ik .w { position: absolute; left: 36px; top: 22px; } .ik .r { position: absolute; right: 0; top: 4px; font-size: 14px; color: var(--c); font-variant-numeric: tabular-nums; } .ik .f { position: absolute; right: 0; top: 22px; }
+.ik .b { position: absolute; left: 36px; right: 0; bottom: 0; height: 1px; background: #ffffff12; } .ik .b i { display: block; height: 100%; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 15%, transparent), var(--c)); }
+.ik.leer .n { color: var(--c); opacity: .8; font-size: 11px; top: 12px; } .ik.leer .bahn { opacity: .35; } .inst footer { margin-top: 8px; }
+.ampel { display: grid; gap: .45rem; margin: 1rem 0; } .ampel div { display: grid; grid-template-columns: 11.5rem 1fr; gap: .9rem; align-items: center; padding: .5rem .8rem; background: #0d0a07c9; border-left: 4px solid var(--c); } .ampel code { color: var(--c); font: 1.02rem var(--kopf); background: none; padding: 0; border: 0; white-space: nowrap; } .ampel p { margin: 0; line-height: 1.35; }
+.schritte { list-style: none; counter-reset: s; margin: 1rem 0; padding: 0; display: grid; gap: .8rem; } .schritte li { counter-increment: s; position: relative; padding-left: 2.6rem; } .schritte li::before { content: counter(s); position: absolute; left: 0; top: .1rem; } .schritte b { color: var(--gold-hell); }
+.schritte li::before, .nr { width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: #ffd133; color: #2a1a00; font: 700 1rem var(--schrift); box-shadow: 0 0 0 3px #0009, 0 0 .9rem #ffd13380; }
+.nr { position: absolute; z-index: 3; text-shadow: none; }
+.wo { display: grid; grid-template-columns: 21rem auto; gap: 3rem; align-items: center; justify-content: center; height: 100%; } .wo .links { display: grid; gap: 2.2rem; } .wo .mitte { position: relative; }  .mitte .nr { left: -.9rem; top: -.9rem; }
+.wo .mitte::before { content: ""; position: absolute; right: 100%; top: 50%; width: 3rem; height: 2px; background: #ffd133; box-shadow: 0 0 8px #ffd133; }
+.nm { background: linear-gradient(#0e1118f5, #0a0c11f5); border: 1px solid #ffffff22; padding: .9rem 1rem .8rem; color: #dfe3ea; box-shadow: 0 10px 40px #000a; }
+.nk { display: flex; gap: 1rem; position: relative; } .nk strong { font: 400 2rem/1 var(--kopf); color: #d6b460; } .nk small { display: block; font: .75rem var(--schrift); color: #8b93a1; margin-top: .2rem; } .nk > div { font-size: 1.15rem; } .nk em { font-style: normal; color: #8b93a1; font-size: .9rem; margin-left: .5rem; } .nk .rad { position: absolute; right: 0; top: -.3rem; color: #b9c1cf; font-size: 1.3rem; } .rad .nr { right: -2rem; top: -1.1rem; }
+.nb { height: 4px; background: #ffffff14; margin: .9rem 0 .7rem; } .nb i { display: block; height: 100%; width: 55%; background: #8fd49b; }
+.nz { position: relative; display: flex; justify-content: space-between; gap: 1rem; padding: .28rem 0; font-size: .92rem; } .nz span { color: #aab1bd; } .nz b { font-weight: 400; color: #8b93a1; white-space: nowrap; } .nz.hier { margin: .25rem -.5rem 0; padding: .4rem .5rem; outline: 2px solid #ffd133; background: #ffd13318; font-size: 1.05rem; min-height: 1.4rem; } .nz.hier span { color: #fff; } .nz.hier .nr { left: -1.6rem; top: .2rem; } .nz.hier.weg { opacity: .25; }
+.zr-feld { position: relative; background: #0d0f14f5; border: 1px solid #454f6b; padding: .6rem .8rem .7rem; box-shadow: 0 10px 40px #000a; } .zr-feld small { color: #7aa3f7; } .zr-feld div { display: flex; gap: .35rem; align-items: center; margin-top: .35rem; } .zr-feld span { flex: 1; color: #ebebf2; } .zr-feld b { font-weight: 400; font-size: .85rem; padding: .15rem .55rem; border: 1px solid #333b4f; color: #99a6bf; } .zr-feld b.an { background: #2e3d5e; border-color: #7aa3f7; color: #fff; } .zr-feld .nr { left: -.9rem; top: -.9rem; }
+
+/* ---------- Wut-Balken ---------- */
+.wb { position: relative; width: 25rem; max-width: 100%; aspect-ratio: 8; margin: 1.6rem 0 1.5rem; --x: 25; }
+.wb .innen { position: absolute; left: 7.52%; top: 27.34%; width: 84.96%; height: 45.31%; background: #0b0505; overflow: hidden; }
+.wb .fuell { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#ff7a52, #c32a1c 55%, #6e1008); } .wb .ueber { position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 1%); background: url(bilder/auberdine-1/wut_roehre.webp) 0 0 / 100% 100%, linear-gradient(#eb1a21, #a8080f); overflow: hidden; }
+.wb .ueber::before { content: ""; position: absolute; inset: 0; background: url(bilder/auberdine-1/wut_blasen.webp) 0 0 / auto 1200% repeat-x; animation: blubbern 1.8s steps(12) infinite; } @keyframes blubbern { to { background-position-y: 109.09%; } }
+.wb .deko { position: absolute; inset: 0; background: url(bilder/auberdine-1/wut_rahmen_eisen.webp) 0 0 / 100% 100%; } .wb.blut .deko { background-image: url(bilder/auberdine-1/wut_rahmen_blut.webp); }
+.wb .zahl { position: absolute; inset: 0; display: grid; place-items: center; font: 700 1rem var(--kopf); color: #ffe9c8; text-shadow: var(--kontur); }
+.wb .klinge { position: absolute; left: calc(7.52% + 84.96% * var(--x) / 100); top: -22%; width: 7.4%; height: 142%; transform: translateX(-50%); background: url(bilder/auberdine-1/wut_klinge.webp) center / contain no-repeat; filter: drop-shadow(0 1px 1px #000); transition: left .2s; } .wb.proc .klinge { filter: drop-shadow(0 0 4px var(--sf)) drop-shadow(0 0 9px var(--sf)); }
+.wb .linie { position: absolute; left: 7.52%; bottom: -6%; height: 3px; background: #3fd46a; box-shadow: 0 0 6px #3fd46a; }
+.wutsagt { margin-top: .5rem; min-height: 1.6em; font: 1.05rem var(--kopf); text-shadow: var(--kontur); }
+
+/* ---------- Buff-Ring: Ordnung ---------- */
+.ordnung { display: grid; gap: .5rem; margin: 1rem 0; } .ordnung div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .8rem; padding: .55rem .8rem; background: #0d0a07c9; border-left: 3px solid var(--gold); } .ordnung div + div { border-color: #80b8ff; } .ordnung b { color: var(--gold-hell); } .ordnung span { color: var(--leise); }
+#f-probe .text, #f-form .text, #f-instwo .text { width: 23rem; }
+
+/* ---------- Fixes ---------- */
+.karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.9rem; margin: 1.6rem .75rem .75rem; } .breit { width: 100%; max-width: 64rem; }
+.karte { position: relative; background: #140f09e6; padding: 1.15rem 1.4rem; } .karte p { margin: 0; }
+.karte::before { content: ""; position: absolute; inset: -.75rem; border: 0 solid transparent; border-image: url(bilder/ungoro-1/rahmen.webp) 150 / 2.5rem; pointer-events: none; }
+.karte h3 small { display: block; font: .75rem var(--schrift); color: #b3a892; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2rem; }
+#f-fix .karten { gap: 1.5rem; margin-top: 1rem; } #f-fix .karte p { font-size: .92rem; } #f-fix h2 { margin-bottom: .4rem; font-size: 2.5rem; } #f-fix .karte { padding: .9rem 1.2rem; } #f-fix { padding-top: 1rem; padding-bottom: 1rem; }
+.recht { margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #5f5426; font-size: .95rem; }
+
+.nav { position: fixed; right: 1rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .6rem; z-index: 10; }
+.nav button { width: .8rem; height: .8rem; rotate: 45deg; border: 1px solid var(--gold-hell); background: #100c0899; padding: 0; cursor: pointer; } .nav button.an { background: var(--gold); }
+
+@media (max-width: 900px) {
+  html { scroll-snap-type: none; }
+  .folie { height: auto; min-height: 0; display: block; padding: 0 1.1rem 2.6rem; }
+  .text, .breit { width: auto !important; } h2 { font-size: 2.1rem; } h1.wort { font-size: 2.8rem; } .nav, .weiter { display: none; }
+  .szene { position: relative; inset: auto; margin: 0 -1.1rem 1rem; height: 94vw; } .szene img { object-position: right center; }
+  .schatten::after { background: linear-gradient(transparent 60%, #100c08) !important; }
+  .dunkel { position: absolute !important; inset: 0 !important; height: auto !important; margin: 0 !important; }
+  #f-probe, #f-form, #f-instwo, #f-fix { padding-top: 2rem; }
+  .buehne { margin: 1.4rem -1.1rem 0; padding: 0 1.1rem; overflow-x: auto; } .wiese { height: auto; } .bank.tafel { padding: 0 8px; } .karten { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .griff { display: none; } .wo { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1rem .6rem; } .wo .mitte::before { display: none; } .ampel div { grid-template-columns: 1fr; gap: .1rem; } .nz b { white-space: normal; text-align: right; } .rad .nr { right: -.6rem; top: -1.9rem; } .inst { margin: 0 auto; zoom: 1.2; } .ding.weg { transform: translate(8rem, -9rem) rotate(50deg) scale(.35); }
+}
+@media (max-height: 560px) { html { scroll-snap-type: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Folien"></nav>
+
+<section class="folie" id="f-titel">
+  <div class="szene schatten"><img src="bilder/auberdine-1/titel.webp" alt="Eine riesige Tresortür öffnet sich, dahinter leuchten geordnete Regalfächer mit Kräutern, Tränken, Waffen und Rüstungen. Eine Druidin staunt, ein Gnom-Bankier präsentiert seinen Tresor"></div>
+  <div class="text" style="width:26rem">
+    <p class="marke">Nova-Greifenpost · Auberdine #1</p>
+    <h1 class="wort">Sesam, sortier dich</h1>
+    <p class="lock">Deine ganze Bank in einem einzigen Fenster. Kräuter liegen bei Kräutern, Waffen bei Waffen, und du siehst alles auf einen Blick.</p>
+    <div class="spruenge">
+      <a href="#f-probe">Probier es</a><a href="#f-auffuellen">Auffüllen</a><a href="#f-unterwegs">Von unterwegs</a><a href="#f-form">Aussehen</a><a href="#f-instanzen">Instanzen</a><a href="#f-wut">Wut-Balken</a><a href="#f-ring">Buff-Ring</a><a href="#f-fix">Holen</a>
+    </div>
+    <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+  </div>
+  <span class="weiter">weiter mit Pfeiltaste, Leertaste oder Mausrad</span>
+</section>
+
+<section class="folie" id="f-ordnung">
+  <div class="szene schatten"><img src="bilder/auberdine-1/ordnung.webp" alt="Kräuter, Fläschchen, Waffen und Fische wirbeln aus geplatzten Säcken und sortieren sich in ein Regal, ein kleiner Gnom dirigiert mit dem Taktstock"></div>
+  <div class="text">
+    <p class="marke">Nova-Bank <span class="neu addon">Neues Addon</span></p>
+    <h2>Nie wieder Seiten blättern</h2>
+    <p class="lock">Wer Fächer dazukauft, bekommt von Blizzard eine Bank in Seiten. Nova legt alles auf einen Tisch.</p>
+    <ul class="liste">
+      <li><b>Nach Art:</b> Kräuter, Erz, Tränke, Rüstung, Waffen, Rezepte. Jede Gruppe bleibt zusammen, auch wenn Neues dazukommt.</li>
+      <li><b>Jede Gruppe sortiert für sich:</b> nach A–Z, Güte, Menge oder Stufe.</li>
+      <li><b>In der Bank selbst rührt Nova nichts an.</b> Geordnet wird nur die Anzeige.</li>
+      <li><b>Lieber selbst sortieren?</b> „Normal“ zeigt einfach alle Plätze, „Nach Fach“ zieht Linien um jede Tasche.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="folie" id="f-probe">
+  <div class="szene dunkel"><img src="bilder/auberdine-1/titel.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Nova-Bank · Probier es</p>
+    <h2>Greif rein</h2>
+    <p class="lock">Das Fenster rechts lässt sich bedienen wie im Spiel.</p>
+    <ul class="liste">
+      <li><b>Reiter:</b> Normal, Nach Fach, Nach Art.</li>
+      <li><b>Klick auf „Kräuter“:</b> Nur die Kräuter bleiben hell.</li>
+      <li><b>Klick auf „» A–Z“:</b> Die Gruppe sortiert sich neu.</li>
+      <li><b>Suchen:</b> Tipp ein paar Buchstaben, zum Beispiel „lotus“.</li>
+      <li><b>Farbfelder oben rechts:</b> drei Aussehen, sofort umgestellt.</li>
+    </ul>
+    <div class="reihe" id="vorschlag"><button data-v="lotus">Such „lotus“</button><button data-v="stiefel">Such „stiefel“</button><button data-v="">Alles zeigen</button></div>
+  </div>
+  <div class="buehne"><div><div id="bank-probe"></div><div class="zeigt" id="zeigt" aria-live="polite"></div></div></div>
+</section>
+
+<section class="folie" id="f-auffuellen">
+  <div class="szene schatten"><img src="bilder/auberdine-1/auffuellen.webp" alt="Aus einem offenen Rucksack fliegen Kräuter, Erz, Tuch und Tränke in die passenden Regalfächer, Schwert und Schild bleiben im Rucksack, eine Zwergin schaut zufrieden zu"></div>
+  <div class="text">
+    <p class="marke">Nova-Bank · Auffüllen</p>
+    <h2>Ein Klick, Taschen leer</h2>
+    <p class="lock">„Auffüllen“ räumt alles ein, wovon schon etwas in deiner Bank liegt.</p>
+    <ul class="liste">
+      <li><b>Die Goldmünze schützt, was dir wichtig ist.</b> Klick sie an, dann die Teile, die nie in die Bank sollen.</li>
+      <li><b>Von selbst bleiben</b> deine Ausrüstung und dein Vorrat in der Tasche.</li>
+      <li><b>Einzeln geht auch:</b> Ein Rechtsklick holt ein Teil aus der Bank in die Tasche.</li>
+    </ul>
+    <div class="tasche" id="tasche" aria-label="Deine Tasche"></div>
+    <div class="reihe"><button class="knopf" id="fuellen">Auffüllen</button><button class="muenze" id="muenze" aria-pressed="false" aria-label="Goldmünze: Teile aussuchen, die in der Tasche bleiben" title="Goldmünze: Teile behalten"></button><button class="knopf" id="nochmal">Nochmal farmen</button></div>
+    <div class="zeigt" id="gefuellt" style="text-align:left" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="folie" id="f-unterwegs">
+  <div class="szene schatten"><img src="bilder/auberdine-1/unterwegs.webp" alt="Ein Paladin öffnet am Lagerfeuer eine kleine Truhe, daraus steigt das leuchtende Bild eines Bankgewölbes, hinter ihm stehen drei weitere Abenteurer mit eigenen Truhen"></div>
+  <div class="text">
+    <p class="marke">Nova-Bank · Von unterwegs</p>
+    <h2>Hab ich das noch auf der Bank?</h2>
+    <p class="lock">Schau nach, egal wo du gerade stehst.</p>
+    <ul class="liste">
+      <li><b>Die kleine Truhe unter deinem Rucksack</b> öffnet deine Bank, so wie du sie zuletzt verlassen hast.</li>
+      <li><b>Der Pfeil daneben</b> zeigt dir die Bänke deiner Twinks. Kein Umloggen mehr, nur um nach einem Trank zu sehen.</li>
+      <li><b>Ganz blass,</b> bis du sie brauchst.</li>
+    </ul>
+    <p class="klein">Jeder Char muss einmal mit Nova an einer Bank gewesen sein. Unterwegs kannst du nur schauen, umräumen geht erst am Schalter.</p>
+  </div>
+</section>
+
+<section class="folie" id="f-form">
+  <div class="szene dunkel"><img src="bilder/auberdine-1/ordnung.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Nova-Bank · Aussehen</p>
+    <h2>Passt sich dir an</h2>
+    <p class="lock">So groß, so breit und so durchsichtig, wie du es brauchst. Probier die Regler.</p>
+    <div class="reihe" id="form-look"><button data-v="schlicht" aria-pressed="false">Schlicht</button><button data-v="tafel" aria-pressed="true">Händlertafel</button><button data-v="ferdinand" aria-pressed="false">Ferdinand</button></div>
+    <div class="regler">
+      <label for="r-sp">Spalten</label><input type="range" id="r-sp" min="10" max="28" value="16"><output id="o-sp"></output>
+      <label for="r-gr">Größe</label><input type="range" id="r-gr" min="40" max="250" step="5"><output id="o-gr"></output>
+      <label for="r-kl">Transparenz</label><input type="range" id="r-kl" min="0" max="100" value="0"><output id="o-kl"></output>
+    </div>
+    <ul class="liste" style="margin-top:1rem">
+      <li><b>Im Spiel:</b> Ecke für die Größe, rechter Rand für die Spalten, unterer Rand für die Reihen. Oder Umschalt + Mausrad.</li>
+      <li><b>WechselWäsche:</b> Gehört ein Teil zu einem Set, trägt es dessen Symbol.</li>
+      <li><b>Alles im Zahnrad:</b> Extras → Bank. Jeder Knopf erklärt sich, wenn du mit der Maus draufzeigst.</li>
+    </ul>
+  </div>
+  <div class="buehne"><div class="wiese" id="wiese"><div class="mitgriff" id="bank-form"></div></div></div>
+</section>
+
+<section class="folie" id="f-instanzen">
+  <div class="szene schatten"><img src="bilder/auberdine-1/instanzen.webp" alt="Fünf Sanduhren vor einem Dungeon-Portal, die erste fast abgelaufen, ein Untoter tippt ungeduldig mit dem Finger darauf"></div>
+  <div class="text">
+    <p class="marke">Instanz-Zähler <span class="neu">Neu</span></p>
+    <h2>Voll oder frei?</h2>
+    <p class="lock">Fünf Instanzen in einer Stunde, dann macht das Spiel zu. Wie lange noch, sagt es nicht. Nova schon.</p>
+    <div class="ampel">
+      <div style="--c:#ebebf2"><code>Instanzen 2/5</code><p><b>Rein da.</b> Es sind noch Plätze frei.</p></div>
+      <div style="--c:#ffd64d"><code>4/5 · +1 in 23 min</code><p><b>Noch eine geht.</b> In 23 Minuten eine mehr.</p></div>
+      <div style="--c:#f24d42"><code>5/5 · frei in 12 min</code><p><b>Voll.</b> Zeit zum Reparieren.</p></div>
+    </div>
+    <ul class="liste">
+      <li><b>Schau vor dem Zurücksetzen drauf:</b> Jedes Zurücksetzen macht den nächsten Eintritt zu einer neuen Instanz.</li>
+      <li><b>Nach dem Tod wieder hineinlaufen</b> kostet nichts.</li>
+      <li><b>Alle deine Chars</b> teilen sich die fünf Plätze. Nova zählt sie zusammen.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="folie" id="f-instwo">
+  <div class="szene dunkel"><img src="bilder/auberdine-1/instanzen.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Instanz-Zähler · Hier findest du ihn</p>
+    <h2>Eine Zeile im Nova-Mate</h2>
+    <ol class="schritte">
+      <li><b>Geh in einen Dungeon.</b> Danach steht die Zeile „Instanzen“ von selbst in deinem Nova-Mate-Fenster. Ist eine Stunde lang nichts los, verschwindet sie wieder.</li>
+      <li><b>Maus auf die Zeile.</b> Dann siehst du jede Instanz mit ihrer eigenen Uhr. Oben steht, welche zuerst frei wird.</li>
+      <li><b>Lieber woanders?</b> Zahnrad am Nova-Mate → Module → „Instanzen“: im Fenster, als eigener Knopf zum Verschieben oder aus.</li>
+    </ol>
+    <p class="klein">Probier es rechts aus: Geh hinein, bis es voll ist, und lass die Zeit laufen.</p>
+    <div class="reihe" style="margin-top:.6rem"><button class="knopf" id="rein">Instanz betreten</button><button class="knopf" id="spulen">10 Minuten warten</button></div>
+  </div>
+  <div class="buehne"><div class="wo">
+    <div class="links">
+      <div class="nm" aria-label="Nova-Mate-Fenster">
+        <div class="nk"><strong>48<small>Stufe</small></strong><div>55,0 %<em>noch 52 min</em><small>noch 74.300 XP bis Stufe 49</small></div><span class="rad">⚙<i class="nr">3</i></span></div>
+        <div class="nb"><i></i></div>
+        <div class="nz"><span>Haltbarkeit</span><b>82 %</b></div>
+        <div class="nz"><span>Berufe</span><b>Bergbau 230 · Kräuterkunde 215</b></div>
+        <div class="nz hier" id="inst-zeile"></div>
+      </div>
+      <div class="zr-feld" aria-label="Zahnrad, Reiter Module"><small>Zahnrad → Module</small><div><span>Instanzen</span><b class="an">Fenster</b><b>Knopf</b><b>Aus</b></div><i class="nr">3</i></div>
+    </div>
+    <div class="mitte"><div class="inst" id="inst"></div><i class="nr">2</i></div>
+  </div></div>
+</section>
+
+<section class="folie" id="f-wut">
+  <div class="szene schatten"><img src="bilder/auberdine-1/wut.webp" alt="Ein brüllender Orc-Krieger, vor ihm eine Eisenfassung mit brodelnder roter Glasröhre, in der eine Klinge steckt"></div>
+  <div class="text">
+    <p class="marke">Wut-Balken für Krieger <span class="neu addon">Neues Addon</span></p>
+    <h2>Was kostet dich der Wechsel?</h2>
+    <p class="lock">Links von der Klinge bleibt dir die Wut beim Haltungswechsel. Rechts davon kocht sie über und ist weg.</p>
+    <ul class="liste">
+      <li><b>Überwältigen bereit:</b> Die Klinge leuchtet. Grün heißt wechseln, gelb heißt erst Wut ausgeben.</li>
+      <li><b>Vier Rahmen:</b> Schlicht, Ferdinand, Eisen und Blut. Auf Wunsch mit Ton.</li>
+    </ul>
+    <div class="wb" id="wb"><div class="innen"><div class="fuell"></div><div class="ueber"></div></div><div class="deko"></div><div class="zahl"></div><div class="klinge"></div><div class="linie"></div></div>
+    <div class="reihe"><button class="knopf" id="aus">Ziel weicht aus</button><button class="knopf" id="wechsel">Haltung wechseln</button><button class="knopf" id="ausgeben">Wut ausgeben</button><button class="knopf" id="rahmen">Rahmen</button></div>
+    <div class="wutsagt" id="wutsagt" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="folie" id="f-ring">
+  <div class="szene schatten"><img src="bilder/auberdine-1/buffring.webp" alt="Um eine Paladin-Frau kreist ein Ring aus leuchtenden Medaillons, zu ihren Füßen liegen Schwert, Wetzstein, Braten und Elixiere in einer Reihe"></div>
+  <div class="text">
+    <p class="marke">Buff-Ring <span class="neu">Aufgeräumt</span></p>
+    <h2>Oben Zauber, unten Vorrat</h2>
+    <p class="lock">Der Ring um dein Spielerbild hat jetzt eine klare Ordnung.</p>
+    <div class="ordnung">
+      <div><b>Im Ring</b><span>Was Spieler zaubern: Segen, Mal der Wildnis, Seelenstärke. Neu dabei: Dornen und beim Jäger der Aspekt.</span></div>
+      <div><b>Darunter</b><span>Was du selbst benutzt, immer in dieser Reihe: Waffenöl, Wetzstein oder Gift, dann Essen, Elixiere und der Rest.</span></div>
+    </div>
+    <ul class="liste">
+      <li><b>Waffenöl, Wetzstein und Gift</b> siehst du damit zum ersten Mal am Ring.</li>
+      <li><b>Noch ohne Ring?</b> Zahnrad → Plakette → Spieler.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="folie" id="f-fix">
+  <div class="szene dunkel"><img src="bilder/auberdine-1/unterwegs.webp" alt=""></div>
+  <div class="text breit">
+    <p class="marke">Holen</p>
+    <h2>Und so kommt es zu dir</h2>
+    <div class="karten">
+      <div class="karte"><h3><small>Erstens</small>In Discord holen</h3><p>Kanal <b>#nova-addons</b>, Knopf <b>Nova-Addons holen</b>. Oder <code>/addons</code> tippen.</p></div>
+      <div class="karte"><h3><small>Zweitens</small>WoW ganz neu starten</h3><p>Bank und Wut-Balken sind neue Addons, da reicht <code>/reload</code> nicht.</p></div>
+      <div class="karte"><h3><small>Drittens</small>Ab zum Bankier</h3><p>Die Nova-Bank geht von selbst auf. Danach klappt auch der Blick von unterwegs.</p></div>
+      <div class="karte"><h3><small>Gefällt nicht?</small>Blizzards Bank zurück</h3><p>Zahnrad → Extras → Bank, erster Schalter. Oder <code>/nova bank aus</code>.</p></div>
+      <div class="karte"><h3><small>Nachlesen</small>Im Nova-Handbuch</h3><p>Kapitel 23 (Bank), 24 (Wut-Balken), 5 (Buffs) und 4 (Bausteine, darin die Instanzen).</p></div>
+      <div class="karte"><h3><small>Es klemmt?</small>Ab in die Werkstatt</h3><p>Alles hier ist ganz frisch. Hakt etwas, sag es im Discord-Forum <b>nova-werkstatt</b>.</p></div>
+    </div>
+    <p class="recht"><b>© 2026 FLo-Shi. Alle Rechte vorbehalten.</b> Benutzen darfst du Nova gern und kostenlos. Willst du Teile daraus übernehmen, frag bitte vorher. Kopien lassen sich erkennen. Blizzards Symbole gehören Blizzard.</p>
+  </div>
+</section>
+
+<script src="bilder/auberdine-1/bank.js"></script>
+<script>
+const $ = id => document.getElementById(id), sichtbar = {}, PFAD = "bilder/auberdine-1/";
+function wahl(el, tu) { el.onclick = e => { const b = e.target.closest("button"); if (!b) return; [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); tu(b.dataset.v); }; }
+
+// ---------- Bankfenster ----------
+const ARTEN = [["kraut", "Kräuter"], ["handwerk", "Handwerk"], ["koch", "Angeln & Kochen"], ["verbrauch", "Essen & Verbrauch"], ["ruest", "Rüstung"], ["schmuck", "Hals, Ringe, Schmuck"], ["waffe", "Waffen"], ["rezept", "Rezepte & Bücher"], ["quest", "Quest"]];
+const GUETE = ["#737373", "#6b7080", "#1fcc1a", "#2673e6"], LOOKS = [["schlicht", "Schlicht", "#38476b"], ["tafel", "Händlertafel", "#754a26"], ["ferdinand", "Ferdinand", "#1f1f1f"]];
+const SORT = [["A–Z", (a, b) => a[3].localeCompare(b[3], "de")], ["Güte", (a, b) => b[5] - a[5] || a[3].localeCompare(b[3], "de")], ["Menge", (a, b) => b[2] - a[2] || a[3].localeCompare(b[3], "de")]];
+const FREI = SLOTS.filter(s => s.length < 2).length, bx = n => `--bx:${n % 10 / 9 * 100}%;--by:${Math.floor(n / 10) / (BOGEN_REIHEN - 1) * 100}%`;
+function platz(s, o, extra = "") {
+  if (s.length < 2) return `<div class="p ${extra}${o.such || o.hell != null ? " blass" : ""}"></div>`;
+  const blass = (o.such && !s[3].toLowerCase().includes(o.such)) || (o.hell && s[4] !== o.hell) || (o.fach != null && s[0] !== o.fach);
+  return `<div class="p voll ${extra}${blass ? " blass" : ""}" data-n="${s[3]}" style="${bx(s[1])};${o.look === "ferdinand" && s[5] < 2 ? "" : "--q:" + GUETE[s[5]]}">${s[2] > 1 ? `<span>${s[2]}</span>` : ""}</div>`;
+}
+function inhalt(o) {
+  if (o.ansicht === "art") return `<div class="arten">${ARTEN.map(([k, n]) => {
+    const l = SLOTS.filter(s => s[4] === k).sort(SORT[o.sort[k] || 0][1]); if (!l.length) return "";
+    return `<section><h3><button class="art${o.hell === k ? " an" : ""}" data-hell="${k}">${n} ${l.length}</button>${l.length > 1 ? `<button class="sort" data-sort="${k}" aria-label="${n} sortieren, jetzt ${SORT[o.sort[k] || 0][0]}">» ${SORT[o.sort[k] || 0][0]}</button>` : ""}</h3><div class="g" style="--n:${Math.min(o.sp, l.length)}">${l.map(s => platz(s, o)).join("")}</div></section>`; }).join("")}<section><h3>Frei</h3><div class="p frei">${FREI}</div></section></div>`;
+  const f = o.ansicht === "fach";
+  return (f ? `<div class="leiste">${ARTEN.map(([k, n]) => `<button class="art${o.hell === k ? " an" : ""}" data-hell="${k}">${n} ${SLOTS.filter(s => s[4] === k).length}</button>`).join("")}</div>` : "")
+    + `<div class="g" style="--n:${o.sp}">${SLOTS.map((s, i) => platz(s, o, f ? (i % o.sp && SLOTS[i - 1][0] !== s[0] ? "tl " : "") + (i >= o.sp && SLOTS[i - o.sp][0] !== s[0] ? "to" : "") : "")).join("")}</div>`;
+}
+// Holz und Eisen: Ecken, Kanten, Fläche wie im Addon
+function holz(f, w, h, s, art) {
+  const r = 62 * s, e = 144 * s, k = 72 * s, u = 38 * s, px = v => v + "px", u_ = n => `url(${PFAD}tafel_${n}.webp)`, el = c => { const i = document.createElement("i"); Object.assign(i.style, c); f.append(i); };
+  el({ inset: px(-8 * s), backgroundImage: u_("holz"), backgroundSize: "256px 256px" });
+  const nx = Math.max(1, Math.floor((w - 2 * u) / (270 * s) + .5)), ny = Math.max(1, Math.floor((h - 2 * u) / (270 * s) + .5));
+  for (const q of ["links", "rechts"]) el({ top: px(u), height: px(h - 2 * u), width: px(k), [q === "links" ? "left" : "right"]: px(-r), backgroundImage: u_(art + q), backgroundSize: px(k) + " " + px((h - 2 * u) / ny) });
+  for (const q of ["oben", "unten"]) el({ left: px(u), width: px(w - 2 * u), height: px(k), [q === "oben" ? "top" : "bottom"]: px(-r), backgroundImage: u_(art + q), backgroundSize: px((w - 2 * u) / nx) + " " + px(k) });
+  for (let n = 0; n < 4; n++) { const x = n % 2, y = n >> 1; el({ width: px(e), height: px(e), [x ? "right" : "left"]: px(-r), [y ? "bottom" : "top"]: px(-r), backgroundImage: u_(art + "ecken"), backgroundSize: px(2 * e) + " " + px(2 * e), backgroundPosition: px(-x * e) + " " + px(-y * e) }); }
+}
+function bank(el, vor) {
+  const o = { look: "schlicht", ansicht: "art", sp: 14, s: 1, klar: 0, sort: {}, hell: null, such: "", fach: null, ...vor };
+  const halter = document.createElement("div"); el.prepend(halter);
+  o.malen = () => {
+    const fokus = halter.contains(document.activeElement) && document.activeElement.classList.contains("such") ? document.activeElement.selectionStart : null;
+    halter.className = "bank " + o.look; halter.style.cssText = `--sp:${o.sp};--s:${o.s};--klar:${1 - o.klar}` + (o.look === "tafel" ? ";--luft:20px" : "");
+    halter.innerHTML = `<div class="k"><div class="grund"></div><div class="kopf"><div class="titel">Bank<small>${FREI} von ${SLOTS.length} frei</small></div>${LOOKS.map((l, j) => `<button class="lk${l[0] === o.look ? " an" : ""}" aria-label="Aussehen ${l[1]}" title="${l[1]}" data-look="${l[0]}" style="right:${14 + (2 - j) * 22}px;background:${l[2]}"></button>`).join("")}<div class="linie"></div><div class="tabs">${[["normal", "Normal"], ["fach", "Nach Fach"], ["art", "Nach Art"]].map(a => `<button data-ansicht="${a[0]}" aria-pressed="${a[0] === o.ansicht}">${a[1]}</button>`).join("")}</div><input class="such" placeholder="Suchen …" aria-label="In der Bank suchen" value="${o.such.replace(/"/g, "&quot;")}"></div><div class="inh">${inhalt(o)}</div></div>
+      <div class="k feld"><div class="grund"></div><div class="w">Taschen der Bank</div><div class="ta">${TASCHEN.map((t, i) => `<div class="p voll" data-fach="${i + 2}" style="${bx(t)}"></div>`).join("")}</div></div>`;
+    if (o.look === "tafel") halter.querySelectorAll(".k").forEach((k, i) => holz(k.firstChild, k.offsetWidth, k.offsetHeight, i ? .14 : .24, i ? "schmal_" : "klein_"));
+    if (fokus != null) { const f = halter.querySelector(".such"); f.focus(); f.setSelectionRange(fokus, fokus); }
+    o.danach?.(o);
+  };
+  halter.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+    if (d.look) o.look = d.look; else if (d.ansicht) { o.ansicht = d.ansicht; o.hell = null; } else if (d.hell) o.hell = o.hell === d.hell ? null : d.hell; else if (d.sort) o.sort[d.sort] = ((o.sort[d.sort] || 0) + 1) % SORT.length; else return; o.malen(); });
+  halter.addEventListener("input", e => { if (e.target.matches(".such")) { o.such = e.target.value.trim().toLowerCase() === "" ? "" : e.target.value.toLowerCase(); o.malen(); } });
+  const blass = t => [...halter.querySelectorAll(".inh .p")].forEach(p => p.classList.toggle("blass", t != null && !(p.dataset.n && SLOTS.some(s => s[0] === t && s[3] === p.dataset.n))));
+  halter.addEventListener("mouseover", e => { const t = e.target.closest("[data-fach]"), n = e.target.closest("[data-n]"); if (t) blass(+t.dataset.fach); if (n) o.sagen?.(n.dataset.n); });
+  halter.addEventListener("mouseout", e => { if (e.target.closest("[data-fach]")) o.malen(); });
+  o.malen(); return o;
+}
+const HANDY = matchMedia("(max-width: 900px)").matches;
+const passt = (el, breit, hoch) => Math.max(.4, Math.min(2.5, el.clientWidth / breit, hoch ? el.clientHeight / hoch : 9));
+const probe = bank($("bank-probe"), { sp: HANDY ? 10 : 14, sagen: n => $("zeigt").textContent = n });
+probe.danach = o => { if (o.such) $("zeigt").textContent = (n => n ? `${n} Treffer bleiben hell` : "Davon liegt nichts in der Bank")(SLOTS.filter(s => s[3]?.toLowerCase().includes(o.such)).length).replace("1 Treffer bleiben", "1 Treffer bleibt"); };
+$("vorschlag").onclick = e => { const b = e.target.closest("button"); if (!b) return; probe.such = b.dataset.v; probe.hell = null; $("zeigt").textContent = ""; probe.malen(); };
+const form = bank($("bank-form"), { look: "tafel", sp: HANDY ? 10 : 16 });
+const griff = document.createElement("button"); griff.className = "griff"; griff.setAttribute("aria-label", "Größe ziehen"); griff.style.setProperty("--a", "#ffe19a"); $("bank-form").append(griff);
+function formen() { $("r-sp").value = form.sp; $("r-gr").value = Math.round(form.s / grund * 100); $("r-kl").value = form.klar * 100; $("o-sp").textContent = form.sp; $("o-gr").textContent = Math.round(form.s / grund * 100) + " %"; $("o-kl").textContent = Math.round(form.klar * 100) + " %"; [...$("form-look").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === form.look)); }
+let grund = 1;
+function einpassen() {
+  const b = $("f-probe").querySelector(".buehne"), breite = o => o.sp * 40 + 60;
+  probe.s = HANDY ? (innerWidth - 36) / breite(probe) : Math.min(passt(b, breite(probe)), innerHeight * .84 / 640); probe.malen();
+  grund = HANDY ? (innerWidth - 36) / (10 * 40 + 60) : Math.min(passt($("wiese"), 16 * 40 + 70), innerHeight * .78 / 640); form.s = grund; form.malen();
+}
+form.danach = formen; einpassen(); addEventListener("resize", () => { if (!HANDY) einpassen(); });
+$("r-sp").oninput = e => { form.sp = +e.target.value; form.malen(); }; $("r-gr").oninput = e => { form.s = e.target.value / 100 * grund; form.malen(); }; $("r-kl").oninput = e => { form.klar = e.target.value / 100; form.malen(); };
+$("form-look").onclick = e => { const b = e.target.closest("button"); if (b) { form.look = b.dataset.v; form.malen(); } };
+griff.onpointerdown = e => { const s0 = form.s, r = $("bank-form").getBoundingClientRect(), mx = r.left + r.width / 2, d0 = e.clientX - mx; griff.setPointerCapture(e.pointerId);
+  griff.onpointermove = m => { form.s = Math.max(.4 * grund, Math.min(2.5 * grund, s0 * (m.clientX - mx) / d0)); form.malen(); }; };
+griff.onpointerup = griff.onpointercancel = () => griff.onpointermove = null;
+
+// ---------- Auffüllen ----------
+const such = (n, menge) => { const s = SLOTS.find(s => s[3] === n); return [s[1], menge, n, s[5]]; };
+const TASCHE = [such("Traumblatt", 8), such("Grimloks Attacke", 1), such("Königsblut", 11), such("Eisenerz", 14), such("Feuermoosstiefel", 1), such("Geisterpilz", 5), such("Öliges Schwarzmaul", 4), such("Studentenfutter", 5), such("Sonnengras", 9)];
+const AUSRUESTUNG = new Set(["Grimloks Attacke", "Feuermoosstiefel"]), behalten = new Set(["Studentenfutter"]); let waehlt = false;
+function merken() { [...$("tasche").children].forEach(d => { const j = behalten.has(d.dataset.n); d.classList.toggle("gemerkt", j); d.setAttribute("aria-pressed", j); }); $("tasche").classList.toggle("waehlt", waehlt); $("muenze").setAttribute("aria-pressed", waehlt); }
+$("muenze").onclick = () => { if ($("fuellen").disabled) packen(); waehlt = !waehlt; merken(); $("gefuellt").textContent = waehlt ? "Klick an, was du behalten willst. Dann noch einmal auf die Münze." : `Gemerkt: ${behalten.size} ${behalten.size === 1 ? "Teil" : "Teile"}. Jetzt auffüllen!`; };
+$("tasche").onclick = e => { const d = e.target.closest(".ding"); if (!d || $("fuellen").disabled) return; if (!waehlt) return $("gefuellt").textContent = "Erst die Goldmünze anklicken, dann die Teile."; const n = d.dataset.n; behalten.has(n) ? behalten.delete(n) : behalten.add(n); merken(); };
+function packen() { $("tasche").innerHTML = TASCHE.map(([i, m, n, g]) => `<button class="ding" title="${n}" data-n="${n}" style="${bx(i)};--q:${GUETE[g]}">${m > 1 ? `<span>${m}</span>` : ""}</button>`).join(""); merken(); $("gefuellt").textContent = ""; $("fuellen").disabled = false; }
+$("fuellen").onclick = () => { $("fuellen").disabled = true; waehlt = false; merken(); let n = 0; [...$("tasche").children].forEach(d => { if (AUSRUESTUNG.has(d.dataset.n) || behalten.has(d.dataset.n)) d.classList.add("bleibt"); else { d.style.transitionDelay = n++ * .09 + "s"; d.classList.add("weg"); } }); $("gefuellt").textContent = `Auffüllen: ${n} Stapel eingelagert.`; setTimeout(() => $("gefuellt").textContent += behalten.size ? ` Ausrüstung und ${behalten.size === 1 ? "dein gemerktes Teil bleiben" : "deine gemerkten Teile bleiben"} bei dir.` : " Deine Ausrüstung bleibt bei dir.", 1200); };
+$("nochmal").onclick = packen; packen();
+
+// ---------- Instanzen ----------
+const ROT = [237, 110, 97], ORANGE = [242, 158, 92], GELB = [240, 207, 115], GRUEN = [125, 212, 148], MAX = 5;
+const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join()})`;
+const farbe = r => { const x = r / 3600; return x > .66 ? mix(ORANGE, ROT, (x - .66) / .34) : x > .33 ? mix(GELB, ORANGE, (x - .33) / .33) : mix(GRUEN, GELB, x / .33); };
+const uhr = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const DUNGEONS = ["Maraudon", "Uldaman", "Zulfarak", "Blackrocktiefen", "Gnomeregan"]; let di = 0, jetzt = 20 * 3600 + 24 * 60, heute = 7;
+let laeufe = [["Maraudon", 420], ["Maraudon", 1330], ["Uldaman", 2350], ["Zulfarak", 3290]];
+const hm = s => `${String(Math.floor(s / 3600) % 24).padStart(2, "0")}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}`, ring = (x, cls = "") => `<circle class="${cls}" cx="12" cy="12" r="10.4" pathLength="100" stroke-dasharray="${x} 100"/>`;
+function instMalen() {
+  laeufe = laeufe.filter(l => l[1] > 0).sort((a, b) => a[1] - b[1]); const n = laeufe.length, c = mix(...(n >= MAX ? [ROT, ROT] : n >= MAX - 1 ? [GELB, GELB] : [GRUEN, GRUEN]), 0), frei = MAX - n;
+  $("inst").innerHTML = `<header><b>Instanzen</b>${n >= MAX ? `Voll · nächster Platz in <span style="color:${c}">${uhr(laeufe[0][1])}</span>` : n ? `${frei} von ${MAX} frei · nächster in ${uhr(laeufe[0][1])}` : "Alle Plätze frei"}<strong style="color:${c}">${n}<i>/${MAX}</i></strong></header>`
+    + `<div class="st">${Array.from({ length: MAX }, (_, i) => `<i style="--c:${i < n ? farbe(laeufe[i][1]) : mix(GRUEN, GRUEN, 0)};opacity:${i < n ? .95 : .2}"></i>`).join("")}</div>`
+    + laeufe.map(([d, r], i) => `<div class="ik" style="--c:${farbe(r)}"><svg viewBox="0 0 24 24">${ring(100, "bahn")}${ring(r / 36)}</svg><div class="nr9">${i + 1}</div><div class="n">${d}</div><div class="w"><span style="color:#c69b6d">Grimbart</span> · rein ${hm(jetzt + r - 3600)}</div><div class="r">${uhr(r)}</div><div class="f">frei um ${hm(jetzt + r)}</div><div class="b"><i style="width:${r / 36}%"></i></div></div>`).join("")
+    + (frei ? `<div class="ik leer" style="--c:${mix(GRUEN, GRUEN, 0)}"><svg viewBox="0 0 24 24">${ring(100, "bahn")}</svg><div class="n">${frei === 1 ? "1 Platz frei" : frei + " Plätze frei"}</div></div>` : "") + `<footer>Letzte 24 h: ${heute} Eintritte · jeder Reset zählt neu</footer>`;
+  const min = n ? Math.ceil(laeufe[0][1] / 60) + " min" : "";
+  $("inst-zeile").innerHTML = `<span>Instanzen</span><b style="color:${n >= MAX ? "#f24d42" : n >= MAX - 1 ? "#ffd64d" : "#ebebf2"}">${n}/${MAX}${n >= MAX ? " · frei in " + min : n >= MAX - 1 ? " · +1 in " + min : ""}</b><i class="nr">1</i>`;
+  $("inst-zeile").classList.toggle("weg", !n);
+  $("rein").disabled = n >= MAX;
+}
+$("rein").onclick = () => { if (laeufe.length < MAX) laeufe.push([DUNGEONS[di++ % DUNGEONS.length], 3600]), heute++; instMalen(); };
+$("spulen").onclick = () => { laeufe.forEach(l => l[1] -= 600); jetzt += 600; instMalen(); };
+instMalen(); setInterval(() => { if (sichtbar["f-instwo"]) { laeufe.forEach(l => l[1]--); jetzt++; instMalen(); } }, 1000);
+
+// ---------- Wut-Balken ----------
+const wut = { w: 46, proc: 0, letzte: performance.now() }, T = 25, wb = $("wb");
+const sag = t => $("wutsagt").textContent = t;
+function wutMalen() {
+  const w = wut.w, gruen = w <= T; wb.querySelector(".fuell").style.width = Math.min(w, T) + "%"; wb.querySelector(".ueber").style.width = Math.max(0, w - T) + "%"; wb.querySelector(".zahl").textContent = Math.round(w);
+  wb.classList.toggle("proc", wut.proc > 0); wb.style.setProperty("--sf", gruen ? "#3fd46a" : "#ffcf40"); wb.querySelector(".linie").style.width = 84.96 * wut.proc / 5 + "%";
+}
+$("aus").onclick = () => { wut.proc = 5; sag(wut.w > T ? "Überwältigen bereit, aber gelb: erst Wut ausgeben" : "Überwältigen bereit, grün: jetzt wechseln"); wutMalen(); };
+$("wechsel").onclick = () => { const v = Math.max(0, Math.round(wut.w - T)); wut.w = Math.min(wut.w, T); sag(v ? `Gewechselt: ${v} Wut verloren` : "Gewechselt: nichts verloren"); wutMalen(); };
+$("ausgeben").onclick = () => { wut.w = Math.max(0, wut.w - 20); sag(wut.proc > 0 && wut.w <= T ? "Jetzt grün: wechseln" : "20 Wut ausgegeben"); wutMalen(); };
+$("rahmen").onclick = () => wb.classList.toggle("blut");
+wutMalen(); setInterval(() => { const j = performance.now(), dt = (j - wut.letzte) / 1000; wut.letzte = j; if (!sichtbar["f-wut"]) return; const vorher = wut.proc; wut.proc = Math.max(0, wut.proc - dt); if (vorher && !wut.proc) sag("Vorbei – beim nächsten Ausweichen wieder"); if (wut.w < 82) wut.w += dt * 2.2; wutMalen(); }, 60);
+
+// ---------- Blättern ----------
+const folien = [...document.querySelectorAll(".folie")];
+folien.forEach((f, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Folie ${i + 1}: ${f.querySelector("h1,h2").textContent}`); b.onclick = () => f.scrollIntoView(); $("nav").append(b); });
+const beob = new IntersectionObserver(es => es.forEach(e => sichtbar[e.target.id] = e.isIntersecting), { threshold: .2 });
+folien.forEach(f => beob.observe(f));
+const aktuell = () => folien.reduce((a, f, i) => Math.abs(f.getBoundingClientRect().top) < Math.abs(folien[a].getBoundingClientRect().top) ? i : a, 0);
+const punkte = () => { const a = aktuell(); [...$("nav").children].forEach((b, i) => b.classList.toggle("an", i === a)); };
+addEventListener("scroll", punkte, { passive: true }); punkte();
+addEventListener("keydown", e => {
+  if (e.target.closest?.("input") || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || (e.key === " " && e.target.closest?.("button, a, [role=button]"))) return;
+  const d = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key) ? -1 : 0;
+  if (!d) return;
+  e.preventDefault(); folien[Math.max(0, Math.min(folien.length - 1, aktuell() + d))].scrollIntoView();
+});
+</script>
+</body>
+</html>
