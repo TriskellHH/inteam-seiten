@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova-Greifenpost Brachland #1: Alles zu seiner Zeit. Die Werkuhr behält die langen Timer deiner Berufe im Blick, auch für deine Twinks. Dazu Set-Boni in der WechselWäsche, Namensplaketten für zwei Tanks und ein leichteres Paket.">
+<title>Brachland #1 – Alles zu seiner Zeit · Nova-Greifenpost</title>
+<style>
+@font-face { font-family: "PT Sans Narrow"; src: url(bilder/ungoro-1/PTSansNarrow.ttf); }
+:root {
+  color-scheme: dark;
+  --kopf: "Friz Quadrata", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --schrift: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #100c08; --panel: #1a140e; --linie: #4a3a26; --tinte: #f5efe2; --leise: #d2c8b6;
+  --gold: #e9b94f; --gold-hell: #ffe19a; --gruen: #6fe07f; --rot: #ff4a3a; --blau: #80b8ff;
+  --kontur: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000, 0 2px 4px #000;
+}
+html { font-size: clamp(16px, min(1.3vw, 2.32vh), 60px); scroll-snap-type: y mandatory; scroll-behavior: smooth; background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tinte); font: 1rem/1.5 var(--schrift); }
+.folie { height: 100svh; min-height: 34rem; scroll-snap-align: start; position: relative; overflow: hidden; display: flex; align-items: center; gap: 2.5rem; padding: 1.6rem 3rem; }
+.text { position: relative; z-index: 3; width: 27rem; flex: none; }
+.marke { font-weight: 600; color: var(--gold); margin: 0 0 .6rem; }
+.neu { margin-left: .5rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .8rem; background: var(--gold); color: #1c1302; }
+.neu.addon { background: #6fe07f; color: #08200f; }
+h1.wort { font: 400 4rem/1.02 var(--kopf); margin: 0 0 1rem; color: var(--gold-hell); text-shadow: 0 .1rem 1.6rem #000; text-wrap: balance; }
+h2 { font: 400 3.1rem/1.08 var(--kopf); margin: 0 0 1.1rem; text-wrap: balance; text-shadow: 0 .1rem 1.4rem #000c; }
+h3 { font: 400 1.35rem/1.25 var(--kopf); color: var(--gold-hell); margin: 0 0 .35rem; }
+p { margin: 0 0 .9rem; color: var(--leise); }
+b { color: var(--tinte); font-weight: 600; }
+.lock { font-size: 1.45rem; line-height: 1.4; color: #f0eadc; }
+ul.liste { margin: 0 0 1rem; padding: 0; list-style: none; }
+ul.liste li { margin: 0 0 .6rem; padding-left: 1.6rem; position: relative; color: var(--leise); }
+ul.liste li::before { content: ""; position: absolute; left: 0; top: .12em; width: 1.15rem; height: 1.15rem; background: url(bilder/ungoro-1/stein_gold.png) center/contain no-repeat; }
+.klein { font-size: .9rem; color: #b3a892; }
+code, kbd { font: .88em/1.3 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; background: #221a10; border: 1px solid var(--linie); border-radius: .3rem; padding: .05rem .4rem; color: #f5ecd8; white-space: nowrap; }
+.prototyp { display: inline-block; margin-top: .4rem; padding: .45rem .8rem; border: 1px solid #5f5426; border-radius: .35rem; background: #17170bcc; color: #ecd796; font-size: .92rem; }
+.reihe { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+.reihe button, .knopf { font: .94rem var(--schrift); color: #f3eedb; text-shadow: 0 1px 2px #000; background: none; border: 0 solid transparent; border-image: url(bilder/ungoro-1/knopf.webp) 34 62 fill / .42rem .85rem; padding: .55rem 1.1rem; cursor: pointer; }
+.reihe button:hover, .knopf:hover { filter: brightness(1.35); }
+.reihe button[aria-pressed=true] { color: var(--gold-hell); background: radial-gradient(closest-side, #ffbe3d66, transparent); filter: brightness(1.45) saturate(1.3) drop-shadow(0 0 .35rem #ffbe3d99); }
+:focus-visible { outline: 2px solid var(--gold-hell); outline-offset: 2px; }
+
+.szene { position: absolute; inset: 0; overflow: hidden; }
+.szene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.schatten::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #100c08f5, #100c08d9 30%, #100c0840 55%, transparent 75%); }
+.schatten img { object-position: right center; }
+.dunkel::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #100c08d4; }
+@media (min-width: 901px) and (max-aspect-ratio: 16/10) { .schatten img { position: absolute; right: 0; bottom: 0; height: min(100%, 62.5vw); -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); } }
+#f-titel .schatten::after { background: linear-gradient(90deg, #100c08f0, #100c08b8 24%, #100c0833 42%, transparent 55%); }
+#f-titel .lock, #f-titel .marke { text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.buehne { position: relative; z-index: 3; flex: 1; display: grid; place-items: center; min-width: 0; }
+.kasten { background: #0d0a07d6; border-radius: .6rem; padding: 1.3rem 1.5rem; box-shadow: 0 10px 40px #000a; }
+
+/* ---------- Titel ---------- */
+.spruenge { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin: 1.2rem 0 1.3rem; }
+.spruenge a { color: #fff; text-decoration: none; font: 1.12rem var(--kopf); padding: .2rem 0; border-bottom: 1px solid transparent; text-shadow: 0 1px 4px #000; }
+.spruenge a:hover { border-color: var(--gold); }
+.weiter { position: absolute; z-index: 3; bottom: 1.2rem; left: 3rem; color: #b3a892; font-size: .9rem; }
+
+/* ---------- Brachland #1 ---------- */
+#f-werkprobe .text, #f-setprobe .text, #f-tankprobe .text { width: 24rem; }
+.ampel { display: grid; gap: .45rem; margin: 1rem 0; } .ampel div { display: grid; grid-template-columns: 11rem 1fr; gap: .8rem; align-items: baseline; }
+.ampel code { color: var(--c); justify-self: start; } .ampel p { margin: 0; }
+.schritte { list-style: none; counter-reset: s; margin: 1rem 0; padding: 0; display: grid; gap: .8rem; } .schritte li { counter-increment: s; position: relative; padding-left: 2.6rem; color: var(--leise); }
+.schritte li::before { content: counter(s); position: absolute; left: 0; top: -.1rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #1c1302; font-weight: 700; font-size: .9rem; }
+.regel { display: grid; grid-template-columns: 4.5rem 1fr; gap: .6rem; align-items: center; margin: .9rem 0 0; } .regel input { accent-color: var(--gold); width: 100%; } .regel output { grid-column: 2; font: 1rem var(--kopf); color: var(--gold-hell); }
+
+/* Werkuhr: Nova-Mate-Zeilen, Ringe, Tafel */
+.werk { display: grid; grid-template-columns: auto auto; gap: 2.4rem 3rem; align-items: start; justify-content: center; }
+.nm { width: 20rem; background: linear-gradient(#0e1118f5, #0a0c11f5); border: 1px solid #ffffff22; padding: .8rem 1rem .6rem; box-shadow: 0 12px 40px #000c; font-size: .95rem; }
+.nm .k { display: flex; justify-content: space-between; align-items: baseline; font: 400 1.15rem var(--kopf); color: #d6c08a; padding-bottom: .45rem; border-bottom: 1px solid #ffffff18; margin-bottom: .35rem; } .nm .k small { font: .8rem var(--schrift); color: #99a6bf; }
+.nz { display: flex; justify-content: space-between; gap: 1rem; padding: .26rem 0; color: #99a6bf; } .nz b { color: #ebebf2; font-weight: 500; font-variant-numeric: tabular-nums; } .nz.bereit b { color: #ffd100; }
+.nz.wu span::before { content: ""; display: inline-block; width: 1rem; height: 1rem; margin-right: .45rem; vertical-align: -.18rem; background: var(--i) center/cover; border-radius: .15rem; }
+.ringe { display: flex; gap: 1.6rem; } .ring { width: 5.2rem; text-align: center; position: relative; }
+.ring .r { position: relative; width: 5.2rem; height: 5.2rem; } .ring svg { position: absolute; inset: 0; rotate: -90deg; }
+.ring svg circle { fill: none; stroke-width: 4.5; } .ring .bahn { stroke: #ffffff1f; } .ring .voll { stroke: #8fb4ff; stroke-linecap: round; transition: stroke-dasharray .3s; }
+.ring .bild { position: absolute; inset: .62rem; border-radius: 50%; background: var(--i) center/cover; filter: grayscale(.85) brightness(.6); border: 2px solid #0a0c11; transition: filter .3s; }
+.ring .l { margin-top: .45rem; font-size: .85rem; color: #c9d1e4; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px #000; white-space: nowrap; }
+.ring.fertig .voll { stroke: #ffd100; } .ring.fertig .bild { filter: none; } .ring.fertig .r { border-radius: 50%; animation: glimm 1.8s ease-in-out infinite; } .ring.fertig .l { color: #ffd100; }
+@keyframes glimm { 50% { box-shadow: 0 0 1.4rem .35rem #ffd10080; } }
+.tafel-platz { grid-column: 1 / -1; min-height: 7.4rem; display: grid; place-items: center; }
+.platte { display: flex; align-items: center; height: 6.4rem; padding: 0 3.2rem 0 6.8rem; position: relative; cursor: pointer; border: 0; font: inherit; text-align: left;
+  background: linear-gradient(90deg, #2a1c06f2, #4a3410f2 40%, #2a1c06e6); box-shadow: 0 0 0 1px #c79a3c, 0 0 0 4px #1a1206, 0 0 0 5px #7d5f22, 0 14px 40px #000c; border-radius: .3rem; transition: opacity .3s, transform .3s; }
+.platte .bild { position: absolute; left: 1rem; top: .9rem; width: 4.6rem; height: 4.6rem; background: var(--i) center/cover; border-radius: .25rem; box-shadow: 0 0 0 2px #c79a3c, 0 0 1.2rem #ffd10066; }
+.platte small { display: block; font: .85rem var(--kopf); letter-spacing: .06em; color: #d5b561; } .platte strong { display: block; font: 400 1.6rem/1.2 var(--kopf); color: #ffd100; } .platte em { font-style: normal; font-size: .85rem; color: #e6dcc4; }
+.platte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, #ffe28280 50%, transparent 60%) 130% 0 / 260% 100%; pointer-events: none; animation: schein 1.3s .15s ease-out; }
+@keyframes schein { to { background-position: -40% 0; } }
+.platte.weg { opacity: 0; transform: scale(.86); pointer-events: none; } .platte .zu { position: absolute; right: .8rem; top: .45rem; font-size: .72rem; color: #b8a77e; }
+.sagt { min-height: 1.6em; margin-top: .6rem; font: 1.02rem var(--kopf); color: #fff; text-shadow: var(--kontur); }
+
+/* Geteilter Timer */
+.teilt { display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem; margin: 1rem 0; padding: .9rem 1.1rem; background: #0d0a07c9; border-left: 3px solid var(--gold); }
+.teilt span { color: var(--gold-hell); } .teilt em { font-style: normal; color: var(--leise); }
+
+/* WechselWäsche-Vergleich */
+.puppe { display: flex; gap: .45rem; margin: .4rem 0 1rem; } .puppe i { width: 3rem; height: 3rem; border: 1px solid #262b38; background: #0b0d12; position: relative; display: grid; place-items: center; font: normal .62rem var(--schrift); color: #99a6bf; text-align: center; line-height: 1.1; }
+.puppe i.set { border-color: #a335ee; box-shadow: inset 0 0 .8rem #a335ee55; color: #e2c9ff; } .puppe i.neu-teil { border-color: #ffd100; box-shadow: 0 0 .8rem #ffd10088; color: #ffe9a0; }
+.vgl { width: 23rem; background: #0d0f14f7; border: 1px solid #454f6b; padding: .9rem 1.1rem .8rem; box-shadow: 0 14px 40px #000c; font-size: .92rem; }
+.vgl h4 { margin: 0 0 .1rem; font: 400 1.15rem var(--kopf); color: #a335ee; } .vgl .wer { color: #99a6bf; font-size: .82rem; margin-bottom: .55rem; }
+.vgl .z { display: flex; justify-content: space-between; gap: 1rem; padding: .12rem 0; color: #c9d1e4; } .vgl .z b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.vgl .plus { color: #3fd46a; } .vgl .minus { color: #ff5a4a; } .vgl .bonus { margin-top: .35rem; padding: .35rem .5rem; background: #ffffff0a; border-left: 2px solid #a335ee; }
+.vgl .urteil { margin-top: .7rem; padding-top: .55rem; border-top: 1px solid #ffffff1c; display: flex; justify-content: space-between; align-items: baseline; font: 1.15rem var(--kopf); }
+.vgl .alt { margin-top: .5rem; font-size: .8rem; color: #8590a8; } .vgl .alt s { color: #b3a892; }
+
+/* Namensplakette mit Schraffur */
+.platz-plakette { display: grid; gap: 2.2rem; justify-items: center; }
+.plakette { width: 20rem; position: relative; padding-top: 1.7rem; }
+.plakette .name { position: absolute; left: 0; right: 0; top: 0; text-align: center; font: 600 1.05rem var(--schrift); color: #fff; text-shadow: var(--kontur); }
+.plakette .stufe { position: absolute; left: -2.2rem; top: 1.45rem; width: 1.6rem; height: 1.6rem; rotate: 45deg; background: #1a0d0d; border: 1px solid #ff4a3a; } .plakette .stufe span { display: grid; place-items: center; height: 100%; rotate: -45deg; font: 700 .72rem var(--schrift); color: #ff4a3a; }
+.plakette .balken { height: 1.35rem; background: #0b0606; border: 1px solid #000; box-shadow: 0 0 0 1px #ffffff2a; position: relative; overflow: hidden; }
+.plakette .leben { position: absolute; inset: 0 26% 0 0; background: linear-gradient(#e2584a, #a3231a); transition: background .3s; }
+.plakette.tank2 .leben, .plakette.sicher .leben { background: linear-gradient(#5cb86a, #3e7d48); } /* Plates.lua FARBE sicher/tank2 */
+.plakette.warn .leben { background: linear-gradient(#e0b23a, #98781f); }
+.plakette .schraffur { position: absolute; inset: 0 26% 0 0; background: url(bilder/brachland-1/schraffur.png) 0 0 / 3.6rem 3.6rem; opacity: 0; transition: opacity .3s; }
+.plakette.tank2 .schraffur { opacity: 1; }
+.plakette .lp { position: absolute; inset: 0; display: grid; place-items: center; font: 700 .85rem var(--schrift); color: #fff; text-shadow: var(--kontur); }
+.plakette .aggro { height: .5rem; margin-top: .3rem; background: #0b0606; border: 1px solid #000; position: relative; } .plakette .aggro i { position: absolute; top: 0; bottom: 0; left: 50%; background: var(--a); transition: all .3s; }
+.plakette .wer { margin-top: .3rem; text-align: center; font-size: .85rem; color: #e6e0d0; text-shadow: var(--kontur); }
+.plakette-sagt { width: 22rem; text-align: center; font: 1.1rem var(--kopf); color: #fff; text-shadow: var(--kontur); min-height: 3.2em; }
+
+/* Leichter */
+.waage { width: 26rem; display: grid; gap: 1rem; } .waage div { display: grid; grid-template-columns: 7rem 1fr; gap: .9rem; align-items: center; }
+.waage span { font: 1.05rem var(--kopf); color: var(--gold-hell); } .waage i { display: block; height: 2rem; background: linear-gradient(90deg, #6b4a1e, #c79a3c); border-radius: .2rem; position: relative; transition: width 1.4s cubic-bezier(.2, .8, .2, 1); }
+.waage i b { position: absolute; right: .6rem; top: 50%; translate: 0 -50%; font: 700 .95rem var(--schrift); color: #1c1302; } .waage .neu-b i { background: linear-gradient(90deg, #2d6a38, #6fe07f); }
+
+@media (max-width: 900px) {
+  .werk { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.6rem; } .ringe { gap: 1rem; } .platte { padding-right: 1.2rem; }
+  .vgl, .plakette, .waage, .plakette-sagt { width: 100%; max-width: 22rem; } .ampel div { grid-template-columns: 1fr; gap: .1rem; }
+  #f-werkprobe, #f-setprobe, #f-tankprobe, #f-fix { padding-top: 2rem; }
+}
+
+/* ---------- Fixes ---------- */
+.karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.9rem; margin: 1.6rem .75rem .75rem; } .breit { width: 100%; max-width: 64rem; }
+.karte { position: relative; background: #140f09e6; padding: 1.15rem 1.4rem; } .karte p { margin: 0; }
+.karte::before { content: ""; position: absolute; inset: -.75rem; border: 0 solid transparent; border-image: url(bilder/ungoro-1/rahmen.webp) 150 / 2.5rem; pointer-events: none; }
+.karte h3 small { display: block; font: .75rem var(--schrift); color: #b3a892; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2rem; }
+#f-fix .karten { gap: 1.5rem; margin-top: 1rem; } #f-fix .karte p { font-size: .92rem; } #f-fix h2 { margin-bottom: .4rem; font-size: 2.5rem; } #f-fix .karte { padding: .9rem 1.2rem; } #f-fix { padding-top: 1rem; padding-bottom: 1rem; }
+.recht { margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #5f5426; font-size: .95rem; }
+
+.nav { position: fixed; right: 1rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .6rem; z-index: 10; }
+.nav button { width: .8rem; height: .8rem; rotate: 45deg; border: 1px solid var(--gold-hell); background: #100c0899; padding: 0; cursor: pointer; } .nav button.an { background: var(--gold); }
+
+@media (max-width: 900px) {
+  html { scroll-snap-type: none; }
+  .folie { height: auto; min-height: 0; display: block; padding: 0 1.1rem 2.6rem; }
+  .text, .breit { width: auto !important; } h2 { font-size: 2.1rem; } h1.wort { font-size: 2.8rem; } .nav, .weiter { display: none; }
+  .szene { position: relative; inset: auto; margin: 0 -1.1rem 1rem; height: 94vw; } .szene img { object-position: right center; }
+  .schatten::after { background: linear-gradient(transparent 60%, #100c08) !important; }
+  .dunkel { position: absolute !important; inset: 0 !important; height: auto !important; margin: 0 !important; }
+  #f-probe, #f-form, #f-instwo, #f-fix { padding-top: 2rem; }
+  .buehne { margin: 1.4rem -1.1rem 0; padding: 0 1.1rem; overflow-x: auto; } .wiese { height: auto; } .bank.tafel { padding: 0 8px; } .karten { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .griff { display: none; } .wo { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1rem .6rem; } .wo .mitte::before { display: none; } .ampel div { grid-template-columns: 1fr; gap: .1rem; } .nz b { white-space: normal; text-align: right; } .rad .nr { right: -.6rem; top: -1.9rem; } .inst { margin: 0 auto; zoom: 1.2; } .ding.weg { transform: translate(8rem, -9rem) rotate(50deg) scale(.35); }
+}
+@media (max-height: 560px) { html { scroll-snap-type: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Folien"></nav>
+
+<section class="folie" id="f-titel">
+  <div class="szene schatten"><img src="bilder/brachland-1/titel.webp" alt="Im abendlichen Brachland hat eine Nachtelfen-Alchemistin unter einer Akazie ihre Werkstatt aufgebaut, über dem Tisch schließt sich golden leuchtend eine große Ring-Uhr, im Hintergrund landet ein Greif mit Post"></div>
+  <div class="text" style="width:27rem">
+    <p class="marke">Nova-Greifenpost · Brachland #1</p>
+    <h1 class="wort">Alles zu seiner Zeit</h1>
+    <p class="lock">Arkanit, Mondstoff, Salzstreuer: Nova behält die langen Timer deiner Berufe im Blick, für alle deine Chars. Dazu rechnet die WechselWäsche Set-Boni mit, und Tanks sehen am grünen Lebensbalken sofort, wer den Gegner hält.</p>
+    <div class="spruenge">
+      <a href="#f-werkuhr">Werkuhr</a><a href="#f-werkprobe">Probier es</a><a href="#f-twinks">Twinks</a><a href="#f-setboni">Set-Boni</a><a href="#f-tanks">Zwei Tanks</a><a href="#f-leichter">Leichter</a><a href="#f-fix">Holen</a>
+    </div>
+    <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+  </div>
+  <span class="weiter">weiter mit Pfeiltaste, Leertaste oder Mausrad</span>
+</section>
+
+<section class="folie" id="f-werkuhr">
+  <div class="szene schatten"><img src="bilder/brachland-1/werkuhr.webp" alt="Eine Werkbank mit drei magischen Zeitmessern um einen Arkanit-Kristall, eine Mondsichel und einen Salzstreuer, einer strahlt golden, ein Gnom mit Lupe führt Buch"></div>
+  <div class="text">
+    <p class="marke">Werkuhr <span class="neu">Neu</span></p>
+    <h2>Nie wieder einen Timer verschlafen</h2>
+    <p class="lock">Manches geht nur alle paar Tage. Wer es vergisst, verschwendet Zeit, und das kostet Gold. Die Werkuhr zählt mit und sagt deutlich Bescheid.</p>
+    <ul class="liste">
+      <li><b>Arkanit und die großen Transmutationen</b> (Alchemie): alle zwei Tage.</li>
+      <li><b>Mondstoff</b> (Schneiderei): rund vier Tage, nur am Mondbrunnen.</li>
+      <li><b>Salzstreuer</b> (Lederverarbeitung): rund drei Tage.</li>
+      <li><b>Engagiertes Studium</b>, neu in Forever: einmal am Tag +1 auf deinen niedrigsten Beruf.</li>
+    </ul>
+    <p class="klein">Hast du keinen dieser Timer, siehst du nichts davon. Die Werkuhr drängt sich nicht auf.</p>
+  </div>
+</section>
+
+<section class="folie" id="f-werkprobe">
+  <div class="szene dunkel"><img src="bilder/brachland-1/werkuhr.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Werkuhr · Probier es</p>
+    <h2>Drei Wege. Ein Blick.</h2>
+    <ol class="schritte">
+      <li><b>Zeile im Nova-Mate:</b> je Timer eine Zeile mit der Restzeit. Golden heißt bereit.</li>
+      <li><b>Ringe auf dem Bildschirm:</b> Der Ring füllt sich, bis er golden leuchtet. Ziehen verschiebt sie, Umschalt + Mausrad ändert die Größe.</li>
+      <li><b>„Wieder bereit“:</b> eine goldene Tafel mit Ton. Sie bleibt stehen, bis du sie anklickst, und kommt nach jedem Einloggen wieder, bis du den Timer benutzt hast.</li>
+    </ol>
+    <div class="regel"><label for="zeit">Zeit</label><input id="zeit" type="range" min="0" max="72" step=".25" value="0"><output id="uhr">jetzt</output></div>
+    <div class="reihe" style="margin-top:.7rem"><button class="knopf" id="benutzt">Alles hergestellt</button></div>
+  </div>
+  <div class="buehne"><div class="werk">
+    <div class="nm" aria-label="Nova-Mate-Fenster"><div class="k">Stufe 60 <small>Nova-Mate</small></div>
+      <div class="nz"><span>Gold heute</span><b>+14 g 20 s</b></div><div id="zeilen"></div></div>
+    <div><div class="ringe" id="ringe"></div><p class="sagt" id="werksagt"></p></div>
+    <div class="tafel-platz" id="tafeln"></div>
+  </div></div>
+</section>
+
+<section class="folie" id="f-twinks">
+  <div class="szene schatten"><img src="bilder/brachland-1/twinks.webp" alt="Drei Chars desselben Spielers sitzen abends im Gasthaus an einem Tisch, über ihnen leuchtet eine goldene Glocke auf, einer hält eine Rolle Mondstoff"></div>
+  <div class="text">
+    <p class="marke">Werkuhr · Deine Twinks zählen mit</p>
+    <h2>Der Schneider meldet sich auch beim Druiden</h2>
+    <p class="lock">Nova merkt sich jeden Timer für alle deine Chars. Der Mondstoff des Schneiders meldet sich auch, während du den Druiden spielst.</p>
+    <ul class="liste">
+      <li><b>Maus drauf</b> zeigt alle Timer mit Char, Restzeit und ob das Material in der Tasche ist.</li>
+    </ul>
+    <div class="teilt">
+      <span>Gut zu wissen</span><em>Arkanit, Legionit, die Essenzen und die Schuppe von Onyxia teilen sich <b>einen</b> Timer.</em>
+      <span></span><em>Machst du eine Essenz, ist auch Arkanit 23 Stunden gesperrt.</em>
+    </div>
+  </div>
+</section>
+
+<section class="folie" id="f-setboni">
+  <div class="szene schatten"><img src="bilder/brachland-1/setboni.webp" alt="In einer Rüstkammer hängt ein zusammengehöriges Rüstungsset auf einer Puppe, die Teile sind mit goldenen Lichtfäden verbunden, eine Kriegerin zögert mit einem fremden Teil, ein Gnom wiegt ab"></div>
+  <div class="text">
+    <p class="marke">WechselWäsche <span class="neu">Neu</span></p>
+    <h2>Set-Boni zählen jetzt mit</h2>
+    <p class="lock">Ein neues Teil hat bessere Werte, kostet aber einen Set-Bonus? Bisher sah Nova nur die Werte. Jetzt steht der Bonus mit auf der Rechnung.</p>
+    <ul class="liste">
+      <li><b>Feste Werte zählen:</b> „+100 Rüstung“, „Erhöhte Verteidigung +5“ und Ähnliches.</li>
+      <li><b>Im Vergleich steht es offen da:</b> „Set-Bonus weg (2 statt 3 Teile): −5 Verteidigung“ oder „Set-Bonus dazu“.</li>
+      <li><b>Boni mit Bedingung</b> („Wenn Ihr blockt …“) rechnet Nova nicht, sie stehen aber dabei.</li>
+      <li><b>„etwa gleich“</b> bei Heilern und Schutz-Paladinen: Die Kurse dort sind geschätzt. Liegt es knapp, sagt Nova das ehrlich, statt „besser“ zu raten.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="folie" id="f-setprobe">
+  <div class="szene dunkel"><img src="bilder/brachland-1/setboni.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">WechselWäsche · Probier es</p>
+    <h2>Lohnt der Tausch?</h2>
+    <p>Dein Tank-Set: drei Teile der <b>Wacht</b> (lila). Zwei Teile geben +100 Rüstung, drei Verteidigung +5, vier +8 Ausdauer. Ein Beispiel, die Werte sind erfunden.</p>
+    <div class="puppe" id="puppe"></div>
+    <div class="reihe" id="kandidat">
+      <button data-v="helm" aria-pressed="true">Glänzender Helm</button>
+      <button data-v="guertel">Gürtel der Wacht</button>
+    </div>
+    <p class="klein" style="margin-top:.8rem">Darunter steht klein, wie Nova bisher geurteilt hätte.</p>
+  </div>
+  <div class="buehne"><div class="vgl" id="vgl"></div></div>
+</section>
+
+<section class="folie" id="f-tanks">
+  <div class="szene schatten"><img src="bilder/brachland-1/tanks.webp" alt="Ein Zwerg-Krieger und eine Nachtelfen-Druidin in Bärengestalt stehen Seite an Seite vor einem riesigen Boss, über ihm schwebt ein grünes Lichtband mit roten Streifen"></div>
+  <div class="text">
+    <p class="marke">Namensplaketten <span class="neu">Neu</span></p>
+    <h2>Zwei Tanks. Ein Gegner.</h2>
+    <p class="lock">Als Tank zeigt dir jetzt der ganze Lebensbalken, wer den Gegner hat.</p>
+    <div class="ampel">
+      <div style="--c:#6fe07f"><code>grün</code><p><b>Du hast ihn.</b> Alles richtig.</p></div>
+      <div style="--c:#6fe07f"><code>grün, rote Streifen</code><p><b>In guten Händen.</b> Ein anderer Tank hält ihn, auch wenn ihr euch abwechselt.</p></div>
+      <div style="--c:#ff4a3a"><code>ganz rot</code><p><b>Hol ihn zurück.</b> Er hängt an Schaden oder Heiler.</p></div>
+    </div>
+    <ul class="liste">
+      <li><b>Schaden und Heiler:</b> alles wie bisher. Der Balken bleibt rot, die Aggro zeigt der Streifen darunter.</li>
+      <li><b>Nova muss den anderen als Tank kennen:</b> Rolle „Tank“, Haupttank oder Bärengestalt. <code>/nova plates tanks</code> zeigt, wen sie kennt.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="folie" id="f-tankprobe">
+  <div class="szene dunkel"><img src="bilder/brachland-1/tanks.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Namensplaketten · Probier es</p>
+    <h2>Wer hat ihn?</h2>
+    <p>Du bist Tank. Klick durch, wer den Boss gerade hält, und achte auf den Lebensbalken: grün = du hast ihn, gelb = er wackelt, rot = er ist weg.</p>
+    <div class="reihe" id="halter" style="flex-direction:column;align-items:stretch">
+      <button data-v="du" aria-pressed="true">Ich halte ihn</button>
+      <button data-v="wackelt">Der Schurke kommt mir nah</button>
+      <button data-v="tank2">Brakka (Tank) übernimmt</button>
+      <button data-v="heiler">Er rennt zur Heilerin</button>
+    </div>
+    <p class="klein" style="margin-top:.9rem">Ansehen im Spiel: <code>/nova plates tanks test</code> (20 Sekunden).</p>
+  </div>
+  <div class="buehne"><div class="platz-plakette">
+    <div class="plakette" id="plakette"><div class="name">Lucifron</div><div class="stufe"><span>??</span></div>
+      <div class="balken"><div class="leben"></div><div class="schraffur"></div><div class="lp">812K</div></div>
+      <div class="aggro"><i></i></div><div class="wer" id="aggrower"></div></div>
+    <p class="plakette-sagt" id="plakettesagt"></p>
+  </div></div>
+</section>
+
+<section class="folie" id="f-leichter">
+  <div class="szene schatten"><img src="bilder/brachland-1/leichter.webp" alt="Ein Greif fliegt fröhlich mit einer schlanken Posttasche über das Brachland, unten winkt ein Gnom neben einem Haufen ausgemistetem Kram"></div>
+  <div class="text">
+    <p class="marke">Aufgeräumt</p>
+    <h2>Ein Viertel leichter</h2>
+    <p class="lock">Die Greifenpost wurde immer schwerer. Wir haben ausgemistet: Das Paket ist jetzt ein Viertel kleiner.</p>
+    <div class="waage" id="waage">
+      <div><span>vorher</span><i style="width:0" data-w="100"><b>10,1 MB</b></i></div>
+      <div class="neu-b"><span>jetzt</span><i style="width:0" data-w="75"><b>7,6 MB</b></i></div>
+    </div>
+    <ul class="liste" style="margin-top:1.3rem">
+      <li><b>Ungenutzte Bilder raus:</b> Entwürfe, die es nie ins Spiel geschafft haben.</li>
+      <li><b>Eine Schrift statt vier Kopien:</b> Alle Nova-Fenster teilen sie sich jetzt.</li>
+      <li><b>Im Spiel ändert sich nichts.</b> Alles sieht aus und läuft wie vorher.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="folie" id="f-fix">
+  <div class="szene dunkel"><img src="bilder/brachland-1/titel.webp" alt=""></div>
+  <div class="text breit">
+    <p class="marke">Holen</p>
+    <h2>Und so kommt es zu dir</h2>
+    <div class="karten">
+      <div class="karte"><h3><small>Erstens</small>In Discord holen</h3><p>Kanal <b>#nova-addons</b>, Knopf <b>Nova-Addons holen</b>. Oder <code>/addons</code> tippen.</p></div>
+      <div class="karte"><h3><small>Zweitens</small>WoW ganz neu starten</h3><p>Es sind neue Dateien dabei, da reicht <code>/reload</code> nicht.</p></div>
+      <div class="karte"><h3><small>Drittens</small>Berufsfenster öffnen</h3><p>Einmal je Char mit Timer-Beruf. Danach kennt die Werkuhr deine Timer.</p></div>
+      <div class="karte"><h3><small>Lieber anders?</small>Zeile, Knopf, Ringe</h3><p>Zahnrad am Nova-Mate → Module → „Werkuhr“. Alle Timer im Chat: <code>/nova module werkuhr</code></p></div>
+      <div class="karte"><h3><small>Nachlesen</small>Im Nova-Handbuch</h3><p>Kapitel 4 (Bausteine, darin die Werkuhr), 7 (WechselWäsche) und 9 (Namensplaketten).</p></div>
+      <div class="karte"><h3><small>Es klemmt?</small>Ab in die Werkstatt</h3><p>Alles hier ist ganz frisch. Hakt etwas, sag es im Discord-Forum <b>nova-werkstatt</b>.</p></div>
+    </div>
+    <p class="recht"><b>© 2026 FLo-Shi. Alle Rechte vorbehalten.</b> Benutzen darfst du Nova gern und kostenlos. Willst du Teile daraus übernehmen, frag bitte vorher. Kopien lassen sich erkennen. Blizzards Symbole gehören Blizzard.</p>
+  </div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id), sichtbar = {}, PFAD = "bilder/brachland-1/";
+function wahl(el, tu) { el.onclick = e => { const b = e.target.closest("button"); if (!b) return; [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); tu(b.dataset.v); }; }
+
+// ---------- Werkuhr (Restzeiten in Stunden, Beispiel-Chars) ----------
+const TIMER = [
+  { k: "arkanit", n: "Arkanit", char: "Druide", voll: 47, rest: 20.5, mat: "Thoriumbarren und Arkankristall dabei" },
+  { k: "mond", n: "Mondstoff", char: "Schneider", voll: 95, rest: 44, mat: "Teufelsstoff dabei · nur am Mondbrunnen" },
+  { k: "salz", n: "Salzstreuer", char: "Jäger", voll: 71, rest: 5.5, mat: "Tiefsteinsalz fehlt" }];
+let spul = 0; const weggeklickt = new Set();
+const dauer = h => { if (h <= 0) return "bereit"; const m = Math.max(1, Math.ceil(h * 60)); return m >= 1440 ? `${Math.floor(m / 1440)} T ${Math.floor(m % 1440 / 60)} h` : m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min` : m + " min"; };
+const bild = k => `--i:url(${PFAD}${k}.webp)`;
+function werkMalen() {
+  const r = TIMER.map(t => ({ ...t, r: t.rest - spul }));
+  $("uhr").textContent = spul ? `+ ${dauer(spul).replace("bereit", "0")}` : "jetzt";
+  $("zeilen").innerHTML = r.map(t => `<div class="nz wu${t.r <= 0 ? " bereit" : ""}" style="${bild(t.k)}"><span>${t.n}</span><b>${dauer(t.r)}</b></div>`).join("");
+  $("ringe").innerHTML = r.map(t => { const f = Math.max(0, Math.min(1, 1 - t.r / t.voll)); return `<div class="ring${t.r <= 0 ? " fertig" : ""}" style="${bild(t.k)}" title="${t.n} · ${t.char} · ${t.mat}"><div class="r"><svg viewBox="0 0 40 40"><circle class="bahn" cx="20" cy="20" r="17.5"/><circle class="voll" cx="20" cy="20" r="17.5" pathLength="100" stroke-dasharray="${f * 100} 100"/></svg><div class="bild"></div></div><div class="l">${dauer(t.r)}</div></div>`; }).join("");
+  const neu = r.filter(t => t.r <= 0 && !weggeklickt.has(t.k));
+  $("tafeln").innerHTML = neu.slice(0, 1).map(t => `<button class="platte" data-k="${t.k}" style="${bild(t.k)}"><span class="bild"></span><span><small>WIEDER BEREIT</small><strong>${t.n}</strong><em>${t.char} · ${t.mat}</em></span><span class="zu">Klick = gesehen</span></button>`).join("");
+  const fertig = r.filter(t => t.r <= 0).length;
+  $("werksagt").textContent = fertig ? `${fertig} von ${r.length} bereit` : `nächster: ${dauer(Math.min(...r.map(t => t.r)))}`;
+}
+$("zeit").oninput = e => { spul = +e.target.value; werkMalen(); };
+$("tafeln").onclick = e => { const b = e.target.closest(".platte"); if (!b) return; b.classList.add("weg"); setTimeout(() => { weggeklickt.add(b.dataset.k); werkMalen(); }, 300); };
+$("benutzt").onclick = () => { TIMER.forEach(t => { if (t.rest - spul <= 0) t.rest = spul + t.voll; }); weggeklickt.clear(); werkMalen(); $("werksagt").textContent = "Hergestellt – die Uhren laufen neu"; };
+werkMalen();
+
+// ---------- WechselWäsche: Vergleichsfeld ----------
+const PLAETZE = [["Kopf", "set"], ["Schulter", "set"], ["Brust", "set"], ["Taille", ""], ["Beine", ""], ["Füße", ""]];
+const FALL = {
+  helm: { name: "Glänzender Helm", platz: 0, set: false, werte: [["Ausdauer", 6, 6], ["Stärke", 4, 2], ["Rüstung", 15, 1.5]],
+    bonus: ["Set-Bonus weg (2 statt 3 Teile): −5 Verteidigung", -12] },
+  guertel: { name: "Gürtel der Wacht", platz: 3, set: true, werte: [["Ausdauer", -4, -4], ["Stärke", -2, -1]],
+    bonus: ["Set-Bonus dazu (4 statt 3 Teile): +8 Ausdauer", 8] } };
+const zahl = n => (n > 0 ? "+" : n < 0 ? "−" : "±") + Math.abs(n).toLocaleString("de-DE", { maximumFractionDigits: 1 });
+const urteil = g => g > 0 ? `<span class="plus">✓ besser ${zahl(g)}</span>` : `<span class="minus">✗ schlechter ${zahl(g)}</span>`;
+function vglMalen(k) {
+  const f = FALL[k], werte = f.werte.reduce((s, w) => s + w[2], 0), ges = werte + f.bonus[1];
+  $("puppe").innerHTML = PLAETZE.map(([n, s], i) => `<i class="${i === f.platz ? "neu-teil" : s}">${i === f.platz ? "neu" : n}</i>`).join("");
+  $("vgl").innerHTML = `<h4>${f.name}</h4><div class="wer">statt ${f.platz === 0 ? "Helm der Wacht" : "Ledergurt"} · Set „Tank“ (Schutz)</div>`
+    + f.werte.map(([n, d]) => `<div class="z"><span>${n}</span><b class="${d > 0 ? "plus" : "minus"}">${zahl(d)}</b></div>`).join("")
+    + `<div class="z bonus"><span>${f.bonus[0]}</span></div>`
+    + `<div class="urteil"><span>Unterm Strich</span>${urteil(ges)}</div>`
+    + `<div class="alt">Bisher (nur Werte): <s>${werte > 0 ? "besser " : "schlechter "}${zahl(werte)}</s></div>`;
+}
+wahl($("kandidat"), vglMalen); vglMalen("helm");
+
+// ---------- Namensplakette ----------
+const LAGE = {
+  du: { a: "#6fe07f", w: 100, wer: "Grimbart", k: "sicher", sagt: "Grün: Du hältst ihn. So soll es sein." },
+  wackelt: { a: "#ffd64d", w: 70, wer: "Grimbart", k: "warn", sagt: "Gelb: Der Schurke ist nah an deiner Bedrohung. Leg nach." },
+  tank2: { a: "#ff4a3a", w: -40, wer: "Brakka", k: "tank2", sagt: "Grün mit roten Streifen: Brakka hat ihn. Alles im Plan." },
+  heiler: { a: "#ff4a3a", w: -80, wer: "Lysa", k: "", sagt: "Ganz rot: Er hängt an der Heilerin. Hol ihn zurück!" } };
+function plakette(k) {
+  const l = LAGE[k], p = $("plakette"), i = p.querySelector(".aggro i");
+  p.className = "plakette " + l.k; i.style.setProperty("--a", l.a);
+  Object.assign(i.style, l.w >= 0 ? { left: "50%", right: (50 - l.w / 2) + "%" } : { left: (50 + l.w / 2) + "%", right: "50%" });
+  $("aggrower").textContent = l.wer; $("plakettesagt").textContent = l.sagt;
+}
+wahl($("halter"), plakette); plakette("du");
+
+// ---------- Leichter ----------
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $("waage").querySelectorAll("i").forEach(i => i.style.width = i.dataset.w + "%"); }), { threshold: .4 }).observe($("f-leichter"));
+
+// ---------- Blättern ----------
+const folien = [...document.querySelectorAll(".folie")];
+folien.forEach((f, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Folie ${i + 1}: ${f.querySelector("h1,h2").textContent}`); b.onclick = () => f.scrollIntoView(); $("nav").append(b); });
+const beob = new IntersectionObserver(es => es.forEach(e => sichtbar[e.target.id] = e.isIntersecting), { threshold: .2 });
+folien.forEach(f => beob.observe(f));
+const aktuell = () => folien.reduce((a, f, i) => Math.abs(f.getBoundingClientRect().top) < Math.abs(folien[a].getBoundingClientRect().top) ? i : a, 0);
+const punkte = () => { const a = aktuell(); [...$("nav").children].forEach((b, i) => b.classList.toggle("an", i === a)); };
+addEventListener("scroll", punkte, { passive: true }); punkte();
+addEventListener("keydown", e => {
+  if (e.target.closest?.("input") || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || (e.key === " " && e.target.closest?.("button, a, [role=button]"))) return;
+  const d = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key) ? -1 : 0;
+  if (!d) return;
+  e.preventDefault(); folien[Math.max(0, Math.min(folien.length - 1, aktuell() + d))].scrollIntoView();
+});
+</script>
+</body>
+</html>
