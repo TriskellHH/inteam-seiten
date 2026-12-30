@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova-Greifenpost Darnassus #1: Der Raid ruft. Beute-Wunsch mit MS und OS im Schlachtzug, Heiler-Plan und Tankwechsel zum Testen, Mana-Tafel für den ganzen Raid, Raid-Probe und viele Fixes.">
+<title>Darnassus #1 – Der Raid ruft · Nova-Greifenpost</title>
+<style>
+@font-face { font-family: "PT Sans Narrow"; src: url(bilder/ungoro-1/PTSansNarrow.ttf); }
+:root {
+  color-scheme: dark;
+  --kopf: "Friz Quadrata", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --schrift: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #100c08; --panel: #1a140e; --linie: #4a3a26; --tinte: #f5efe2; --leise: #d2c8b6;
+  --gold: #e9b94f; --gold-hell: #ffe19a; --gruen: #6fe07f; --rot: #ff4a3a; --blau: #80b8ff;
+  --kontur: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000, 0 2px 4px #000;
+}
+html { font-size: clamp(16px, min(1.3vw, 2.32vh), 60px); scroll-snap-type: y mandatory; scroll-behavior: smooth; background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tinte); font: 1rem/1.5 var(--schrift); }
+.folie { height: 100svh; min-height: 34rem; scroll-snap-align: start; position: relative; overflow: hidden; display: flex; align-items: center; gap: 2.5rem; padding: 1.6rem 3rem; }
+.text { position: relative; z-index: 3; width: 27rem; flex: none; }
+.marke { font-weight: 600; color: var(--gold); margin: 0 0 .6rem; }
+.neu { margin-left: .5rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .8rem; background: var(--gold); color: #1c1302; }
+.neu.addon { background: #6fe07f; color: #08200f; }
+h1.wort { font: 400 4rem/1.02 var(--kopf); margin: 0 0 1rem; color: var(--gold-hell); text-shadow: 0 .1rem 1.6rem #000; text-wrap: balance; }
+h2 { font: 400 3.1rem/1.08 var(--kopf); margin: 0 0 1.1rem; text-wrap: balance; text-shadow: 0 .1rem 1.4rem #000c; }
+h3 { font: 400 1.35rem/1.25 var(--kopf); color: var(--gold-hell); margin: 0 0 .35rem; }
+p { margin: 0 0 .9rem; color: var(--leise); }
+b { color: var(--tinte); font-weight: 600; }
+.lock { font-size: 1.45rem; line-height: 1.4; color: #f0eadc; }
+ul.liste { margin: 0 0 1rem; padding: 0; list-style: none; }
+ul.liste li { margin: 0 0 .6rem; padding-left: 1.6rem; position: relative; color: var(--leise); }
+ul.liste li::before { content: ""; position: absolute; left: 0; top: .12em; width: 1.15rem; height: 1.15rem; background: url(bilder/ungoro-1/stein_gold.png) center/contain no-repeat; }
+.klein { font-size: .9rem; color: #b3a892; }
+code, kbd { font: .88em/1.3 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; background: #221a10; border: 1px solid var(--linie); border-radius: .3rem; padding: .05rem .4rem; color: #f5ecd8; white-space: nowrap; }
+.prototyp { display: inline-block; margin-top: .4rem; padding: .45rem .8rem; border: 1px solid #5f5426; border-radius: .35rem; background: #17170bcc; color: #ecd796; font-size: .92rem; }
+.reihe { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+.reihe button, .knopf { font: .94rem var(--schrift); color: #f3eedb; text-shadow: 0 1px 2px #000; background: none; border: 0 solid transparent; border-image: url(bilder/ungoro-1/knopf.webp) 34 62 fill / .42rem .85rem; padding: .55rem 1.1rem; cursor: pointer; }
+.reihe button:hover, .knopf:hover { filter: brightness(1.35); }
+.reihe button[aria-pressed=true] { color: var(--gold-hell); background: radial-gradient(closest-side, #ffbe3d66, transparent); filter: brightness(1.45) saturate(1.3) drop-shadow(0 0 .35rem #ffbe3d99); }
+:focus-visible { outline: 2px solid var(--gold-hell); outline-offset: 2px; }
+
+.szene { position: absolute; inset: 0; overflow: hidden; }
+.szene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.schatten::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #100c08f5, #100c08d9 30%, #100c0840 55%, transparent 75%); }
+.schatten img { object-position: right center; }
+.dunkel::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #100c08d4; }
+@media (min-width: 901px) and (max-aspect-ratio: 16/10) { .schatten img { position: absolute; right: 0; bottom: 0; height: min(100%, 62.5vw); -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); } }
+#f-titel .schatten::after { background: linear-gradient(90deg, #100c08f0, #100c08b8 24%, #100c0833 42%, transparent 55%); }
+#f-titel .lock, #f-titel .marke { text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.buehne { position: relative; z-index: 3; flex: 1; display: grid; place-items: center; min-width: 0; }
+.kasten { background: #0d0a07d6; border-radius: .6rem; padding: 1.3rem 1.5rem; box-shadow: 0 10px 40px #000a; }
+
+/* ---------- Titel ---------- */
+.spruenge { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin: 1.2rem 0 1.3rem; }
+.spruenge a { color: #fff; text-decoration: none; font: 1.12rem var(--kopf); padding: .2rem 0; border-bottom: 1px solid transparent; text-shadow: 0 1px 4px #000; }
+.spruenge a:hover { border-color: var(--gold); }
+.weiter { position: absolute; z-index: 3; bottom: 1.2rem; left: 3rem; color: #b3a892; font-size: .9rem; }
+
+/* ---------- Darnassus #1 ---------- */
+#f-wunschprobe .text, #f-planprobe .text, #f-tankprobe .text, #f-manaprobe .text, #f-questprobe .text { width: 23rem; }
+.nv { background: #0d0f14f5; border: 1px solid #454f6b; box-shadow: 0 14px 40px #000c; }
+.sagt { min-height: 3em; margin-top: 1rem; font: 1.08rem/1.4 var(--kopf); color: #fff; text-shadow: var(--kontur); }
+.test { background: #ffb84d; color: #241500; }
+.leise-teil { margin: 1rem 0; padding: .8rem 1.1rem; background: #0d0a07c9; border-left: 3px solid var(--gold); } .leise-teil p { margin: 0; }
+
+/* Trailer */
+#trailer { width: min(92vw, 150vh); max-width: none; padding: .8rem; border: 1px solid #5f5426; background: #0a0705; text-align: center; } #trailer::backdrop { background: #000d; } #trailer video { width: 100%; display: block; margin-bottom: .7rem; aspect-ratio: 16/9; background: #000; }
+
+/* Beute-Wunsch */
+.wunsch { width: 40rem; max-width: 100%; padding: 1rem 1.1rem; }
+.wunsch h4 { margin: 0 0 .7rem; font: 400 1.25rem var(--kopf); color: #ffd100; display: flex; justify-content: space-between; align-items: baseline; } .wunsch h4 small { font: .82rem var(--schrift); color: #99a6bf; }
+.wz { display: grid; grid-template-columns: 13.5rem 1fr 4.6rem; gap: .9rem; align-items: center; padding: .5rem .4rem; border-top: 1px solid #ffffff14; transition: opacity .3s, background .3s; }
+.wz .teil { color: #b86bf2; font-weight: 600; font-size: .95rem; } .wz .teil small { display: block; color: #8590a8; font-weight: 400; font-size: .78rem; }
+.wz .wer { font-size: .92rem; color: #c9d1e4; } .wz .wer i { font-style: normal; } .wz .wer .ms, .wz .wer .os { font-size: .72rem; font-weight: 700; padding: 0 .3rem; margin-right: .3rem; border-radius: .15rem; } .ms { background: #ffd100; color: #221a00; } .os { background: #39435a; color: #dbe3f5; } .wz .wer .os { margin-left: .5rem; } .wz .wer .os:first-child { margin-left: 0; }
+.wz button { font: 700 .85rem var(--schrift); height: 2.1rem; border: 1px solid #454f6b; background: #141922; color: #99a6bf; cursor: pointer; } .wz button.ms { background: #ffd100; color: #221a00; } .wz button.os { background: #39435a; color: #dbe3f5; }
+.wz.weg { opacity: .28; } .wz.da { background: #ffd10014; } .wz.da .teil::before { content: "✦ "; color: #ffd100; } .wz .hat { color: #3fd46a; } .wz .frei { color: #8590a8; }
+
+/* Heiler-Plan */
+.plan { width: 42rem; max-width: 100%; padding: 1rem 1.1rem 1.1rem; display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; }
+.plan h4 { margin: 0 0 .5rem; font: 400 1.05rem var(--kopf); color: var(--gold-hell); }
+.sp { background: #ffffff08; box-shadow: inset 0 0 0 1px #d6b56038; padding: .7rem; min-height: 5.6rem; border: 0; text-align: left; font: inherit; color: inherit; display: block; width: 100%; }
+.ziele { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; } .sp.bereit { cursor: pointer; box-shadow: inset 0 0 0 1px var(--gold); background: #d6b56014; }
+.heiler { display: block; width: 100%; margin: 0 0 .35rem; padding: .35rem .55rem; font: 1rem var(--kopf); text-align: left; color: var(--c); background: #0006; border: 1px solid #d6b56040; cursor: pointer; } .heiler.an { border-color: var(--gold-hell); background: #d6b56030; box-shadow: 0 0 .7rem #d6b56066; }
+.nochleer { color: #7b7262; font-style: italic; font-size: .88rem; }
+.zettel { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; min-height: 5.2rem; } .zettel div { background: linear-gradient(#241b14, #1a140f); box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #d6b56088; padding: .5rem .65rem; font-size: .82rem; color: #cfc6b0; animation: rein .35s both; } .zettel b { display: block; font: 400 .98rem var(--kopf); color: #f4efe2; } .zettel small { color: var(--gold-hell); }
+.zettel .lb { height: .5rem; margin-top: .35rem; background: linear-gradient(90deg, #4fae5b 82%, #0b0606 82%); border: 1px solid #000; }
+@keyframes rein { from { opacity: 0; transform: translateY(.5rem); } }
+
+/* Tankwechsel */
+.tw { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; width: 34rem; max-width: 100%; }
+.tk { padding: .9rem; background: linear-gradient(#241b14f5, #1a140ff5); box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #d6b56070, 0 12px 36px #000b; transition: box-shadow .2s; } .tk.haelt { box-shadow: 0 0 0 1px #000, inset 0 0 0 2px var(--gold), 0 12px 36px #000b; }
+.tk h4 { margin: 0 0 .6rem; font: 400 1.15rem var(--kopf); display: flex; justify-content: space-between; } .tk h4 small { font: .8rem var(--schrift); color: #a99a78; }
+.st { display: flex; gap: .3rem; } .st i { flex: 1; height: 1.25rem; background: #0b0606; border: 1px solid #000; box-shadow: 0 0 0 1px #ffffff1a; transition: background .2s; } .st i.voll { background: linear-gradient(#a7e4ff, #2f86c9); } .st i.gelb { background: linear-gradient(#ffd76a, #b98a1f); } .st i.rot { background: linear-gradient(#ff7a66, #a3231a); }
+.bd { height: 2.2rem; margin-top: .7rem; display: grid; place-items: center; font: 700 1rem var(--kopf); letter-spacing: .06em; color: #fff; text-shadow: var(--kontur); opacity: 0; } .bd.vor { opacity: 1; background: linear-gradient(#c9a33a, #7a5c14); } .bd.jetzt { opacity: 1; background: linear-gradient(#d9473a, #8f241b); box-shadow: inset 0 0 0 1px var(--gold-hell); animation: puls .9s ease-in-out infinite; }
+@keyframes puls { 50% { filter: brightness(1.4); } }
+
+/* Mana-Tafel */
+.mana { width: 34rem; max-width: 100%; padding: .9rem 1rem; display: grid; gap: .3rem 1rem; grid-auto-flow: column; }
+.mb { position: relative; height: 1.5rem; background: #0b0d12; border: 1px solid #000; box-shadow: 0 0 0 1px #ffffff1a; overflow: hidden; } .mb i { position: absolute; inset: 0 auto 0 0; background: var(--c); opacity: .82; transition: width 1s linear; } .mb span { position: absolute; inset: 0 .5rem; display: flex; justify-content: space-between; align-items: center; font: 600 .82rem var(--schrift); color: #fff; text-shadow: var(--kontur); } .mb.leer { box-shadow: 0 0 .8rem #ff3a2a, 0 0 0 1px #ff3a2a; animation: puls 1s infinite; }
+
+/* Quest-Einblendung: Maße in Spiel-Einheiten aus Ziel.lua, --s = Maßstab */
+.qfeld { width: 36rem; max-width: 100%; display: grid; justify-items: center; gap: 2.2rem; }
+.qp { --s: 1.9px; position: relative; display: flex; align-items: center; height: calc(36 * var(--s)); min-width: calc(170 * var(--s)); box-sizing: border-box; padding: 0 calc(20 * var(--s)) 0 calc(44 * var(--s)); white-space: nowrap; border: 0 solid transparent; border-image: url(bilder/darnassus-1/quest_klein.webp) 0 64 0 128 fill / 0 calc(24 * var(--s)) 0 calc(48 * var(--s)) / calc(6 * var(--s)); }
+.qp.gross { --s: 2.8px; border-image-source: url(bilder/darnassus-1/quest_gross.webp); }
+.qi { position: absolute; left: calc(18.4 * var(--s)); top: 50%; translate: -50% -50%; font: 700 calc(24 * var(--s))/1 var(--kopf); color: #59d966; text-shadow: var(--kontur); } .gross .qi { color: #ffd100; font-size: calc(30 * var(--s)); }
+.qt { display: block; text-shadow: var(--kontur); } .qt small { display: block; font: calc(10 * var(--s))/1.2 var(--kopf); color: #d6b560; } .qt b { display: block; font: 400 calc(12 * var(--s))/1.25 var(--kopf); color: #fff; } .gross .qt b { color: #ffd100; }
+.qp.ferd { height: calc(24 * var(--s)); padding: 0 calc(9 * var(--s)) 2px calc(31 * var(--s)); border-image: none; background: linear-gradient(var(--a), var(--a)) calc(24 * var(--s)) 100% / 100% calc(2 * var(--s)) no-repeat padding-box, linear-gradient(90deg, #1a1a1a calc(24 * var(--s) - 2px), #000 0 calc(24 * var(--s) - 1px), #0f0f0f 0); border: 1px solid #000; --a: #59d966; }
+.qp.ferd.gross { height: calc(34 * var(--s)); padding-left: calc(41 * var(--s)); --a: #ffd100; background: linear-gradient(var(--a), var(--a)) calc(34 * var(--s)) 100% / 100% calc(2 * var(--s)) no-repeat padding-box, linear-gradient(90deg, #1a1a1a calc(34 * var(--s) - 2px), #000 0 calc(34 * var(--s) - 1px), #0f0f0f 0); }
+.ferd .qi { left: calc(12 * var(--s)); font-size: calc(16 * var(--s)); } .ferd.gross .qi { left: calc(17 * var(--s)); font-size: calc(26 * var(--s)); }
+#qklein i { font-style: normal; color: #8b93a3; margin-left: .5em; }
+.ferd .qt small { font-family: "PT Sans Narrow", sans-serif; color: var(--a); line-height: 1.1; } .ferd .qt b, .ferd.gross .qt b { font: calc(13 * var(--s))/1.1 "PT Sans Narrow", sans-serif; color: #fff; }
+.qlog { width: 17rem; padding: .8rem 1rem; } .qlog h4 { margin: 0 0 .4rem; font: 400 1.1rem var(--kopf); color: #ffd100; } .qlog p { margin: .15rem 0; color: #c9d1e4; display: flex; justify-content: space-between; } .qlog p.voll { color: #59d966; }
+#f-questprobe button:disabled { opacity: .4; cursor: default; filter: none; }
+
+@media (prefers-reduced-motion: reduce) { .bd.jetzt, .mb.leer, .zettel div { animation: none; } }
+@media (max-width: 900px) {
+  .buehne { width: 100%; grid-template-columns: minmax(0, 1fr); } .wunsch, .plan, .tw, .mana { width: 100%; } .plan > *, .ziele > * { min-width: 0; } .mana { grid-auto-flow: row; grid-template-rows: none !important; }
+  .plan, .tw, .ziele { grid-template-columns: minmax(0, 1fr); } .zettel { grid-template-columns: 1fr 1fr; } .wz { grid-template-columns: 1fr 4rem; } .wz .wer { grid-row: 2; grid-column: 1 / -1; }
+  #f-wunschprobe, #f-planprobe, #f-tankprobe, #f-manaprobe, #f-questprobe, #f-fix, #f-klein { padding-top: 2rem; } .qp { --s: 1.15px; } .qp.gross { --s: 1.6px; } .qfeld { padding-top: 1rem; }
+}
+
+/* ---------- Fixes ---------- */
+.karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.9rem; margin: 1.6rem .75rem .75rem; } .breit { width: 100%; max-width: 64rem; }
+.karte { position: relative; background: #140f09e6; padding: 1.15rem 1.4rem; } .karte p { margin: 0; }
+.karte::before { content: ""; position: absolute; inset: -.75rem; border: 0 solid transparent; border-image: url(bilder/ungoro-1/rahmen.webp) 150 / 2.5rem; pointer-events: none; }
+.karte h3 small { display: block; font: .75rem var(--schrift); color: #b3a892; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2rem; }
+#f-fix .karten { gap: 1.5rem; margin-top: 1rem; } #f-fix .karte p { font-size: .92rem; } #f-fix h2 { margin-bottom: .4rem; font-size: 2.5rem; } #f-fix .karte { padding: .9rem 1.2rem; } #f-fix { padding-top: 1rem; padding-bottom: 1rem; }
+.recht { margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #5f5426; font-size: .95rem; }
+
+.nav { position: fixed; right: 1rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .6rem; z-index: 10; }
+.nav button { width: .8rem; height: .8rem; rotate: 45deg; border: 1px solid var(--gold-hell); background: #100c0899; padding: 0; cursor: pointer; } .nav button.an { background: var(--gold); }
+
+@media (max-width: 900px) {
+  html { scroll-snap-type: none; }
+  .folie { height: auto; min-height: 0; display: block; padding: 0 1.1rem 2.6rem; }
+  .text, .breit { width: auto !important; } h2 { font-size: 2.1rem; } h1.wort { font-size: 2.8rem; } .nav, .weiter { display: none; }
+  .szene { position: relative; inset: auto; margin: 0 -1.1rem 1rem; height: 94vw; } .szene img { object-position: right center; }
+  .schatten::after { background: linear-gradient(transparent 60%, #100c08) !important; }
+  .dunkel { position: absolute !important; inset: 0 !important; height: auto !important; margin: 0 !important; }
+  #f-probe, #f-form, #f-instwo, #f-fix { padding-top: 2rem; }
+  .buehne { margin: 1.4rem -1.1rem 0; padding: 0 1.1rem; overflow-x: auto; } .wiese { height: auto; } .bank.tafel { padding: 0 8px; } .karten { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .griff { display: none; } .wo { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1rem .6rem; } .wo .mitte::before { display: none; } .ampel div { grid-template-columns: 1fr; gap: .1rem; } .nz b { white-space: normal; text-align: right; } .rad .nr { right: -.6rem; top: -1.9rem; } .inst { margin: 0 auto; zoom: 1.2; } .ding.weg { transform: translate(8rem, -9rem) rotate(50deg) scale(.35); }
+}
+@media (max-height: 560px) { html { scroll-snap-type: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Folien"></nav>
+
+<section class="folie" id="f-titel">
+  <div class="szene schatten"><img src="bilder/darnassus-1/titel.webp" alt="Nacht über Darnassus: Unter dem leuchtenden Weltenbaum sammelt sich ein Schlachtzug, vorn eine Nachtelfen-Druidin, ein Zwerg-Krieger und eine Priesterin, darüber fliegt der Post-Greif"></div>
+  <div class="text" style="width:27rem">
+    <p class="marke">Nova-Greifenpost · Darnassus #1</p>
+    <h1 class="wort">Der Raid ruft</h1>
+    <p class="lock">Tiefengrabhügel und Hyjalgipfel warten. Nova hilft jetzt der ganzen Truppe: Wer will welche Beute, wer heilt wen, wann spottet der andere Tank.</p>
+    <div class="spruenge">
+      <a href="#f-wunsch">Beute-Wunsch</a><a href="#f-plan">Heiler-Plan</a><a href="#f-tank">Tankwechsel</a><a href="#f-mana">Mana-Tafel</a><a href="#f-probe">Raid-Probe</a><a href="#f-ruhe">Nova-Mate</a><a href="#f-klein">Fixes</a><a href="#f-fix">Holen</a>
+    </div>
+    <p><button class="knopf" id="trailer-an">▶ Trailer ansehen (48 s, mit Ton)</button></p>
+    <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+  </div>
+  <dialog id="trailer" aria-label="Trailer: Der Raid ruft"><video controls playsinline preload="none" poster="bilder/darnassus-1/trailer-bild.webp" src="bilder/darnassus-1/trailer.mp4"></video><button class="knopf" id="trailer-zu">Schließen</button></dialog>
+  <span class="weiter">weiter mit Pfeiltaste, Leertaste oder Mausrad</span>
+</section>
+
+<section class="folie" id="f-wunsch">
+  <div class="szene schatten"><img src="bilder/darnassus-1/beute.webp" alt="Aus einer goldenen Truhe schweben Schwert, Helm und Stab, von jedem Stück führt ein Lichtfaden zu genau einem Helden"></div>
+  <div class="text">
+    <p class="marke">Beute-Wunsch <span class="neu">Neu im Raid</span></p>
+    <h2>Jeder sieht, wer was braucht</h2>
+    <p class="lock">Kreuz vor dem Raid an, was du haben willst. Alle sehen alles, niemand muss im Eifer nachfragen.</p>
+    <ul class="liste">
+      <li><b>MS oder OS:</b> für deine Hauptskillung oder für die zweite. Will es keiner mehr für die erste, steht dort „nur OS“.</li>
+      <li><b>Tiefengrabhügel und Hyjalgipfel:</b> die Beute aller 22 Bosse, dazu die der Gegner dazwischen.</li>
+      <li><b>Kleine Tafel am Boss:</b> Boss anvisieren, Wünsche sehen. Im Kampf ist sie weg, danach zeigt sie, was wirklich gefallen ist.</li>
+      <li><b>„Wer hat es“:</b> Hast du das Teil, streicht Nova deinen Wunsch von selbst.</li>
+    </ul>
+    <p class="klein">Verteilt wird weiter von Menschen. Nova zeigt nur.</p>
+  </div>
+</section>
+
+<section class="folie" id="f-wunschprobe">
+  <div class="szene dunkel"><img src="bilder/darnassus-1/beute.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Beute-Wunsch · Probier es</p>
+    <h2>Was willst du vom Frostheuler?</h2>
+    <p>Klick rechts auf deine Spalte: einmal für <b>MS</b>, noch einmal für <b>OS</b>, dann wieder leer. Danach legt den Boss.</p>
+    <div class="reihe"><button id="kill">Boss liegt</button><button id="wneu">Von vorn</button></div>
+    <p class="sagt" id="wsagt" aria-live="polite"></p>
+    <p class="klein">Die Teile sind echt, die Namen der Mitspieler erfunden. Was noch keinen deutschen Namen hat, steht auf Englisch da.</p>
+  </div>
+  <div class="buehne"><div class="wunsch nv"><h4>Frostheuler <small>Tiefengrabhügel · 10 Spieler</small></h4><div id="wliste"></div></div></div>
+</section>
+
+<section class="folie" id="f-plan">
+  <div class="szene schatten"><img src="bilder/darnassus-1/heilplan.webp" alt="Drei Heiler stehen um einen Steintisch mit einer Lichtkarte, von ihren Händen führen Lichtfäden zu kleinen leuchtenden Figuren"></div>
+  <div class="text">
+    <p class="marke">Heiler-Plan <span class="neu test">Zum Testen</span></p>
+    <h2>Wer heilt wen?</h2>
+    <p class="lock">Einer verteilt vor dem Pull die Heiler. Jeder bekommt einen kleinen Zettel, auf dem steht, wen er heilt.</p>
+    <ul class="liste">
+      <li><b>Heiler:</b> dein Tank mit Lebensbalken. Ein Klick auf den Balken nimmt ihn ins Ziel.</li>
+      <li><b>Tanks:</b> sehen, wer auf ihnen ist.</li>
+      <li><b>Je Boss ein eigener Plan:</b> beim nächsten Mal ist er wieder da.</li>
+      <li><b>Verteilen dürfen</b> Leiter, Assistenten und Tanks.</li>
+    </ul>
+    <p class="klein">Ansehen, auch allein: <code>/nova heilplan test</code></p>
+  </div>
+</section>
+
+<section class="folie" id="f-planprobe">
+  <div class="szene dunkel"><img src="bilder/darnassus-1/heilplan.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Heiler-Plan · Probier es</p>
+    <h2>Teil sie ein</h2>
+    <p>Klick auf einen Heiler, dann auf sein Ziel. Oder lass Nova einen Vorschlag machen.</p>
+    <div class="reihe"><button id="verteilen">Verteilen</button><button id="senden">Veröffentlichen</button><button id="pleer">Leeren</button></div>
+    <p class="sagt" id="psagt" aria-live="polite"></p>
+  </div>
+  <div class="buehne"><div class="plan nv"><div><h4>Heiler</h4><div class="sp" id="frei"></div></div><div><h4>Ziele</h4><div class="ziele" id="ziele"></div></div><div class="zettel" id="zettel"></div></div></div>
+</section>
+
+<section class="folie" id="f-tank">
+  <div class="szene schatten"><img src="bilder/darnassus-1/tankwechsel.webp" alt="Ein vereister Zwerg-Krieger weicht vor einem riesigen Frostbären zurück, eine Druidin in Bärengestalt springt brüllend vor und übernimmt"></div>
+  <div class="text">
+    <p class="marke">Tankwechsel <span class="neu test">Zum Testen</span></p>
+    <h2>Spotten. Jetzt.</h2>
+    <p class="lock">Manche Bosse machen den Tank mit jedem Treffer schwächer. Dann muss der andere übernehmen. Nova zeigt beiden, wann.</p>
+    <ul class="liste">
+      <li><b>Für jeden Tank eine Karte</b> mit Stapeln und Restzeit.</li>
+      <li><b>Gelbes Band:</b> gleich. <b>Rotes Band:</b> „Spotten!“ oder „Abgeben“.</li>
+      <li><b>Die Grenze stellst du ein:</b> <code>/nova tankwechsel grenze 5</code></li>
+      <li><b>Beim Frostheuler</b> laufen die Stapel nie ab. Dort siehst du die Zahl und einen langen Balken statt des Bands.</li>
+    </ul>
+    <p class="klein">Vorführung, auch allein: <code>/nova tankwechsel test</code></p>
+  </div>
+</section>
+
+<section class="folie" id="f-tankprobe">
+  <div class="szene dunkel"><img src="bilder/darnassus-1/tankwechsel.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Tankwechsel · Probier es</p>
+    <h2>Du und Brakka</h2>
+    <p>Jeder Treffer legt einen Stapel auf. Bei fünf wird gewechselt. Lass den Boss zuschlagen und spotte im richtigen Moment.</p>
+    <div class="reihe"><button id="schlag">Boss schlägt</button><button id="spott">Spotten</button><button id="tneu">Von vorn</button></div>
+    <p class="sagt" id="tsagt" aria-live="polite"></p>
+  </div>
+  <div class="buehne"><div class="tw" id="tw"></div></div>
+</section>
+
+<section class="folie" id="f-mana">
+  <div class="szene schatten"><img src="bilder/darnassus-1/mana.webp" alt="Ein Tank blickt über die Schulter auf seine trinkenden Zauberer und Heiler, über jedem schwebt ein unterschiedlich gefüllter Manakristall"></div>
+  <div class="text">
+    <p class="marke">Mana-Tafel <span class="neu">Neu im Raid</span></p>
+    <h2>Pull erst, wenn die Heiler können</h2>
+    <p class="lock">Die Mana-Tafel zeigt jetzt den ganzen Schlachtzug, auch zu zwanzig oder vierzig.</p>
+    <ul class="liste">
+      <li><b>Heiler stehen zuerst,</b> jeder Balken in Klassenfarbe.</li>
+      <li><b>Zu viel?</b> Ab elf Spielern wählst du: alle, nur Heiler oder deine Gruppe.</li>
+      <li><b>Unter 30 %</b> leuchtet es rot. Wer trinkt, bei dem schlagen Wellen.</li>
+    </ul>
+    <p class="klein">Ansehen, auch allein: <code>/nova mana test 20</code></p>
+  </div>
+</section>
+
+<section class="folie" id="f-manaprobe">
+  <div class="szene dunkel"><img src="bilder/darnassus-1/mana.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Mana-Tafel · Probier es</p>
+    <h2>Wie viel willst du sehen?</h2>
+    <p>Ein Raid mit zwanzig Leuten, zwölf davon mit Mana.</p>
+    <div class="reihe" id="mwahl"><button data-v="alle" aria-pressed="true">Alle</button><button data-v="heiler">Nur Heiler</button><button data-v="gruppe">Meine Gruppe</button></div>
+    <div class="reihe" style="margin-top:.6rem"><button id="trinken">Alle trinken</button><button id="kampf">Kampf</button></div>
+    <p class="sagt" id="msagt" aria-live="polite"></p>
+  </div>
+  <div class="buehne"><div class="mana nv" id="mana"></div></div>
+</section>
+
+<section class="folie" id="f-probe">
+  <div class="szene schatten"><img src="bilder/darnassus-1/probe.webp" alt="Fünf Abenteurer üben auf einer Holzbühne gegen einen Pappdrachen, den ein grinsender Gnom an Seilen bewegt"></div>
+  <div class="text">
+    <p class="marke">NovaSync <span class="neu">Neu</span></p>
+    <h2>Erst proben, dann raiden</h2>
+    <p class="lock">Die Leitung kann den Raid-Umfang jetzt zu fünft im Dungeon üben lassen.</p>
+    <ul class="liste">
+      <li><b>Raid-Probe:</b> Nova verhält sich bei euch fünf wie im Schlachtzug, mit Tafel am Boss, MS und OS. Im Chat steht, wer sie gestartet hat.</li>
+      <li><b>Keine Lust?</b> <code>/nova raid probe aus</code></li>
+      <li><b>NovaSync wacht im Raid von selbst auf:</b> Ansagen, Countdown und Beute-Wünsche laufen dann bei jedem, der Nova hat.</li>
+      <li><b>Wünsche in Discord:</b> Deine Raid-Wünsche und die Teile, die du bekommst, schickt Nova still in die Wunschliste in Discord. Im Moment sieht sie dort nur die Leitung. Magst du das nicht: <code>/nova raid discord aus</code></li>
+    </ul>
+  </div>
+</section>
+
+<section class="folie" id="f-ruhe">
+  <div class="szene schatten"><img src="bilder/darnassus-1/ruhe.webp" alt="Eine Nachtelfen-Druidin sitzt mit einer Tasse unter einem Baum, um sie schweben geschlossene Schriftrollen, nur eine rollt sich neben ihrer Hand auf"></div>
+  <div class="text">
+    <p class="marke">Nova-Mate <span class="neu">Neu</span></p>
+    <h2>Beim Drüberfahren bleibt es ruhig</h2>
+    <p class="lock">Ihr habt es gemeldet, wir haben es geändert: Listen springen nicht mehr auf, nur weil die Maus vorbeikommt.</p>
+    <ul class="liste">
+      <li><b>Kurz stehen bleiben,</b> dann öffnet sich die Liste. Immer nur eine.</li>
+      <li><b>Neben dem Fenster,</b> nicht mehr mitten darüber.</li>
+      <li><b>Wie lange, stellst du ein:</b> Zahnrad → Module → „Listen aufklappen“.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="folie" id="f-questprobe">
+  <div class="szene dunkel"><img src="bilder/darnassus-1/ruhe.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Quest-Einblendung <span class="neu">Neu</span></p>
+    <h2>Fertig? Auch in Ferdinand</h2>
+    <p>„Quest fertig“ und „Ziel erfüllt“ gibt es jetzt in zwei Aussehen. Erledige die Quest und sieh selbst.</p>
+    <div class="reihe" id="qwahl"><button data-v="gold">Gold</button><button data-v="ferd" aria-pressed="true">Ferdinand</button></div>
+    <div class="reihe" style="margin-top:.6rem"><button id="qbrief">Brief aufheben</button><button id="qgreif">Greif füttern</button><button id="qneu">Von vorn</button></div>
+    <p class="sagt" id="qsagt" aria-live="polite"></p>
+    <p class="klein">Gold bleibt eingestellt, bis du wechselst: Zahnrad → Quest-Rahmen. Oder <code>/nova mate ziel look ferdinand</code></p>
+  </div>
+  <div class="buehne"><div class="qfeld">
+    <div class="qp gross ferd" id="qgross"><span class="qi">?</span><span class="qt"><small>QUEST FERTIG</small><b>Post für Darnassus</b></span></div>
+    <div class="qp ferd" id="qklein"><span class="qi">✓</span><span class="qt"><b><span id="qziel">Briefe 3/3</span><i>Post für Darnassus</i></b></span></div>
+    <div class="qlog nv"><h4>Post für Darnassus</h4><div id="qlog"></div></div>
+  </div></div>
+</section>
+
+<section class="folie" id="f-klein">
+  <div class="szene dunkel"><img src="bilder/darnassus-1/werkstatt.webp" alt=""></div>
+  <div class="text breit">
+    <p class="marke">Fixes</p>
+    <h2>Aus der Werkstatt</h2>
+    <div class="karten">
+      <div class="karte"><h3><small>WechselWäsche</small>Rechnet richtiger</h3><p>Waffenkunde ist kein Ausweichen mehr, und „Schaden und Heilung“ wird sauber gegen „Heilung“ verrechnet. „Des Falken“ und „der Stärke“ sind jetzt zwei Teile.</p></div>
+      <div class="karte"><h3><small>WechselWäsche</small>Heilung zählt wieder</h3><p>Manches Heil-Set wertete heimlich nach Schaden. Nova stellt das beim ersten Einloggen richtig.</p></div>
+      <div class="karte"><h3><small>Buff-Leiste</small>Schlachtruf im Kampf</h3><p>Krieger sehen jetzt auch mitten im Kampf, wenn der Schlachtruf fehlt oder ausläuft.</p></div>
+      <div class="karte"><h3><small>Gefährten</small>Punkte bleiben auf der Karte</h3><p>Mitspieler außerhalb des Ausschnitts stehen nicht mehr neben der Weltkarte.</p></div>
+      <div class="karte"><h3><small>Nova</small>Ausgeschaltet? Kein Problem</h3><p>Abgeschaltete Nova-Addons stehen im Zahnrad unter „Module“ und lassen sich dort wieder einschalten.</p></div>
+      <div class="karte"><h3><small>Und außerdem</small>Kleinkram</h3><p>Schraffur weg, wenn der Gegner deinem DoT widersteht. „Kills“ und „erholt“ überlappen nicht mehr. Die Dungeon-Suche kennt LBRS.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="folie" id="f-fix">
+  <div class="szene dunkel"><img src="bilder/darnassus-1/titel.webp" alt=""></div>
+  <div class="text breit">
+    <p class="marke">Holen</p>
+    <h2>Und so kommt es zu dir</h2>
+    <div class="karten">
+      <div class="karte"><h3><small>Erstens</small>In Discord holen</h3><p>Kanal <b>#nova-addons</b>, Knopf <b>Nova-Addons holen</b>. Oder <code>/addons</code> tippen.</p></div>
+      <div class="karte"><h3><small>Zweitens</small>WoW ganz neu starten</h3><p>Es sind neue Addons dabei, da reicht <code>/reload</code> nicht.</p></div>
+      <div class="karte"><h3><small>Drittens</small>Wünsche eintragen</h3><p><code>/nova raid wunsch</code> öffnet die Liste. Tiefengrabhügel und Hyjalgipfel stehen ganz oben.</p></div>
+      <div class="karte"><h3><small>Nur zum Testen</small>Frisch von der Werkbank</h3><p>Heiler-Plan und Tankwechsel waren noch in keinem Raid. Vielleicht verschwinden sie später erst einmal wieder.</p></div>
+      <div class="karte"><h3><small>Nachlesen</small>In den Handbüchern</h3><p>NovaSync-Handbuch, Kapitel 6 (Beute-Wunsch, Raid-Probe) und 7 (Heiler-Plan, Tankwechsel).</p></div>
+      <div class="karte"><h3><small>Es klemmt?</small>Ab in die Werkstatt</h3><p>Hakt etwas, sag es im Discord-Forum <b>nova-werkstatt</b>.</p></div>
+    </div>
+    <p class="recht"><b>© 2026 FLo-Shi. Alle Rechte vorbehalten.</b> Benutzen darfst du Nova gern und kostenlos. Willst du Teile daraus übernehmen, frag bitte vorher. Kopien lassen sich erkennen. Blizzards Symbole gehören Blizzard.</p>
+  </div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id), sichtbar = {};
+const FARBE = { Krieger: "#c69b6d", Druide: "#ff7c0a", Priester: "#ffffff", Paladin: "#f48cba", Schamane: "#3b8bea", Magier: "#3fc7eb", Hexer: "#8788ee", Jäger: "#aad372", Schurke: "#fff468" };
+const wer = (n, k) => `<i style="color:${FARBE[k]}">${n}</i>`;
+function wahl(el, tu) { el.onclick = e => { const b = e.target.closest("button"); if (!b) return; [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); tu(b.dataset.v); }; }
+
+// ---------- Trailer ----------
+const kino = $("trailer"), film = kino.querySelector("video");
+$("trailer-an").onclick = () => { kino.showModal(); film.play().catch(() => {}); };
+$("trailer-zu").onclick = () => kino.close();
+kino.onclick = e => { if (e.target === kino) kino.close(); };
+kino.onclose = () => film.pause();
+kino.onkeydown = e => e.stopPropagation();
+
+// ---------- Beute-Wunsch ----------
+const TEILE = [
+  { n: "Crown of the Hollow Queen", p: "Kopf · Stoff", ms: [["Lysa", "Priester"], ["Funkel", "Magier"]], os: [], faellt: true },
+  { n: "Legguards of Bitter Cold", p: "Beine · Kette", ms: [], os: [["Rukh", "Schamane"]] },
+  { n: "Crystalstring Hornbow", p: "Bogen", ms: [["Fenja", "Jäger"]], os: [["Grimbart", "Krieger"]], faellt: true, an: ["Fenja", "Jäger"] },
+  { n: "Winterhide Cinch", p: "Taille · Leder", ms: [], os: [], faellt: true },
+  { n: "Chillhowl's Dominion", p: "Hände · Platte", ms: [["Brakka", "Krieger"]], os: [] }];
+let ich = [], liegt = false;
+function wMalen() {
+  $("wliste").innerHTML = TEILE.map((t, i) => {
+    const w = ich[i], hat = liegt && t.an, du = '<i style="color:#fff">du</i>', ms = t.ms.map(x => wer(...x)), os = t.os.map(x => wer(...x));
+    if (w === "MS") ms.unshift(du); if (w === "OS") os.unshift(du);
+    let txt = (ms.length ? `<span class="ms">MS</span>${ms.join(", ")}` : "") + (os.length ? `<span class="os">OS</span>${os.join(", ")}` : "");
+    if (!ms.length && os.length) txt += ' <span class="frei">· nur OS</span>';
+    if (!txt) txt = `<span class="frei">${liegt && t.faellt ? "frei – keiner will es" : "–"}</span>`;
+    if (hat) txt = `<span class="hat">✓ ${t.an[0]} hat es bekommen</span>`;
+    return `<div class="wz${liegt ? (t.faellt ? " da" : " weg") : ""}"><div class="teil">${t.n}<small>${t.p}</small></div><div class="wer">${txt}</div><button data-i="${i}" class="${(w || "").toLowerCase()}" ${liegt ? "disabled" : ""} aria-label="Dein Wunsch für ${t.n}: ${w || "keiner"}">${w || "Du"}</button></div>`; }).join("");
+}
+$("wliste").onclick = e => { const b = e.target.closest("button"); if (!b || liegt) return; const i = b.dataset.i; ich[i] = !ich[i] ? "MS" : ich[i] === "MS" ? "OS" : null; wMalen();
+  $("wsagt").textContent = ich[i] ? `Gemerkt: ${ich[i]}. Der ganze Raid sieht es.` : "Wunsch weg."; };
+$("kill").onclick = () => { liegt = true; wMalen(); $("wsagt").textContent = "Frostheuler liegt. Es leuchtet nur noch, was gefallen ist. Fenjas Wunsch hat sich von selbst gestrichen."; };
+$("wneu").onclick = () => { liegt = false; ich = []; wMalen(); $("wsagt").textContent = ""; };
+wMalen();
+
+// ---------- Heiler-Plan ----------
+const HEILER = [["Lysa", "Priester"], ["Anselm", "Paladin"], ["Miriel", "Druide"], ["Rukh", "Schamane"]];
+const ZIELE = [["Grimbart", "Haupttank"], ["Brakka", "Zweiter Tank"], ["Haltender Tank", "wer den Boss gerade hat"], ["Raid", "Gruppe 1–2"]];
+let ort = {}, griff = null;
+const hKnopf = i => `<button class="heiler${griff === i ? " an" : ""}" data-h="${i}" style="--c:${FARBE[HEILER[i][1]]}">${HEILER[i][0]}</button>`;
+function pMalen() {
+  const frei = HEILER.map((_, i) => i).filter(i => ort[i] == null);
+  $("frei").innerHTML = frei.map(hKnopf).join("") || '<span class="nochleer">alle eingeteilt</span>';
+  $("ziele").innerHTML = ZIELE.map(([n, u], z) => `<div class="sp${griff != null ? " bereit" : ""}" data-z="${z}"><h4>${n} <small style="font:.75rem var(--schrift);color:#a99a78">${u}</small></h4>${HEILER.map((_, i) => ort[i] === z ? hKnopf(i) : "").join("") || '<span class="nochleer">noch niemand</span>'}</div>`).join("");
+}
+document.querySelector(".plan").onclick = e => {
+  const h = e.target.closest("[data-h]"), z = e.target.closest("[data-z]");
+  if (h && !(griff != null && z && griff !== +h.dataset.h)) griff = griff === +h.dataset.h ? null : +h.dataset.h;
+  else if (z && griff != null) { ort[griff] = +z.dataset.z; griff = null; $("zettel").innerHTML = ""; }
+  pMalen(); $("psagt").textContent = griff != null ? `${HEILER[griff][0]} gewählt. Wohin?` : "";
+};
+$("verteilen").onclick = () => { ort = { 0: 0, 1: 0, 2: 1, 3: 3 }; griff = null; $("zettel").innerHTML = ""; pMalen(); $("psagt").textContent = "Mein Vorschlag. Umstellen darfst du alles."; };
+$("pleer").onclick = () => { ort = {}; griff = null; $("zettel").innerHTML = ""; pMalen(); $("psagt").textContent = ""; };
+$("senden").onclick = () => {
+  const wen = HEILER.map((h, i) => [h, ort[i]]).filter(x => x[1] != null);
+  if (!wen.length) return $("psagt").textContent = "Noch ist niemand eingeteilt.";
+  $("zettel").innerHTML = wen.map(([h, z], n) => `<div style="animation-delay:${n * .12}s"><small>Zettel für ${h[0]}</small><br>Du heilst<b>${z === 3 ? "Gruppe 1–2" : z === 2 ? "Grimbart, Brakka" : ZIELE[z][0]}</b>${z < 3 ? '<span class="lb" style="display:block"></span>' : ""}</div>`).join("");
+  const off = HEILER.length - wen.length; $("psagt").textContent = `${wen.length} Zettel verschickt.` + (off ? ` ${off} Heiler ohne Aufgabe.` : " Alle wissen Bescheid.");
+};
+pMalen();
+
+// ---------- Tankwechsel ----------
+const GRENZE = 5; let T;
+function tMalen(text) {
+  $("tw").innerHTML = [["Du", "Krieger"], ["Brakka", "Krieger"]].map(([n, k], i) => { const s = T.st[i], halt = T.halter === i, art = s >= GRENZE ? "rot" : s === GRENZE - 1 ? "gelb" : "voll";
+    return `<div class="tk${halt ? " haelt" : ""}"><h4><span style="color:${FARBE[k]}">${n}</span><small>${halt ? "hält den Boss" : s ? "läuft ab" : "frei"}</small></h4><div class="st">${Array.from({ length: GRENZE }, (_, j) => `<i class="${j < s ? art : ""}"></i>`).join("")}</div><div class="bd ${halt && s >= GRENZE ? "jetzt" : halt && s === GRENZE - 1 ? "vor" : ""}">${s >= GRENZE ? (i ? "SPOTTEN!" : "ABGEBEN") : "Gleich wechseln"}</div></div>`; }).join("");
+  if (text != null) $("tsagt").textContent = text;
+}
+const tNeu = () => { T = { st: [0, 0], halter: 0 }; tMalen("Du hältst den Boss."); };
+$("schlag").onclick = () => { const h = T.halter, a = 1 - h; T.st[h] = Math.min(GRENZE, T.st[h] + 1); T.st[a] = Math.max(0, T.st[a] - 1); const s = T.st[h];
+  tMalen(s >= GRENZE ? (h ? "Brakka hat fünf Stapel. Spotte!" : "Du hast fünf Stapel. Brakka muss spotten!") : s === GRENZE - 1 ? "Noch einer, dann wird gewechselt." : `Stapel ${s}.`); };
+$("spott").onclick = () => { const s = T.st[T.halter]; T.halter = 1 - T.halter; tMalen(s >= GRENZE ? (T.halter ? "Sauber! Brakka hat ihn, deine Stapel laufen ab." : "Sauber! Du hast ihn wieder.") : "Etwas früh, aber er steht."); };
+$("tneu").onclick = tNeu; tNeu();
+
+// ---------- Quest-Einblendung ----------
+let post;
+const qZeig = (id, steht) => { const el = $(id); el.getAnimations().forEach(a => a.cancel()); el.style.opacity = 0;   // Zeiten wie in Nova-Mate: herein 0,35 s, hinaus 0,8 s
+  const g = 350 + steht + 800; el.animate([{ opacity: 0, scale: .85, filter: "brightness(1.9)" }, { opacity: 1, scale: 1, filter: "brightness(1.6)", offset: 350 / g }, { filter: "brightness(1)", offset: 1200 / g }, { opacity: 1, scale: 1, offset: (350 + steht) / g }, { opacity: 0, scale: 1 }], g); };
+const qMalen = () => { $("qlog").innerHTML = [["Briefe", post.b, 3], ["Greif gefüttert", post.g, 1]].map(([n, a, z]) => `<p class="${a >= z ? "voll" : ""}">${n} <b>${a}/${z}</b></p>`).join(""); $("qbrief").disabled = post.b >= 3; $("qgreif").disabled = post.g >= 1; };
+const qTu = (was, ziel, voll) => { post[was]++; qMalen(); $("qgross").style.opacity = $("qklein").style.opacity = 0; if (!voll()) return $("qsagt").textContent = `Noch ${3 - post.b}.`;
+  if (post.b >= 3 && post.g >= 1) { $("qklein").getAnimations().forEach(a => a.cancel()); $("qklein").style.opacity = 0; qZeig("qgross", 5000); $("qsagt").textContent = "Quest fertig. Ab zum Abgeben!"; }
+  else { $("qziel").textContent = ziel; qZeig("qklein", 3000); $("qsagt").textContent = "Ein Ziel ist voll, das andere noch offen. Dafür reicht die kleine Platte."; } };
+$("qbrief").onclick = () => qTu("b", "Briefe 3/3", () => post.b >= 3);
+$("qgreif").onclick = () => qTu("g", "Greif gefüttert 1/1", () => true);
+const qNeu = () => { post = { b: 0, g: 0 }; qMalen(); $("qsagt").textContent = ""; $("qziel").textContent = "Briefe 3/3"; for (const id of ["qgross", "qklein"]) { $(id).getAnimations().forEach(a => a.cancel()); $(id).style.opacity = 1; } };
+$("qneu").onclick = qNeu; qNeu();
+wahl($("qwahl"), v => { for (const id of ["qgross", "qklein"]) { $(id).classList.toggle("ferd", v === "ferd"); $(id).getAnimations().forEach(a => a.cancel()); $(id).style.opacity = 1; } });
+
+// ---------- Mana-Tafel ----------
+const MANA = [["Lysa", "Priester", 92, 1, 1], ["Anselm", "Paladin", 78, 1, 0], ["Miriel", "Druide", 64, 1, 0], ["Rukh", "Schamane", 27, 1, 1], ["Odo", "Priester", 71, 1, 0], ["Funkel", "Magier", 55, 0, 1], ["Nebula", "Magier", 83, 0, 0], ["Xar", "Hexer", 48, 0, 0], ["Zilla", "Hexer", 22, 0, 0], ["Fenja", "Jäger", 90, 0, 1], ["Tove", "Jäger", 66, 0, 0], ["Weda", "Druide", 74, 0, 0]].map(([n, k, m, h, g]) => ({ n, k, m, h, g }));
+let blick = "alle";
+function mMalen() {
+  const l = MANA.filter(x => blick === "alle" || (blick === "heiler" ? x.h : x.g)), sp = l.length > 10 ? Math.ceil(l.length / 2) : l.length;
+  $("mana").style.gridTemplateRows = `repeat(${sp}, auto)`;
+  $("mana").innerHTML = l.map(x => `<div class="mb${x.m < 30 ? " leer" : ""}"><i style="width:${x.m}%;--c:${FARBE[x.k]}"></i><span><b>${x.h ? "✚ " : ""}${x.n}</b><b>${Math.round(x.m)} %</b></span></div>`).join("");
+  const arm = l.filter(x => x.m < 30).map(x => x.n);
+  $("msagt").textContent = arm.length ? `Warte noch: ${arm.join(" und ")} ${arm.length > 1 ? "sind" : "ist"} fast leer.` : "Alle haben Mana. Los geht's!";
+}
+wahl($("mwahl"), v => { blick = v; mMalen(); });
+$("trinken").onclick = () => { MANA.forEach(x => x.m = Math.min(100, x.m + 25)); mMalen(); };
+$("kampf").onclick = () => { MANA.forEach((x, i) => x.m = Math.max(4, x.m - 12 - i * 7 % 23)); mMalen(); };
+mMalen();
+
+// ---------- Blättern ----------
+const folien = [...document.querySelectorAll(".folie")];
+folien.forEach((f, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Folie ${i + 1}: ${f.querySelector("h1,h2").textContent}`); b.onclick = () => f.scrollIntoView(); $("nav").append(b); });
+const beob = new IntersectionObserver(es => es.forEach(e => sichtbar[e.target.id] = e.isIntersecting), { threshold: .2 });
+folien.forEach(f => beob.observe(f));
+const aktuell = () => folien.reduce((a, f, i) => Math.abs(f.getBoundingClientRect().top) < Math.abs(folien[a].getBoundingClientRect().top) ? i : a, 0);
+const punkte = () => { const a = aktuell(); [...$("nav").children].forEach((b, i) => b.classList.toggle("an", i === a)); };
+addEventListener("scroll", punkte, { passive: true }); punkte();
+addEventListener("keydown", e => {
+  if (e.target.closest?.("input") || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || (e.key === " " && e.target.closest?.("button, a, [role=button]"))) return;
+  const d = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key) ? -1 : 0;
+  if (!d) return;
+  e.preventDefault(); folien[Math.max(0, Math.min(folien.length - 1, aktuell() + d))].scrollIntoView();
+});
+</script>
+</body>
+</html>
