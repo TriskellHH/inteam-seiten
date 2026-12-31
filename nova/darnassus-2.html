@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova-Greifenpost Darnassus #2, das Community Update 2: Auf Stufe 60 klappt Nova-Mate zur Mini-Nova zusammen. Vier Formen, fünf Farben, alle Knöpfe bei Maus drauf. Dazu rechnet die WechselWäsche genauer.">
+<title>Mini-Nova – Community Update 2 · Nova-Greifenpost</title>
+<style>
+@font-face { font-family: "PT Sans Narrow"; src: url(bilder/ungoro-1/PTSansNarrow.ttf); }
+:root {
+  color-scheme: dark;
+  --kopf: "Friz Quadrata", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --schrift: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #100c08; --panel: #1a140e; --linie: #4a3a26; --tinte: #f5efe2; --leise: #d2c8b6;
+  --gold: #e9b94f; --gold-hell: #ffe19a; --gruen: #6fe07f; --rot: #ff4a3a; --blau: #80b8ff;
+  --kontur: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000, 0 2px 4px #000;
+}
+html { font-size: clamp(16px, min(1.3vw, 2.32vh), 60px); scroll-snap-type: y mandatory; scroll-behavior: smooth; background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tinte); font: 1rem/1.5 var(--schrift); }
+.folie { height: 100svh; min-height: 34rem; scroll-snap-align: start; position: relative; overflow: hidden; display: flex; align-items: center; gap: 2.5rem; padding: 1.6rem 3rem; }
+.text { position: relative; z-index: 3; width: 27rem; flex: none; }
+.marke { font-weight: 600; color: var(--gold); margin: 0 0 .6rem; }
+.neu { margin-left: .5rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .8rem; background: var(--gold); color: #1c1302; }
+.neu.addon { background: #6fe07f; color: #08200f; }
+h1.wort { font: 400 4rem/1.02 var(--kopf); margin: 0 0 1rem; color: var(--gold-hell); text-shadow: 0 .1rem 1.6rem #000; text-wrap: balance; }
+h2 { font: 400 3.1rem/1.08 var(--kopf); margin: 0 0 1.1rem; text-wrap: balance; text-shadow: 0 .1rem 1.4rem #000c; }
+h3 { font: 400 1.35rem/1.25 var(--kopf); color: var(--gold-hell); margin: 0 0 .35rem; }
+p { margin: 0 0 .9rem; color: var(--leise); }
+b { color: var(--tinte); font-weight: 600; }
+.lock { font-size: 1.45rem; line-height: 1.4; color: #f0eadc; }
+ul.liste { margin: 0 0 1rem; padding: 0; list-style: none; }
+ul.liste li { margin: 0 0 .6rem; padding-left: 1.6rem; position: relative; color: var(--leise); }
+ul.liste li::before { content: ""; position: absolute; left: 0; top: .12em; width: 1.15rem; height: 1.15rem; background: url(bilder/ungoro-1/stein_gold.png) center/contain no-repeat; }
+.klein { font-size: .9rem; color: #b3a892; }
+code, kbd { font: .88em/1.3 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; background: #221a10; border: 1px solid var(--linie); border-radius: .3rem; padding: .05rem .4rem; color: #f5ecd8; white-space: nowrap; }
+.prototyp { display: inline-block; margin-top: .4rem; padding: .45rem .8rem; border: 1px solid #5f5426; border-radius: .35rem; background: #17170bcc; color: #ecd796; font-size: .92rem; }
+.reihe { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+.reihe button, .knopf { font: .94rem var(--schrift); color: #f3eedb; text-shadow: 0 1px 2px #000; background: none; border: 0 solid transparent; border-image: url(bilder/ungoro-1/knopf.webp) 34 62 fill / .42rem .85rem; padding: .55rem 1.1rem; cursor: pointer; }
+.reihe button:hover, .knopf:hover { filter: brightness(1.35); }
+.reihe button[aria-pressed=true] { color: var(--gold-hell); background: radial-gradient(closest-side, #ffbe3d66, transparent); filter: brightness(1.45) saturate(1.3) drop-shadow(0 0 .35rem #ffbe3d99); }
+:focus-visible { outline: 2px solid var(--gold-hell); outline-offset: 2px; }
+
+.szene { position: absolute; inset: 0; overflow: hidden; }
+.szene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.schatten::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #100c08f5, #100c08d9 30%, #100c0840 55%, transparent 75%); }
+.schatten img { object-position: right center; }
+.dunkel::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #100c08d4; }
+@media (min-width: 901px) and (max-aspect-ratio: 16/10) { .schatten img { position: absolute; right: 0; bottom: 0; height: min(100%, 62.5vw); -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); } }
+#f-titel .schatten::after { background: linear-gradient(90deg, #100c08f0, #100c08b8 24%, #100c0833 42%, transparent 55%); }
+#f-titel .lock, #f-titel .marke { text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.buehne { position: relative; z-index: 3; flex: 1; display: grid; place-items: center; min-width: 0; }
+.kasten { background: #0d0a07d6; border-radius: .6rem; padding: 1.3rem 1.5rem; box-shadow: 0 10px 40px #000a; }
+
+/* ---------- Titel ---------- */
+.spruenge { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin: 1.2rem 0 1.3rem; }
+.spruenge a { color: #fff; text-decoration: none; font: 1.12rem var(--kopf); padding: .2rem 0; border-bottom: 1px solid transparent; text-shadow: 0 1px 4px #000; }
+.spruenge a:hover { border-color: var(--gold); }
+.weiter { position: absolute; z-index: 3; bottom: 1.2rem; left: 3rem; color: #b3a892; font-size: .9rem; }
+
+/* ---------- Darnassus #2 · Mini-Nova ---------- */
+.schriftzug { width: 27rem; max-width: 100%; display: block; margin: 0 0 1rem -.6rem; filter: drop-shadow(0 .3rem 1.2rem #000c); }
+#f-titel h1 { margin: 0; line-height: 0; }
+.sagt { min-height: 3em; margin-top: 1rem; font: 1.08rem/1.4 var(--kopf); color: #fff; text-shadow: var(--kontur); }
+#f-falten .text, #f-ueber .text, #f-wahl .text { width: 23rem; }
+.reihe + .reihe { margin-top: .6rem; }
+
+/* Spielbild: 640 × 500 Einheiten, als Ganzes skaliert */
+.welt { position: relative; width: 100%; max-width: 46rem; aspect-ratio: 640 / 500; overflow: hidden; border: 1px solid #5f5426; box-shadow: 0 14px 40px #000c; background: #0b0d12; }
+.welt > .innen { position: absolute; left: 0; top: 0; width: 640px; height: 500px; transform-origin: 0 0; user-select: none; -webkit-user-select: none; }
+.welt .bg { position: absolute; inset: 0; background: linear-gradient(#0b0d1433, #0b0d1455), url(bilder/darnassus-2/unterwegs.webp) 0 45% / 1067px auto; }
+.welt canvas { position: absolute; inset: 0; width: 640px; height: 500px; pointer-events: none; z-index: 5; }
+.fen, .flug { position: absolute; font-family: var(--kopf); color: #f0f2f5; background: #0a0d12eb; border: 1px solid #ffffff1f; }
+.fen { left: 60px; top: 50px; width: 390px; padding: 0 16px 9px; z-index: 2; }
+.fen::before { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, #d6b460b3, transparent); }
+.fen .kopf { height: 62px; position: relative; } .fen .st { position: absolute; left: 0; top: 11px; width: 44px; text-align: center; font-size: 29px; line-height: 30px; color: #d6b55f; } .fen .st small { display: block; font-size: 10px; line-height: 12px; letter-spacing: 1px; color: #8a92a0; }
+.fen .n1 { position: absolute; left: 60px; top: 14px; font-size: 16px; line-height: 19px; } .fen .n2 { position: absolute; left: 60px; top: 35px; font-size: 13px; line-height: 16px; color: #98a0ae; }
+.fen .kn { position: absolute; right: -8px; top: 9px; display: flex; gap: 5px; } .fen .kn > * { width: 23px; height: 23px; padding: 0; border: 0; background: none; } .fen .kn img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.fen .kn button { cursor: pointer; } .fen .kn button:hover { filter: brightness(1.5) drop-shadow(0 0 4px #fff8); }
+.zl { display: flex; align-items: center; gap: 9px; height: 25px; font-size: 15px; color: #b9c0cb; white-space: nowrap; } .zl img { width: 18px; height: 18px; } .zl b { margin-left: auto; font-weight: 400; color: #eef0f3; } .zl b.rot { color: #ff6b5e; }
+.fen .zeilen { border-top: 1px solid #ffffff14; padding-top: 4px; }
+
+.stein { position: absolute; z-index: 6; border: 0; background: none; padding: 0; cursor: pointer; transform: translate(-50%, -50%); display: grid; place-items: center; }
+.stein .schein { position: absolute; left: 50%; top: 50%; width: 170%; height: 230%; translate: -50% -50%; background: radial-gradient(closest-side, rgb(var(--l) / .6), rgb(var(--l) / .16) 45%, transparent); animation: atmen 1.8s ease-in-out infinite alternate; pointer-events: none; }
+.stein.warn .schein { animation-duration: .65s; }
+@keyframes atmen { from { opacity: .25; } to { opacity: .8; } }
+.stein > img.sy { position: relative; display: block; }
+.stein .brief { position: absolute; width: 30%; max-width: 24px; right: -9px; top: -11px; box-shadow: 0 0 0 1px #000; animation: atmen 1.2s ease-in-out infinite alternate reverse; } .stein .ruf { position: absolute; right: -9px; bottom: -12px; font: 26px var(--kopf); color: #ffd133; text-shadow: var(--kontur); }
+.plak { --h: 30px; position: relative; display: block; height: var(--h); width: calc(var(--h) * 3.05); background: #1a1a1a; border: max(1px, calc(var(--h) * .045)) solid #000; border-bottom-color: #000; font: calc(var(--h) * .74)/1 "PT Sans Narrow", sans-serif; letter-spacing: .17em; text-indent: .17em; text-align: center; padding-top: calc(var(--h) * .05); color: #ededed; text-shadow: .04em .04em 0 #000; }
+.plak::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: rgb(var(--f)); box-shadow: 0 calc(var(--h) * -.045) 0 #000; } .plak.rot { color: rgb(var(--f)); }
+
+.flug { z-index: 4; } .flug .kn { display: flex; gap: 9px; padding: 10px 13px; } .flug .kn button { width: 33px; height: 33px; padding: 0; background: #07090d; border: 1px solid #d6b55f88; cursor: pointer; position: relative; } .flug .kn button:hover, .flug .kn button.an { border-color: var(--gold-hell); filter: brightness(1.35); } .flug .kn button.zu { border-color: #73f294; }
+.flug .kn img { width: 100%; height: 100%; display: block; object-fit: contain; } .flug .kn .luecke { margin-left: 11px; } .flug .kn .schloss::after { content: ""; position: absolute; right: 2px; bottom: 2px; width: 11px; height: 9px; background: #ffc83d; border-radius: 1px; box-shadow: 0 0 0 1px #000; } .flug .kn .schloss::before { content: ""; position: absolute; right: 4px; bottom: 10px; width: 7px; height: 6px; border: 2px solid #ffc83d; border-bottom: 0; border-radius: 4px 4px 0 0; z-index: 1; }
+.flug .zeilen { border-top: 1px solid #ffffff14; margin: 0 15px; padding: 4px 0 8px; }
+.svgf { background: #0b0f18; }
+
+/* Melden */
+.dreimal { display: grid; gap: 1.1rem; width: 27rem; max-width: 100%; }
+.dreimal .mz { display: grid; grid-template-columns: 9rem 1fr; align-items: center; gap: 1.4rem; padding: .95rem 1.2rem; background: #0d0f14ee; border: 1px solid #454f6b; color: var(--leise); } .dreimal .mz b { display: block; font: 1.25rem var(--kopf); color: var(--gold-hell); }
+.dreimal .stein { position: relative; left: auto; top: auto; transform: none; justify-self: center; cursor: inherit; }
+
+/* Aussuchen */
+.schau { width: 34rem; max-width: 100%; padding: 1.4rem 1.5rem 1.5rem; background: #0d0f14ee; border: 1px solid #454f6b; }
+.schau .gross { height: 13rem; display: grid; place-items: center; } .schau .stein { position: relative; left: auto; top: auto; transform: none; cursor: default; }
+.symw { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: .6rem; } .symw button { display: grid; grid-template-rows: 3.4rem auto; place-items: center; gap: .3rem; padding: .7rem .3rem .55rem; background: #14171f; border: 1px solid #323a4a; color: var(--leise); font: .92rem var(--schrift); cursor: pointer; } .symw img { height: 3.3rem; } .symw .plak { --h: 2rem; }
+.farw { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; margin-top: .6rem; } .farw button { padding: .6rem .2rem .5rem; background: #14171f; border: 1px solid #323a4a; color: var(--leise); font: .92rem var(--schrift); cursor: pointer; } .farw button::before { content: ""; display: block; height: .5rem; margin: 0 .5rem .45rem; background: rgb(var(--f)); }
+.symw button:hover, .farw button:hover { background: #1f2430; } .symw button[aria-pressed=true], .farw button[aria-pressed=true] { border-color: var(--gold); color: #fff; background: #221f17; }
+
+/* Handgriffe */
+.griffe { width: 100%; border-collapse: collapse; margin: .4rem 0 1.2rem; } .griffe th { width: 13.5rem; text-align: left; font: 1.16rem var(--kopf); color: var(--gold-hell); vertical-align: baseline; padding: .42rem 1rem .42rem 0; } .griffe td { color: var(--leise); padding: .42rem 0; } .griffe tr + tr > * { border-top: 1px solid #ffffff14; }
+.zweispalt { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.6rem; } .befehle p { margin: 0 0 .5rem; font-size: .95rem; } .befehle code { display: inline-block; margin-bottom: .1rem; }
+@media (min-width: 901px) { #f-was .text { width: 24rem; } #f-was .schatten::after { background: linear-gradient(90deg, #100c08f7, #100c08f0 30%, #100c08b0 40%, transparent 54%); } }
+
+/* ---------- Fixes ---------- */
+.karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.9rem; margin: 1.6rem .75rem .75rem; } .breit { width: 100%; max-width: 64rem; }
+.karte { position: relative; background: #140f09e6; padding: 1.15rem 1.4rem; } .karte p { margin: 0; }
+.karte::before { content: ""; position: absolute; inset: -.75rem; border: 0 solid transparent; border-image: url(bilder/ungoro-1/rahmen.webp) 150 / 2.5rem; pointer-events: none; }
+.karte h3 small { display: block; font: .75rem var(--schrift); color: #b3a892; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2rem; }
+#f-fix .karten { gap: 1.5rem; margin-top: 1rem; } #f-fix .karte p { font-size: .92rem; } #f-fix h2 { margin-bottom: .4rem; font-size: 2.5rem; } #f-fix .karte { padding: .9rem 1.2rem; } #f-fix { padding-top: 1rem; padding-bottom: 1rem; }
+.recht { margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #5f5426; font-size: .95rem; }
+
+.nav { position: fixed; right: 1rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .6rem; z-index: 10; }
+.nav button { width: .8rem; height: .8rem; rotate: 45deg; border: 1px solid var(--gold-hell); background: #100c0899; padding: 0; cursor: pointer; } .nav button.an { background: var(--gold); }
+
+@media (max-width: 900px) {
+  html { scroll-snap-type: none; }
+  .folie { height: auto; min-height: 0; display: block; padding: 0 1.1rem 2.6rem; }
+  .text, .breit { width: auto !important; } h2 { font-size: 2.1rem; } h1.wort { font-size: 2.8rem; } .nav, .weiter { display: none; }
+  .szene { position: relative; inset: auto; margin: 0 -1.1rem 1rem; height: 94vw; } .szene img { object-position: right center; }
+  .schatten::after { background: linear-gradient(transparent 60%, #100c08) !important; }
+  .dunkel { position: absolute !important; inset: 0 !important; height: auto !important; margin: 0 !important; }
+  #f-probe, #f-form, #f-instwo, #f-fix { padding-top: 2rem; }
+  .buehne { margin: 1.4rem -1.1rem 0; padding: 0 1.1rem; overflow-x: auto; } .wiese { height: auto; } .bank.tafel { padding: 0 8px; } .karten { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .griff { display: none; } .wo { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1rem .6rem; } .wo .mitte::before { display: none; } .ampel div { grid-template-columns: 1fr; gap: .1rem; } .nz b { white-space: normal; text-align: right; } .rad .nr { right: -.6rem; top: -1.9rem; } .inst { margin: 0 auto; zoom: 1.2; } .ding.weg { transform: translate(8rem, -9rem) rotate(50deg) scale(.35); }
+}
+@media (max-height: 560px) { html { scroll-snap-type: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (max-width: 900px) {
+  .buehne { width: 100%; grid-template-columns: minmax(0, 1fr); } #f-falten, #f-ueber, #f-wahl, #f-griffe, #f-fix { padding-top: 2rem; }
+  .zweispalt { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } .griffe th { width: 9.5rem; font-size: 1.02rem; } .befehle code { white-space: normal; } .schriftzug { margin-left: 0; } .schau { padding: 1rem; } .symw { grid-template-columns: 1fr 1fr; } .dreimal .mz { grid-template-columns: 7rem 1fr; padding: .8rem; } .schau .gross { height: 10rem; overflow: hidden; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Folien"></nav>
+
+<section class="folie" id="f-titel">
+  <div class="szene schatten"><img src="bilder/darnassus-2/titel.webp" alt="Silvesternacht unter dem Weltenbaum von Darnassus: Eine Nachtelfen-Druidin zeigt ihren Freunden einen kleinen, saphirblau leuchtenden Kristall, oben fliegt der Post-Greif"></div>
+  <div class="text" style="width:28rem">
+    <p class="marke">Nova-Greifenpost · Darnassus #2</p>
+    <h1><img class="schriftzug" src="bilder/darnassus-2/schriftzug.webp" alt="Mini-Nova – Community Update 2"></h1>
+    <p class="lock">Stufe 60, fertig gelevelt? Dann darf sich das Fenster kleinmachen. Es bleibt eine kleine Plakette, und alles Wichtige steckt darin.</p>
+    <div class="spruenge">
+      <a href="#f-was">Was ist das?</a><a href="#f-falten">Ausprobieren</a><a href="#f-ueber">Maus drauf</a><a href="#f-melden">Warnungen</a><a href="#f-wahl">Aussuchen</a><a href="#f-wann">Wann?</a><a href="#f-griffe">Spickzettel</a><a href="#f-waesche">WechselWäsche</a><a href="#f-fix">Holen</a>
+    </div>
+    <span class="prototyp">⚙️ Gnomen-Prototyp aus der InTeam-Werkstatt – noch in Arbeit</span>
+  </div>
+  <span class="weiter">weiter mit Pfeiltaste, Leertaste oder Mausrad</span>
+</section>
+
+<section class="folie" id="f-was">
+  <div class="szene schatten"><img src="bilder/darnassus-2/verwandlung.webp" alt="Eine dunkle Holztafel mit goldenem Rahmen zerspringt in blau glühende Splitter, die in einen kleinen Kristall fliegen"></div>
+  <div class="text">
+    <p class="marke">Mini-Nova <span class="neu">Neu</span></p>
+    <h2>Großes Fenster, kleines Schild</h2>
+    <p class="lock">Tempo, Restzeit, XP pro Stunde: Auf 60 braucht das keiner mehr. Die Knöpfe daran schon.</p>
+    <ul class="liste">
+      <li><b>Von selbst auf 60:</b> Zehn Sekunden nach dem Einloggen fährt Nova-Mate zur Mini-Nova zusammen.</li>
+      <li><b>Nichts geht verloren:</b> Farmen, Karte und Einstellungen klappen aus, sobald die Maus drauf ist.</li>
+      <li><b>Ein Klick,</b> und das große Fenster ist wieder da.</li>
+      <li><b>Im Kampf wartet sie,</b> bis du fertig bist.</li>
+    </ul>
+    <p class="klein">Du levelst noch? Dann bleibt alles, wie es ist. Haben kannst du sie trotzdem, siehe „Wann?“.</p>
+  </div>
+</section>
+
+<section class="folie" id="f-falten">
+  <div class="szene dunkel"><img src="bilder/darnassus-2/verwandlung.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Mini-Nova · Probier es</p>
+    <h2>Zusammenklappen und zurück</h2>
+    <p>So läuft es auch im Spiel, in denselben Sekunden. Klick rechts auf den kleinen Kristall am Fenster, dann auf die Mini-Nova.</p>
+    <div class="reihe"><button data-tu="klapp">Zusammenklappen</button></div>
+    <div class="reihe" data-look><button data-s="plakette">Plakette</button><button data-s="diamant">Diamant</button></div>
+    <p class="sagt" aria-live="polite"></p>
+    <p class="klein">Die Plakette verwandelt sich ruhig. Diamant, Stern und Triskell zerbrechen das Fenster in Splitter.</p>
+  </div>
+  <div class="buehne"><div class="welt" id="w-falten"></div></div>
+</section>
+
+<section class="folie" id="f-ueber">
+  <div class="szene dunkel"><img src="bilder/darnassus-2/verwandlung.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Mini-Nova · Probier es</p>
+    <h2>Maus drauf, Knöpfe da</h2>
+    <p>Halte die Maus auf die Mini-Nova. <b>Rechtsklick</b> wechselt zwischen den beiden Formen:</p>
+    <ul class="liste">
+      <li><b>Kästchen:</b> die Knöpfe und darunter deine Zeilen, zum Beispiel Haltbarkeit, Ruf und Berufe.</li>
+      <li><b>Leiste:</b> nur die Knöpfe, schmal daneben. Warnungen hängen trotzdem dran.</li>
+    </ul>
+    <div class="reihe"><button data-tu="drauf">Maus drauf</button><button data-tu="rechts">Rechtsklick</button></div>
+    <p class="sagt" aria-live="polite"></p>
+  </div>
+  <div class="buehne"><div class="welt" id="w-ueber"></div></div>
+</section>
+
+<section class="folie" id="f-melden">
+  <div class="szene schatten"><img src="bilder/darnassus-2/melden.webp" alt="Ein Krieger mit rissiger Rüstung schaut ertappt auf einen rot leuchtenden Kristall, hinter ihm bringt der Post-Greif einen Brief, der Zwergenschmied hält schon den Hammer bereit"></div>
+  <div class="text">
+    <p class="marke">Mini-Nova</p>
+    <h2>Klein, aber nicht stumm</h2>
+    <p class="lock">Mit dem Fenster verschwänden auch seine Warnungen. Darum sagt die Mini-Nova selbst Bescheid.</p>
+    <div class="dreimal" id="meld"></div>
+  </div>
+</section>
+
+<section class="folie" id="f-wahl">
+  <div class="szene dunkel"><img src="bilder/darnassus-2/auswahl.webp" alt=""></div>
+  <div class="text">
+    <p class="marke">Mini-Nova · Probier es</p>
+    <h2>Such dir eine aus</h2>
+    <p class="lock">Vier Formen, fünf Farben. Was du hier wählst, siehst du auf allen Folien.</p>
+    <ul class="liste">
+      <li><b>Nova:</b> die flache Plakette, so ist es eingestellt.</li>
+      <li><b>Diamant, Nova-Stern, Triskell:</b> mit Splittern und Licht.</li>
+      <li><b>Blau, Grün, Violett, Gold oder Silber:</b> Bei der Plakette färbt sich die Linie unten.</li>
+    </ul>
+    <p class="klein">Im Spiel: Zahnrad → Aussehen → „Mini-Nova“</p>
+  </div>
+  <div class="buehne"><div class="schau"><div class="gross" id="gross"></div><div class="symw" id="symw"></div><div class="farw" id="farw"></div></div></div>
+</section>
+
+<section class="folie" id="f-wann">
+  <div class="szene schatten"><img src="bilder/darnassus-2/unterwegs.webp" alt="Ein junger Abenteurer in einfacher Lederrüstung wandert bei Sonnenaufgang, neben seiner Schulter schwebt ein kleiner blauer Kristall"></div>
+  <div class="text">
+    <p class="marke">Mini-Nova</p>
+    <h2>Auch schon beim Leveln</h2>
+    <p class="lock">Wann sich das Fenster kleinmacht, bestimmst du. Für jeden Char einzeln.</p>
+    <ul class="liste">
+      <li><b>Auf 60:</b> so ist es eingestellt. Vorher ändert sich nichts.</li>
+      <li><b>Jede Stufe:</b> dasselbe schon beim Leveln. Bei Maus drauf siehst du Stufe, XP und Restzeit.</li>
+      <li><b>Immer:</b> Der Char startet gleich klein, ohne Fenster und ohne Animation.</li>
+      <li><b>Nie:</b> Das Fenster bleibt, bis du selbst umschaltest.</li>
+    </ul>
+    <p class="klein">Zahnrad → Aussehen → „Mini-Nova“ → „Zusammenklappen“. Von Hand geht es jederzeit: der kleine Kristall ganz rechts oben am Fenster.</p>
+  </div>
+</section>
+
+<section class="folie" id="f-griffe">
+  <div class="szene dunkel"><img src="bilder/darnassus-2/auswahl.webp" alt=""></div>
+  <div class="text breit">
+    <p class="marke">Mini-Nova</p>
+    <h2>Der Spickzettel</h2>
+    <div class="zweispalt">
+      <div><table class="griffe">
+        <tr><th>Maus drauf</th><td>Knöpfe klappen aus</td></tr>
+        <tr><th>Klick</th><td>großes Fenster zurück</td></tr>
+        <tr><th>Rechtsklick</th><td>Kästchen oder Leiste</td></tr>
+        <tr><th>Ziehen</th><td>verschieben, das Fenster zieht mit</td></tr>
+        <tr><th>Umschalt + Mausrad</th><td>Größe, 60 bis 200 %</td></tr>
+        <tr><th>Knopf mit Schloss</th><td>dieser Char immer als Mini-Nova</td></tr>
+      </table>
+      <p>Zu langsam oder zu verspielt? Im Zahnrad gibt es für jede Bewegung einen Regler in Sekunden. Ganz links heißt: ohne Animation.</p></div>
+      <div class="befehle">
+        <h3>Lieber tippen?</h3>
+        <p><code>/nova mate mini</code><br>auf und zu</p>
+        <p><code>/nova mate mini film</code><br>die große Verwandlung ansehen, auf jeder Stufe</p>
+        <p><code>/nova mate mini symbol stern</code><br>nova, diamant, stern, triskell</p>
+        <p><code>/nova mate mini farbe gold</code><br>blau, grün, violett, gold, silber</p>
+        <p><code>/nova mate mini status</code><br>warum sie gerade nicht kommt</p>
+        <p><code>/nova mate mini nie</code><br>nicht mehr von selbst</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="folie" id="f-waesche">
+  <div class="szene schatten"><img src="bilder/darnassus-2/waesche.webp" alt="Ein Druide in Bärengestalt probiert vor dem Spiegel mit ernster Miene ein goldenes Amulett an, eine Zwergenschneiderin schaut anerkennend zu"></div>
+  <div class="text">
+    <p class="marke">WechselWäsche <span class="neu">Rechnet genauer</span></p>
+    <h2>Schmuck zählt jetzt richtig</h2>
+    <p class="lock">Beim Vergleichen von Ausrüstung fehlte manchmal etwas. Drei Dinge sind neu:</p>
+    <ul class="liste">
+      <li><b>Schmuck zum Benutzen:</b> Ein paar Sekunden mehr Krit oder Angriffskraft zählen gemittelt mit, als eigene Zeile „geschätzt“.</li>
+      <li><b>Krit nur für Nahkampf und Distanz:</b> wird jetzt erkannt, zum Beispiel bei Blackhands Breite.</li>
+      <li><b>Bären auf 60:</b> Ausdauer gibt seit Dezember 15 statt 10 Leben je Punkt. Danach ist jetzt gewichtet.</li>
+    </ul>
+    <p class="klein">Ansehen: <code>/nova ww</code></p>
+  </div>
+</section>
+
+<section class="folie" id="f-fix">
+  <div class="szene dunkel"><img src="bilder/darnassus-2/titel.webp" alt=""></div>
+  <div class="text breit">
+    <p class="marke">Holen</p>
+    <h2>Und so kommt es zu dir</h2>
+    <div class="karten">
+      <div class="karte"><h3><small>Erstens</small>In Discord holen</h3><p>Kanal <b>#nova-addons</b>, Knopf <b>Nova-Addons holen</b>. Oder <code>/addons</code> tippen.</p></div>
+      <div class="karte"><h3><small>Zweitens</small>WoW ganz neu starten</h3><p>Es sind neue Bilder dabei, da reicht <code>/reload</code> nicht.</p></div>
+      <div class="karte"><h3><small>Drittens</small>Einloggen und warten</h3><p>Auf 60 kommt sie nach zehn Sekunden von selbst. Alle anderen tippen <code>/nova mate mini</code></p></div>
+      <div class="karte"><h3><small>Gefällt nicht?</small>Kein Problem</h3><p><code>/nova mate mini nie</code>, dann bleibt das Fenster stehen.</p></div>
+      <div class="karte"><h3><small>Nachlesen</small>Im Nova-Handbuch</h3><p>Beim Nova-Mate unter „Auf Stufe 60“ und „Die Mini-Nova“.</p></div>
+      <div class="karte"><h3><small>Es klemmt?</small>Ab in die Werkstatt</h3><p>Hakt etwas, sag es im Discord-Forum <b>nova-werkstatt</b>.</p></div>
+    </div>
+    <p class="recht"><b>© 2026 FLo-Shi. Alle Rechte vorbehalten.</b> Benutzen darfst du Nova gern und kostenlos. Willst du Teile daraus übernehmen, frag bitte vorher. Kopien lassen sich erkennen. Blizzards Symbole gehören Blizzard.</p>
+  </div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id), sichtbar = {}, B = "bilder/darnassus-2/";
+const FARBEN = { blau: ["Blau", "88 138 246", "128 184 255"], gruen: ["Grün", "102 214 131", "115 242 148"], violett: ["Violett", "172 116 240", "194 133 255"], gold: ["Gold", "247 197 84", "255 209 89"], silber: ["Silber", "182 189 207", "204 217 242"] };
+const ROT = ["", "242 97 85", "255 97 84"], FORMEN = { plakette: "Nova", diamant: "Diamant", stern: "Nova-Stern", triskell: "Triskell" }, MASZ = { diamant: 1, stern: 1.3, triskell: 1.05 };
+const look = { s: "plakette", f: "blau" }, welten = [], hoerer = [];
+const licht = rot => rot ? ROT : FARBEN[look.f];
+// Bild der Mini-Nova, h = Höhe eines Diamanten in px
+const bild = (h, rot, s = look.s, f = look.f) => s === "plakette" ? `<span class="plak${rot ? " rot" : ""}" style="--h:${h * .65}px;--f:${(rot ? ROT : FARBEN[f])[1]}">NOVA</span>` : `<img class="sy" src="${B}${s}_${rot ? "rot" : f}.webp" alt="" draggable="false" style="height:${h * MASZ[s]}px">`;
+function setLook(o) { Object.assign(look, o); hoerer.forEach(f => f()); }
+
+// ---------- Rechnen wie im Spiel (Nova_Tempo/Diamant.lua) ----------
+const klemm = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), teil = (t, a, b) => klemm((t - a) / (b - a)), weich = x => x * x * (3 - 2 * x), aus = x => 1 - (1 - x) ** 3, zw = (a, b, v) => a + (b - a) * v;
+const DA = .62, ACHSE = { auf: .78, zu: .62, flug: 1 }, SEK = { auf: 4, zu: 4, flug: 3 };
+const FENSTERBILD = '<svg class="svgf" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" fill="#0b0f18" stroke="#d6b55f"/><path d="M4 9h16" stroke="#d6b55f"/><path d="M7 12.5h10M7 15.5h6" stroke="#8d97a8"/></svg>';
+const ZEILEN = `<div class="zeilen"><div class="zl"><img src="${B}i_blacksmithing.webp" alt="">Haltbarkeit<b>86 %</b></div><div class="zl"><img src="${B}i_reputation_01.webp" alt="">Argentumdämmerung<b>Wohlwollend</b></div><div class="zl"><img src="${B}i_alchemy.webp" alt="">Alchemie<b>300</b></div></div>`;
+const KNOEPFE = [["coin_01", "Farmen: Uhr, Beute und was sie wert ist."], ["map_01", "Karte: Der nächste Klick setzt den Wegpunkt."], ["rad", "Einstellungen: alles von Nova."], ["fenster", "Zurück zum großen Fenster."], ["immer", "Schloss: Dieser Char startet immer als Mini-Nova."]];
+
+class Welt {
+  constructor(el, sagt, klein) {
+    this.el = el; this.sagt = t => sagt.textContent = t; this.klein = klein; this.form = "kasten"; this.x = 98; this.y = 82; this.film = null; this.immer = false;
+    el.innerHTML = `<div class="innen"><div class="bg"></div><div class="fen"><div class="kopf"><div class="st">60<small>STUFE</small></div><div class="n1">Nova-Mate</div><div class="n2">Höchststufe erreicht</div><div class="kn"><span><img src="${B}i_coin_01.webp" alt=""></span><span><img src="${B}i_map_01.webp" alt=""></span><span><img src="${B}i_rad.webp" alt=""></span><button class="zus" aria-label="Zur Mini-Nova"></button></div></div>${ZEILEN}</div><div class="flug"></div><button class="stein" aria-label="Mini-Nova: Klick öffnet das Fenster"></button><canvas width="1280" height="1000"></canvas></div>`;
+    const q = s => el.querySelector(s); this.innen = q(".innen"); this.fen = q(".fen"); this.flug = q(".flug"); this.stein = q(".stein"); this.c = q("canvas").getContext("2d"); this.c.scale(2, 2);
+    new ResizeObserver(() => this.innen.style.transform = `scale(${el.clientWidth / 640})`).observe(el);
+    q(".zus").onclick = () => this.zu();
+    this.stein.onclick = () => this.auf();
+    el.oncontextmenu = e => { e.preventDefault(); if (e.target.closest(".stein")) this.wechseln(); };
+    this.stein.onpointerenter = e => { if (e.pointerType === "mouse") { this.drauf = true; clearTimeout(this.weg); clearTimeout(this.ein); this.ein = setTimeout(() => this.klein && this.ueber(), 300); } };
+    this.stein.onpointerleave = this.flug.onpointerleave = e => { if (e.pointerType === "mouse") { this.drauf = false; clearTimeout(this.ein); this.gehen(); } };
+    this.flug.onpointerenter = () => { this.drauf = true; clearTimeout(this.weg); if (this.film?.rueck && !this.film.danach) this.film.rueck = false; };
+    this.flug.onclick = e => { const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i; if (i === 3) return this.auf(); if (i === 4) { this.immer = !this.immer; b.classList.toggle("zu", this.immer); return this.sagt(this.immer ? "Schloss an: Dieser Char startet ab jetzt immer klein." : "Schloss aus."); } this.sagt(KNOEPFE[i][1]); };
+    this.flug.onpointerover = e => { const b = e.target.closest("button"); if (b) this.sagt(KNOEPFE[b.dataset.i][1]); };
+    hoerer.push(() => this.malen()); welten.push(this); this.malen();
+  }
+  malen() { // Ruhezustand
+    this.ende(true); this.stein.innerHTML = `<span class="schein" style="--l:${licht()[2]}"></span>${bild(54)}`; this.el.querySelector(".zus").innerHTML = `<img src="${B}${look.s === "plakette" ? "diamant" : look.s}_${look.f}.webp" alt="">`;
+    this.stein.style.cssText = `left:${this.x}px;top:${this.y}px`; this.zeigen(); this.flug.style.display = "none"; this.offen = false;
+  }
+  zeigen() { this.fen.style.opacity = 1; this.stein.style.opacity = 1; this.fen.style.visibility = this.klein ? "hidden" : "visible"; this.stein.style.visibility = this.klein ? "visible" : "hidden"; }
+  rechteck(e) { return { x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }; }
+  zu() { if (this.klein || this.film) return; this.sagt("Das Fenster macht sich klein …"); this.spiel("zu", this.rechteck(this.fen), () => { this.klein = true; this.zeigen(); this.sagt("Da ist sie. Klick drauf, und das Fenster kommt zurück."); }); }
+  auf() { if (!this.klein) return; this.ende(true); this.flug.style.display = "none"; this.offen = false; this.klein = false; this.zeigen(); this.stein.style.visibility = "visible"; this.sagt("Und wieder groß …"); this.spiel("auf", this.rechteck(this.fen), () => { this.zeigen(); this.sagt("Alles wieder da."); }); }
+  ueber() {
+    if (this.offen) { if (this.film?.rueck && !this.film.danach) this.film.rueck = false; return; }
+    const k = this.form === "kasten", s = this.stein, b = s.offsetWidth, h = look.s === "plakette" ? 36 : 54;
+    this.flug.innerHTML = `<div class="kn">${KNOEPFE.map(([n, t], i) => `<button data-i="${i}" aria-label="${t}" class="${i === 3 ? "luecke" : i === 4 ? "schloss" + (this.immer ? " zu" : "") : ""}">${n === "fenster" ? FENSTERBILD : `<img src="${B}${n === "immer" ? (look.s === "plakette" ? "diamant" : look.s) + "_" + look.f : "i_" + n}.webp" alt="">`}</button>`).join("")}</div>${k ? ZEILEN : ""}`;
+    this.flug.style.cssText = k ? `left:${this.x - b / 2}px;top:${this.y + h / 2 + 5}px;width:354px;opacity:0` : `left:${this.x + b / 2 + (look.s === "plakette" ? 0 : 3)}px;top:${this.y - 27}px;opacity:0`;
+    this.offen = true; this.sagt(k ? "Kästchen: Knöpfe und Zeilen." : "Leiste: nur die Knöpfe."); this.spiel("flug", this.rechteck(this.flug), () => { this.flug.style.opacity = 1; if (!this.drauf && !this.fest) this.gehen(); });
+  }
+  gehen() { clearTimeout(this.weg); if (this.fest) return; this.weg = setTimeout(() => this.schliessen(), 2000); }
+  schliessen(danach) {
+    if (!this.offen) return danach?.(); clearTimeout(this.weg);
+    const fertig = () => { this.flug.style.display = "none"; this.offen = false; danach?.(); };
+    if (this.film?.art === "flug") { this.film.rueck = true; this.film.danach = danach; this.film.fertig = fertig; } else { this.spiel("flug", this.rechteck(this.flug), fertig, true); if (this.film) this.film.danach = danach; }
+  }
+  wechseln() { if (!this.klein) return; this.form = this.form === "kasten" ? "leiste" : "kasten"; if (this.film && this.film.art !== "flug") return; this.offen ? this.schliessen(() => this.ueber()) : this.ueber(); }
+  spiel(art, r, fertig, rueck) {
+    const flach = look.s === "plakette"; this.film = { art, r, fertig, rueck, flach, t: rueck ? ACHSE[art] : 0, sp: flach ? [] : this.zerlegen(r, art === "flug" ? 44 : 56), fu: Array.from({ length: 16 }, () => ({ w: Math.random() * 6.283, v: 45 + Math.random() * 160, l: .45 + Math.random() * .6, g: .6 + Math.random() })) };
+    if (!this.laeuft) { this.laeuft = true; this.letzte = 0; requestAnimationFrame(z => this.takt(z)); } this.zeichnen();
+  }
+  ende(stumm) { const f = this.film; this.film = null; this.c.clearRect(0, 0, 640, 500); if (f && !stumm) f.fertig(); }
+  takt(z) {
+    const f = this.film; if (!f) return this.laeuft = false;
+    const dt = Math.min(2, this.letzte ? (z - this.letzte) / 1000 : 0); this.letzte = z; f.t += (f.rueck ? -1 : 1) * dt * ACHSE[f.art] / SEK[f.art];
+    if (f.t >= ACHSE[f.art] || f.t < 0) this.ende(); else this.zeichnen(); requestAnimationFrame(z => this.takt(z));
+  }
+  zerlegen(r, max) {
+    const k = Math.max(32, Math.sqrt(r.w * r.h * 2 / max)), nx = Math.max(1, Math.floor(r.w / k)), ny = Math.max(1, Math.round(r.h / k)), b = r.w / nx, h = r.h / ny, l = [], d = Math.hypot(r.w, r.h);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) for (const e of [(i + j) % 2, (i + j) % 2 + 2]) { const x = r.x + (i + .5) * b, y = r.y + (j + .5) * h; l.push({ x, y, b, h, e, p: Math.random(), q: Math.random(), r: Math.random(), fern: Math.hypot(x - this.x, y - this.y) / d }); }
+    return l;
+  }
+  legen(s, a, st, glut = 0) {
+    if (a >= 1 || st <= 0) return; const c = this.c, z = a * a * (.75 * a + .25), bo = Math.sin(Math.PI * Math.min(1, a * 1.25)) * (1 - a), dx = s.x - this.x, dy = s.y - this.y, w = Math.hypot(dx, dy) + 1, dr = z * (1.1 + s.p * .9), co = Math.cos(dr), si = Math.sin(dr);
+    const x = this.x + (dx * co - dy * si) * (1 - z) + dx / w * bo * 48 + (s.q - .5) * bo * 62, y = this.y + (dy * co + dx * si) * (1 - z) - (.7 - s.p) * bo * 92, g = 1 - .72 * z, h = Math.max(weich(teil(a, .08, .75)), glut) * (.55 + s.q * .45), L = licht()[2].split(" ").map(v => +v + (255 - v) * .3);
+    c.save(); c.translate(x, y); c.rotate(-a * a * (s.r - .5) * 9); c.scale(g, g); c.globalAlpha = st * (.94 - .1 * a); const B2 = s.b / 2 + .4, H = s.h / 2 + .4, P = [[-B2, -H], [B2, -H], [B2, H], [-B2, H]]; c.beginPath(); for (const i of [s.e, (s.e + 1) % 4, (s.e + 3) % 4]) c.lineTo(...P[i]); c.closePath();
+    const f = [46, 59, 84].map((v, i) => Math.round(v + (L[i] - v) * h)); c.fillStyle = `rgb(${f.map(v => v * .55 + .5 | 0)})`; c.fill(); c.strokeStyle = `rgb(${f})`; c.lineWidth = 1.4; c.stroke(); c.restore();
+  }
+  schein(x, y, d, a, w = 0) { if (a <= .004) return; const c = this.c, L = licht()[2].split(" ").map(v => Math.round(+v + (255 - v) * w)), g = c.createRadialGradient(x, y, 0, x, y, d / 2); g.addColorStop(0, `rgba(${L},${Math.min(1, a)})`); g.addColorStop(.4, `rgba(${L},${a * .3})`); g.addColorStop(1, `rgba(${L},0)`); c.globalCompositeOperation = "lighter"; c.fillStyle = g; c.fillRect(x - d / 2, y - d / 2, d, d); c.globalCompositeOperation = "source-over"; }
+  funkeln(n, zahl, weite) { this.film.fu.forEach((f, i) => { const a = n / f.l; if (n < 0 || a >= 1 || i >= zahl) return; const w = f.v * f.l * aus(a) * weite * 1.5; this.schein(this.x + Math.cos(f.w) * w, this.y + Math.sin(f.w) * w * .8 + 90 * n * n * weite, 16 * f.g * (1 - a * .7), 1 - a, a < .3 ? 1 : .2); }); }
+  platte(x0, y0, x1, y1, a, linie, wort = 0) {
+    const c = this.c, b = x1 - x0, h = y1 - y0; if (a <= 0 || b < 1 || h < 1) return; c.globalAlpha = a; c.fillStyle = "#000"; c.fillRect(x0, y0, b, h); c.fillStyle = "#1a1a1a"; if (b > 3 && h > 3) c.fillRect(x0 + 1.5, y0 + 1.5, b - 3, h - 3); c.fillStyle = `rgb(${licht()[1].split(" ")})`; c.fillRect(x0 + 1.5, y1 - 4.5, (b - 3) * linie, 3); c.globalAlpha = 1; this.stein.style.opacity = wort;
+  }
+  zeichnen() {
+    const f = this.film, { r, t, art } = f, c = this.c; c.clearRect(0, 0, 640, 500); c.globalAlpha = 1;
+    if (art === "flug") { this.flug.style.opacity = teil(t, DA, DA + .08); this.flug.style.pointerEvents = t > DA + .04 ? "" : "none"; }
+    if (f.flach && art !== "flug") {
+      const q = art === "zu" ? t / ACHSE.zu : 1 - t / ACHSE.auf, b = this.stein.offsetWidth, h = this.stein.offsetHeight, ho = weich(teil(q, .2, .44)), qu = weich(teil(q, .4, .64)); this.stein.style.visibility = "visible";
+      this.fen.style.opacity = 1 - teil(q, .14, .2); this.platte(zw(r.x, this.x - b / 2, qu), zw(r.y, this.y - h / 2, ho), zw(r.x + r.w, this.x + b / 2, qu), zw(r.y + r.h, this.y + h / 2, ho), teil(q, 0, .14) * (1 - teil(q, .97, 1)), weich(teil(q, .62, .8)), weich(teil(q, .78, .97))); return;
+    }
+    if (f.flach) {
+      let x0 = r.x, y0 = r.y, x1 = r.x + r.w, y1 = r.y + r.h; if (this.y > y0) x1 = x0 + r.w * weich(teil(t, 0, DA)); else { const d = 6, au = weich(teil(t, .26, DA)); y1 = y0 + d + (r.h - d) * au; x1 = x0 + r.w * weich(teil(t, 0, .3)); }
+      const a = 1 - teil(t, DA + .1, .97); if (a > 0) this.platte(x0, y0, x1, y1, a, 1, 1); return;
+    }
+    const S = this.stein.style;
+    if (art === "zu") { S.visibility = "visible"; this.fen.style.opacity = t > .004 ? 0 : 1; f.sp.forEach(s => this.legen(s, teil(t, s.fern * .06, .24 + s.fern * .1), 1)); const n = t - .28; this.schein(this.x, this.y, 220, n < 0 ? .6 * teil(t, .08, .28) : .6 * Math.exp(-n * 8), .4); S.opacity = teil(n, -.06, .02); this.funkeln(n, 8, .5); }
+    else if (art === "auf") { this.schein(this.x, this.y, 280, t < .07 ? teil(t, 0, .07) : Math.exp(-(t - .07) * 7), .5); S.opacity = 1 - teil(t, .1, .26); this.fen.style.opacity = teil(t, .47, .52); const weg = teil(t, .52, .7), gl = 1 - weich(teil(t, .34, .6)); f.sp.forEach(s => { const a = .05 + s.fern * .12; if (t >= a) this.legen(s, 1 - aus(teil(t, a, a + .3)), (1 - weg) * teil(t, a, a + .05), gl); }); this.funkeln(t - .05, 16, .8); }
+    else { const de = 1 - teil(t, DA + .08, .97), gl = 1 - weich(teil(t, .4, DA)); f.sp.forEach(s => { const a = .04 + s.fern * .14; if (t >= a) this.legen(s, 1 - aus(teil(t, a, a + .42)), de * teil(t, a, a + .04), gl); }); this.schein(this.x, this.y, 130, .55 * teil(t, 0, .06) * Math.exp(-Math.max(0, t - .06) * 6), .3); this.funkeln(t - .04, 7, .35); }
+  }
+}
+const sagtIn = id => document.querySelector(`#${id} .sagt`);
+const w1 = new Welt($("w-falten"), sagtIn("f-falten"), false), w2 = new Welt($("w-ueber"), sagtIn("f-ueber"), true);
+w2.form = "kasten";
+const klapp = document.querySelector("[data-tu=klapp]"); klapp.onclick = () => w1.klein ? w1.auf() : w1.zu();
+const alt = w1.zeigen.bind(w1); w1.zeigen = () => { alt(); klapp.textContent = w1.klein ? "Wieder öffnen" : "Zusammenklappen"; }; w1.zeigen();
+document.querySelector("[data-tu=drauf]").onclick = () => { if (!w2.klein) w2.zu(); else { w2.fest = !w2.offen; w2.offen ? w2.schliessen() : w2.ueber(); } };
+document.querySelector("[data-tu=rechts]").onclick = () => { w2.fest = true; w2.wechseln(); };
+
+// ---------- Aussuchen ----------
+const lw = document.querySelector("[data-look]"); lw.onclick = e => { const b = e.target.closest("button"); if (b) setLook({ s: b.dataset.s }); };
+$("symw").onclick = $("farw").onclick = e => { const b = e.target.closest("button"); if (b) setLook(b.dataset.s ? { s: b.dataset.s } : { f: b.dataset.f }); };
+const MELD = [["rot", "Rot", "Deine Rüstung ist fast kaputt, unter 25 %."], ["post", "Brief", "Eine neue Greifenpost ist da, also ein Update."], ["ruf", "Gelbes „!“", "Etwas ist dringend, zum Beispiel ist deine Kräutersuche aus."]];
+function wahlMalen() {
+  const an = (a, b) => `aria-pressed="${a === b}"`, em = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  lw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === look.s));
+  $("symw").innerHTML = Object.entries(FORMEN).map(([k, n]) => `<button data-s="${k}" ${an(k, look.s)}>${bild(48, false, k)}${n}</button>`).join("");
+  $("farw").innerHTML = Object.entries(FARBEN).map(([k, [n, f]]) => `<button data-f="${k}" style="--f:${f}" ${an(k, look.f)}>${n}</button>`).join("");
+  $("gross").innerHTML = `<span class="stein"><span class="schein" style="--l:${licht()[2]}"></span>${bild(em * (look.s === "plakette" ? 6.4 : 7))}</span>`;
+  $("meld").innerHTML = MELD.map(([k, n, t]) => `<div class="mz"><span class="stein${k === "rot" ? " warn" : ""}"><span class="schein" style="--l:${licht(k === "rot")[2]}"></span>${bild(em * 2.9, k === "rot")}${k === "post" ? `<img class="brief" src="${B}i_letter_15.webp" alt="">` : k === "ruf" ? '<span class="ruf">!</span>' : ""}</span><span><b>${n}</b>${t}</span></div>`).join("");
+}
+hoerer.push(wahlMalen); wahlMalen(); addEventListener("resize", wahlMalen);
+
+// ---------- Blättern ----------
+const folien = [...document.querySelectorAll(".folie")];
+folien.forEach((f, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Folie ${i + 1}: ${f.querySelector("h1,h2").textContent}`); b.onclick = () => f.scrollIntoView(); $("nav").append(b); });
+const beob = new IntersectionObserver(es => es.forEach(e => sichtbar[e.target.id] = e.isIntersecting), { threshold: .2 });
+folien.forEach(f => beob.observe(f));
+const aktuell = () => folien.reduce((a, f, i) => Math.abs(f.getBoundingClientRect().top) < Math.abs(folien[a].getBoundingClientRect().top) ? i : a, 0);
+const punkte = () => { const a = aktuell(); [...$("nav").children].forEach((b, i) => b.classList.toggle("an", i === a)); };
+addEventListener("scroll", punkte, { passive: true }); punkte();
+addEventListener("keydown", e => {
+  if (e.target.closest?.("input") || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || (e.key === " " && e.target.closest?.("button, a, [role=button]"))) return;
+  const d = ["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key) ? -1 : 0;
+  if (!d) return;
+  e.preventDefault(); folien[Math.max(0, Math.min(folien.length - 1, aktuell() + d))].scrollIntoView();
+});
+</script>
+</body>
+</html>
